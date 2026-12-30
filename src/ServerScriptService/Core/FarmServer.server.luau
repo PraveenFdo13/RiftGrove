@@ -33,6 +33,7 @@ end
 local PlantSeedRE = ensureRemote("PlantSeed")
 local HarvestPlantRE = ensureRemote("HarvestPlant")
 local BuySeedRE = ensureRemote("BuySeed")
+local BuyWaterRE = ensureRemote("BuyWater")
 local SellAllRE = ensureRemote("SellAll")
 local SellItemRE = ensureRemote("SellItem")
 local WaterPlantRE = ensureRemote("WaterPlant")
@@ -43,7 +44,19 @@ local RequestSyncRE = ensureRemote("RequestSync")
 local NotifyRE = ensureRemote("Notify")
 local OpenShopRE = ensureRemote("OpenShop")
 local OpenSellRE = ensureRemote("OpenSell")
+local VFXEventRE = ensureRemote("VFXEvent")
+local ServerAnnouncementRE = ensureRemote("ServerAnnouncement")
 ensureRemote("WeatherChanged")
+
+local RARE_RARITIES = {
+	Rare = true,
+	Epic = true,
+	Legendary = true,
+	Mythic = true,
+}
+
+local WATER_COIN_PACK_COST = 75
+local WATER_COIN_PACK_QTY = 5
 
 local ActivePlants = Workspace:FindFirstChild("ActivePlants")
 if not ActivePlants then
@@ -89,9 +102,11 @@ end
 local function syncPlayerState(player: Player)
 	local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
 	if not data then return end
+	if data.WaterCans == nil then data.WaterCans = 5 end
 	ensureHarvestedUids(data)
 	StateSyncRE:FireClient(player, {
 		Coins = data.Coins,
+		WaterCans = data.WaterCans,
 		Seeds = data.Seeds,
 		Harvested = data.Harvested,
 		HarvestedCount = #data.Harvested,
@@ -386,22 +401,33 @@ function Farm.WaterSlot(player: Player, slotName: string)
 	if not record then return end
 	if (record.Elapsed or 0) >= record.GrowTime then return end
 
+	if (data.WaterCans or 0) <= 0 then
+		NotifyRE:FireClient(player, "Out of Water Cans! Buy more at the Seed Shop or Store.")
+		return
+	end
+
 	local key = tostring(player.UserId) .. "_" .. slotName
 	local now = os.clock()
-	if WaterCooldowns[key] and (now - WaterCooldowns[key]) < WATER_COOLDOWN then
-		NotifyRE:FireClient(player, "Plant was just watered! Wait a few seconds.")
+	if WaterCooldowns[key] and (now - WaterCooldowns[key]) < 3 then
+		NotifyRE:FireClient(player, "Plant was just watered! Wait a moment.")
 		return
 	end
 	WaterCooldowns[key] = now
 
-	local boost = math.max(3, math.floor(record.GrowTime * 0.15))
+	data.WaterCans -= 1
+	local boost = math.max(4, math.floor(record.GrowTime * 0.20))
 	record.Elapsed = math.min(record.GrowTime, (record.Elapsed or 0) + boost)
 	local model = ActivePlants:FindFirstChild("Plant_" .. player.UserId .. "_" .. slotName)
 	local cfg = SeedData[record.SeedId]
 	if model and cfg then
 		updatePlantVisual(model, cfg, record.Elapsed / math.max(1, record.GrowTime), record.Mutations, record.Locked)
+		local crown = model:FindFirstChild("CrystalCrown") :: BasePart?
+		if crown then
+			VFXEventRE:FireClient(player, { Type = "Water", Pos = crown.Position, Color = Color3.fromRGB(70, 215, 255) })
+		end
 	end
-	NotifyRE:FireClient(player, string.format("Watered %s (+%ds growth)!", cfg and cfg.DisplayName or slotName, boost))
+	syncPlayerState(player)
+	NotifyRE:FireClient(player, string.format("Watered %s (+%ds)! Water left: %d", cfg and cfg.DisplayName or slotName, boost, data.WaterCans))
 end
 
 function Farm.ToggleLock(player: Player, slotName: string)
@@ -470,10 +496,26 @@ function Farm.HarvestSlot(player: Player, slotName: string)
 
 	local modelName = "Plant_" .. player.UserId .. "_" .. slotName
 	local model = ActivePlants:FindFirstChild(modelName)
+	local burstPos = nil
 	if model then
+		local crown = model:FindFirstChild("CrystalCrown") :: BasePart?
+		burstPos = crown and crown.Position or nil
 		model:Destroy()
 	end
 	syncPlayerState(player)
+	VFXEventRE:FireClient(player, {
+		Type = "Harvest",
+		Pos = burstPos,
+		Color = seedCfg.CrystalColor,
+		Text = "+" .. seedCfg.DisplayName .. " (" .. FormatNumber(value) .. ")",
+	})
+	if RARE_RARITIES[seedCfg.Rarity] or mult >= 10 then
+		ServerAnnouncementRE:FireAllClients({
+			Title = string.format("🌟 %s HARVESTED A %s %s!", string.upper(player.DisplayName), string.upper(seedCfg.Rarity), string.upper(seedCfg.DisplayName)),
+			Subtitle = string.format("Worth %s Coins (%dx Multiplier)!", FormatNumber(value), mult),
+			Color = seedCfg.CrystalColor,
+		})
+	end
 	NotifyRE:FireClient(player, string.format("Harvested %s (%s Coins)!", seedCfg.DisplayName, FormatNumber(value)))
 end
 
@@ -495,6 +537,11 @@ function Farm.SellAll(player: Player)
 	data.Harvested = {}
 	_G.RiftGrove.Data.AddCoins(player, total)
 	syncPlayerState(player)
+	VFXEventRE:FireClient(player, {
+		Type = "Sell",
+		Amount = total,
+		Text = "+" .. FormatNumber(total) .. " COINS!",
+	})
 	NotifyRE:FireClient(player, string.format("Sold %d crystals for %s Coins!", count, FormatNumber(total)))
 end
 
@@ -512,11 +559,30 @@ function Farm.SellSingle(player: Player, uid: string)
 			table.remove(data.Harvested, i)
 			_G.RiftGrove.Data.AddCoins(player, value)
 			syncPlayerState(player)
+			VFXEventRE:FireClient(player, {
+				Type = "Sell",
+				Amount = value,
+				Text = "+" .. FormatNumber(value) .. " COINS!",
+			})
 			NotifyRE:FireClient(player, string.format("Sold %s for %s Coins!", name, FormatNumber(value)))
 			return
 		end
 	end
 end
+
+BuyWaterRE.OnServerEvent:Connect(function(player)
+	local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
+	if not data then return end
+	if data.Coins < WATER_COIN_PACK_COST then
+		NotifyRE:FireClient(player, string.format("Need %d Coins for +%d Water Cans!", WATER_COIN_PACK_COST, WATER_COIN_PACK_QTY))
+		return
+	end
+	_G.RiftGrove.Data.AddCoins(player, -WATER_COIN_PACK_COST)
+	data.WaterCans = (data.WaterCans or 0) + WATER_COIN_PACK_QTY
+	syncPlayerState(player)
+	VFXEventRE:FireClient(player, { Type = "Buy" })
+	NotifyRE:FireClient(player, string.format("Bought +%d Water Cans!", WATER_COIN_PACK_QTY))
+end)
 
 BuySeedRE.OnServerEvent:Connect(function(player, seedId: string)
 	local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
@@ -538,6 +604,14 @@ BuySeedRE.OnServerEvent:Connect(function(player, seedId: string)
 	data.Seeds[seedId] = (data.Seeds[seedId] or 0) + 1
 	ShopUpdatedRE:FireAllClients(CurrentShopStock, NextRestockAt)
 	syncPlayerState(player)
+	VFXEventRE:FireClient(player, { Type = RARE_RARITIES[cfg.Rarity] and "RarePull" or "Buy", Color = cfg.CrystalColor })
+	if RARE_RARITIES[cfg.Rarity] then
+		ServerAnnouncementRE:FireAllClients({
+			Title = string.format("💎 %s PULLED A %s %s!", string.upper(player.DisplayName), string.upper(cfg.Rarity), string.upper(cfg.DisplayName)),
+			Subtitle = "A rare crystal seed has entered the grove!",
+			Color = cfg.CrystalColor,
+		})
+	end
 	NotifyRE:FireClient(player, "Bought 1x " .. cfg.DisplayName .. "!")
 end)
 
@@ -574,6 +648,7 @@ PlantSeedRE.OnServerEvent:Connect(function(player, slotName: string, seedId: str
 	local model = buildCrystalTree(cfg, slotPart, player.UserId, slotName)
 	updatePlantVisual(model, cfg, 0.1, record.Mutations, record.Locked)
 	syncPlayerState(player)
+	VFXEventRE:FireClient(player, { Type = "Plant", Pos = slotPart.Position + Vector3.new(0, 1.5, 0), Color = cfg.CrystalColor })
 	NotifyRE:FireClient(player, "Planted " .. cfg.DisplayName .. "!")
 end)
 
