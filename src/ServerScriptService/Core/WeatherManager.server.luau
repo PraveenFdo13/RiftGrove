@@ -10,6 +10,8 @@ local MutationData = require(Modules:WaitForChild("MutationData"))
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local WeatherChangedRE = Remotes:WaitForChild("WeatherChanged") :: RemoteEvent
+local ServerAnnouncementRE = Remotes:WaitForChild("ServerAnnouncement") :: RemoteEvent
+local VFXEventRE = Remotes:WaitForChild("VFXEvent") :: RemoteEvent
 
 local WeatherManager = {}
 WeatherManager.CurrentWeather = nil :: any
@@ -28,8 +30,18 @@ local function applyMutationWave(weatherCfg: any)
 					if not table.find(record.Mutations, weatherCfg.MutationId) then
 						if math.random() <= chance then
 							table.insert(record.Mutations, weatherCfg.MutationId)
-							print(string.format("[WeatherManager] %s's %s gained %s (%dx)!",
-								player.Name, slotName, weatherCfg.MutationName, weatherCfg.Multiplier))
+							VFXEventRE:FireClient(player, {
+								Type = "Mutation",
+								Color = weatherCfg.Color,
+								Text = weatherCfg.MutationName .. " (" .. tostring(weatherCfg.Multiplier) .. "x)!",
+							})
+							if weatherCfg.Multiplier >= 10 then
+								ServerAnnouncementRE:FireAllClients({
+									Title = string.format("⚡ %s MUTATED A %s (%dx) CRYSTAL!", string.upper(player.DisplayName), string.upper(weatherCfg.MutationName), weatherCfg.Multiplier),
+									Subtitle = "Struck by " .. weatherCfg.DisplayName .. "!",
+									Color = weatherCfg.Color,
+								})
+							end
 						end
 					end
 				end
