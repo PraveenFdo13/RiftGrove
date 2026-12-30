@@ -32,6 +32,7 @@ local PurchaseItemRE = ensureRemote("PurchaseItem")
 local PassesSyncRE = ensureRemote("PassesSync")
 local ShowStarterPackRE = ensureRemote("ShowStarterPack")
 local NotifyRE = ensureRemote("Notify")
+local ServerAnnouncementRE = ensureRemote("ServerAnnouncement")
 
 local function applyVIPVisuals(player: Player)
 	local plot = _G.RiftGrove and _G.RiftGrove.Plots and _G.RiftGrove.Plots.GetPlot(player)
@@ -82,10 +83,20 @@ local function grantDevProduct(player: Player, productKey: string)
 		if _G.RiftGrove.Weather then
 			_G.RiftGrove.Weather.TriggerWeather("Sunburst", player.DisplayName)
 		end
+		ServerAnnouncementRE:FireAllClients({
+			Title = string.format("☀️ %s SUMMONED A SUNBURST STORM!", string.upper(player.DisplayName)),
+			Subtitle = "2x Radiant Mutation chance active across the server!",
+			Color = Color3.fromRGB(255, 220, 90),
+		})
 	elseif productKey == "SummonVoidEclipse" then
 		if _G.RiftGrove.Weather then
 			_G.RiftGrove.Weather.TriggerWeather("VoidEclipse", player.DisplayName)
 		end
+		ServerAnnouncementRE:FireAllClients({
+			Title = string.format("🌌 %s SUMMONED A VOID ECLIPSE!", string.upper(player.DisplayName)),
+			Subtitle = "MYTHIC 100x Void-Touched Mutation storm active now!",
+			Color = Color3.fromRGB(175, 75, 255),
+		})
 	elseif productKey == "InstantRestock" then
 		if _G.RiftGrove.Farm then
 			_G.RiftGrove.Farm.RestockShop()
@@ -134,6 +145,13 @@ PurchaseItemRE.OnServerEvent:Connect(function(player, kind: string, key: string)
 	elseif kind == "DevProduct" then
 		local cfg = MonetizationConfig.ProductByKey[key]
 		if not cfg then return end
+		if key == "StarterPack" then
+			local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
+			if data and data.StarterPackClaimed then
+				NotifyRE:FireClient(player, "You already claimed the Starter Pack!")
+				return
+			end
+		end
 		if cfg.Id > 0 then
 			MarketplaceService:PromptProductPurchase(player, cfg.Id)
 		elseif RunService:IsStudio() then
