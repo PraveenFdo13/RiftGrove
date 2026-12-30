@@ -20,7 +20,7 @@ local MutationData = {}
 
 MutationData.WeatherInterval = 600 -- 10 minutes between storms
 
-MutationData.Weathers: { WeatherConfig } = {
+MutationData.Weathers = {
 	{
 		Id = "Sunburst",
 		DisplayName = "Sunburst",
@@ -93,8 +93,8 @@ MutationData.Weathers: { WeatherConfig } = {
 	},
 }
 
-MutationData.ById: { [string]: WeatherConfig } = {}
-MutationData.ByMutationId: { [string]: WeatherConfig } = {}
+MutationData.ById = {} :: { [string]: WeatherConfig }
+MutationData.ByMutationId = {} :: { [string]: WeatherConfig }
 
 for _, weather in ipairs(MutationData.Weathers) do
 	MutationData.ById[weather.Id] = weather
