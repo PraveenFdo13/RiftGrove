@@ -601,20 +601,20 @@ local function wireBooth(booth: Instance, actionText: string, objectText: string
 	local counter = booth:FindFirstChild("Counter") or booth:FindFirstChildWhichIsA("BasePart", true)
 	if not counter or not counter:IsA("BasePart") then return end
 
-	-- Remove any old prompts on counter so we have one clean elevated prompt
-	for _, old in ipairs(counter:GetDescendants()) do
-		if old:IsA("ProximityPrompt") or old:IsA("ClickDetector") then
-			old:Destroy()
+	local prompt = counter:FindFirstChildWhichIsA("ProximityPrompt", true)
+	if not prompt then
+		local attach = counter:FindFirstChild("BoothPromptAttach")
+		if not attach then
+			attach = Instance.new("Attachment")
+			attach.Name = "BoothPromptAttach"
+			attach.Position = Vector3.new(0, 2.2, 2.6)
+			attach.Parent = counter
 		end
+		prompt = Instance.new("ProximityPrompt")
+		prompt.Name = "BoothPrompt"
+		prompt.Parent = attach
 	end
 
-	local attach = Instance.new("Attachment")
-	attach.Name = "BoothPromptAttach"
-	attach.Position = Vector3.new(0, 2.2, 2.6)
-	attach.Parent = counter
-
-	local prompt = Instance.new("ProximityPrompt")
-	prompt.Name = "BoothPrompt"
 	prompt.ActionText = actionText
 	prompt.ObjectText = objectText
 	prompt.KeyboardKeyCode = Enum.KeyCode.E
@@ -622,12 +622,14 @@ local function wireBooth(booth: Instance, actionText: string, objectText: string
 	prompt.MaxActivationDistance = 18
 	prompt.RequiresLineOfSight = false
 	prompt.Enabled = true
-	prompt.Parent = attach
 	prompt.Triggered:Connect(onInteract)
 
-	local click = Instance.new("ClickDetector")
+	local click = counter:FindFirstChildOfClass("ClickDetector")
+	if not click then
+		click = Instance.new("ClickDetector")
+		click.Parent = counter
+	end
 	click.MaxActivationDistance = 24
-	click.Parent = counter
 	click.MouseClick:Connect(onInteract)
 end
 
