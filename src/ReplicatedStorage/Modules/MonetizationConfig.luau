@@ -38,6 +38,13 @@ MonetizationConfig.GamePasses = {
 
 MonetizationConfig.DevProducts = {
 	{
+		Key = "WaterPack",
+		Name = "Water Refill (+25 Cans)",
+		Price = 29,
+		Id = 0,
+		Description = "Instantly adds 25 Water Cans to supercharge your crystal growth!",
+	},
+	{
 		Key = "InstantGrowAll",
 		Name = "Instant Grow All",
 		Price = 39,
