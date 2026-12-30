@@ -2183,7 +2183,7 @@
 <Item class="ModuleScript" referent="RBX170">
   <Properties>
     <string name="Name">SeedData</string>
-    <string name="ScriptGuid">{EAF6A7B7-9D6F-4C20-A215-1D0BD6206D51}</string>
+    <string name="ScriptGuid">{E27ABFBD-E879-47A1-BD07-C7D2CF5D776D}</string>
     <ProtectedString name="Source"><![CDATA[-- SeedData.luau
 -- Placed in ReplicatedStorage.Modules.SeedData
 
@@ -2302,7 +2302,7 @@ return SeedData
 <Item class="ModuleScript" referent="RBX171">
   <Properties>
     <string name="Name">MutationData</string>
-    <string name="ScriptGuid">{73CA68C2-A886-4965-A68E-C17914048165}</string>
+    <string name="ScriptGuid">{D0CE1010-5D09-4EAE-A937-381772FEB09E}</string>
     <ProtectedString name="Source"><![CDATA[-- MutationData.luau
 -- Placed in ReplicatedStorage.Modules.MutationData
 
@@ -2446,7 +2446,7 @@ return MutationData
 <Item class="ModuleScript" referent="RBX172">
   <Properties>
     <string name="Name">FormatNumber</string>
-    <string name="ScriptGuid">{3B91B9D7-8CF1-4405-90D4-FDA3A5AF4390}</string>
+    <string name="ScriptGuid">{00623FBC-51CD-4975-8D91-D33509EDF89B}</string>
     <ProtectedString name="Source"><![CDATA[-- FormatNumber.luau
 -- Placed in ReplicatedStorage.Modules.FormatNumber
 
@@ -2482,7 +2482,7 @@ return FormatNumber
 <Item class="ModuleScript" referent="RBX173">
   <Properties>
     <string name="Name">MonetizationConfig</string>
-    <string name="ScriptGuid">{FD201C19-9684-4EA9-90D4-F579A7F6E908}</string>
+    <string name="ScriptGuid">{248BF263-F15C-4433-8E48-3B45E0255C6E}</string>
     <ProtectedString name="Source"><![CDATA[-- MonetizationConfig.luau
 -- Placed in ReplicatedStorage.Modules.MonetizationConfig
 -- Single source of truth for Game Passes & Developer Products.
@@ -2522,6 +2522,13 @@ MonetizationConfig.GamePasses = {
 }
 
 MonetizationConfig.DevProducts = {
+	{
+		Key = "WaterPack",
+		Name = "Water Refill (+25 Cans)",
+		Price = 29,
+		Id = 0,
+		Description = "Instantly adds 25 Water Cans to supercharge your crystal growth!",
+	},
 	{
 		Key = "InstantGrowAll",
 		Name = "Instant Grow All",
@@ -2590,7 +2597,7 @@ return MonetizationConfig
     <string name="Name">DataManager</string>
     <bool name="Disabled">false</bool>
     <token name="RunContext">0</token>
-    <string name="ScriptGuid">{8D291EC5-DFB8-4133-A13D-F109D27C4BE3}</string>
+    <string name="ScriptGuid">{6E3BBB78-D144-403F-8682-8195B6BBC999}</string>
     <ProtectedString name="Source"><![CDATA[-- DataManager.server.luau
 -- Placed in ServerScriptService.Core.DataManager
 -- Manages player data, DataStoreService persistence, and leaderstats (online-only growth).
@@ -2620,6 +2627,7 @@ export type PlantRecord = {
 
 export type PlayerData = {
 	Coins: number,
+	WaterCans: number,
 	Seeds: { [string]: number }, -- seedId -> count
 	Harvested: { { SeedId: string, Value: number, Mutations: { string } } },
 	Plots: { [string]: PlantRecord }, -- slotName -> PlantRecord
@@ -2629,6 +2637,7 @@ export type PlayerData = {
 local function defaultData(): PlayerData
 	return {
 		Coins = 100,
+		WaterCans = 5,
 		Seeds = {
 			QuartzSprout = 2,
 		},
@@ -2738,7 +2747,7 @@ _G.RiftGrove.Data = DataManager
     <string name="Name">PlotManager</string>
     <bool name="Disabled">false</bool>
     <token name="RunContext">0</token>
-    <string name="ScriptGuid">{7AF22DA8-360F-4651-BEFD-9E3E9FFCD242}</string>
+    <string name="ScriptGuid">{1D91BF80-F386-4508-A43B-D88E6F156217}</string>
     <ProtectedString name="Source"><![CDATA[-- PlotManager.server.luau
 -- Placed in ServerScriptService.Core.PlotManager
 -- Assigns floating plots under Workspace.Map.Plots to joining players.
@@ -2850,7 +2859,7 @@ _G.RiftGrove.Plots = PlotManager
     <string name="Name">FarmServer</string>
     <bool name="Disabled">false</bool>
     <token name="RunContext">0</token>
-    <string name="ScriptGuid">{9866F9C8-5375-432A-BA40-1609C96EF897}</string>
+    <string name="ScriptGuid">{289334F8-14AE-4242-A260-4427FA170CD1}</string>
     <ProtectedString name="Source"><![CDATA[-- FarmServer.server.luau
 -- Placed in ServerScriptService.Core.FarmServer
 -- Handles Remotes, rotating Seed Shop, planting, watering, locking, procedural multi-crystal trees,
@@ -2886,6 +2895,7 @@ end
 local PlantSeedRE = ensureRemote("PlantSeed")
 local HarvestPlantRE = ensureRemote("HarvestPlant")
 local BuySeedRE = ensureRemote("BuySeed")
+local BuyWaterRE = ensureRemote("BuyWater")
 local SellAllRE = ensureRemote("SellAll")
 local SellItemRE = ensureRemote("SellItem")
 local WaterPlantRE = ensureRemote("WaterPlant")
@@ -2896,7 +2906,19 @@ local RequestSyncRE = ensureRemote("RequestSync")
 local NotifyRE = ensureRemote("Notify")
 local OpenShopRE = ensureRemote("OpenShop")
 local OpenSellRE = ensureRemote("OpenSell")
+local VFXEventRE = ensureRemote("VFXEvent")
+local ServerAnnouncementRE = ensureRemote("ServerAnnouncement")
 ensureRemote("WeatherChanged")
+
+local RARE_RARITIES = {
+	Rare = true,
+	Epic = true,
+	Legendary = true,
+	Mythic = true,
+}
+
+local WATER_COIN_PACK_COST = 75
+local WATER_COIN_PACK_QTY = 5
 
 local ActivePlants = Workspace:FindFirstChild("ActivePlants")
 if not ActivePlants then
@@ -2942,9 +2964,11 @@ end
 local function syncPlayerState(player: Player)
 	local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
 	if not data then return end
+	if data.WaterCans == nil then data.WaterCans = 5 end
 	ensureHarvestedUids(data)
 	StateSyncRE:FireClient(player, {
 		Coins = data.Coins,
+		WaterCans = data.WaterCans,
 		Seeds = data.Seeds,
 		Harvested = data.Harvested,
 		HarvestedCount = #data.Harvested,
@@ -3239,22 +3263,33 @@ function Farm.WaterSlot(player: Player, slotName: string)
 	if not record then return end
 	if (record.Elapsed or 0) >= record.GrowTime then return end
 
+	if (data.WaterCans or 0) <= 0 then
+		NotifyRE:FireClient(player, "Out of Water Cans! Buy more at the Seed Shop or Store.")
+		return
+	end
+
 	local key = tostring(player.UserId) .. "_" .. slotName
 	local now = os.clock()
-	if WaterCooldowns[key] and (now - WaterCooldowns[key]) < WATER_COOLDOWN then
-		NotifyRE:FireClient(player, "Plant was just watered! Wait a few seconds.")
+	if WaterCooldowns[key] and (now - WaterCooldowns[key]) < 3 then
+		NotifyRE:FireClient(player, "Plant was just watered! Wait a moment.")
 		return
 	end
 	WaterCooldowns[key] = now
 
-	local boost = math.max(3, math.floor(record.GrowTime * 0.15))
+	data.WaterCans -= 1
+	local boost = math.max(4, math.floor(record.GrowTime * 0.20))
 	record.Elapsed = math.min(record.GrowTime, (record.Elapsed or 0) + boost)
 	local model = ActivePlants:FindFirstChild("Plant_" .. player.UserId .. "_" .. slotName)
 	local cfg = SeedData[record.SeedId]
 	if model and cfg then
 		updatePlantVisual(model, cfg, record.Elapsed / math.max(1, record.GrowTime), record.Mutations, record.Locked)
+		local crown = model:FindFirstChild("CrystalCrown") :: BasePart?
+		if crown then
+			VFXEventRE:FireClient(player, { Type = "Water", Pos = crown.Position, Color = Color3.fromRGB(70, 215, 255) })
+		end
 	end
-	NotifyRE:FireClient(player, string.format("Watered %s (+%ds growth)!", cfg and cfg.DisplayName or slotName, boost))
+	syncPlayerState(player)
+	NotifyRE:FireClient(player, string.format("Watered %s (+%ds)! Water left: %d", cfg and cfg.DisplayName or slotName, boost, data.WaterCans))
 end
 
 function Farm.ToggleLock(player: Player, slotName: string)
@@ -3323,10 +3358,26 @@ function Farm.HarvestSlot(player: Player, slotName: string)
 
 	local modelName = "Plant_" .. player.UserId .. "_" .. slotName
 	local model = ActivePlants:FindFirstChild(modelName)
+	local burstPos = nil
 	if model then
+		local crown = model:FindFirstChild("CrystalCrown") :: BasePart?
+		burstPos = crown and crown.Position or nil
 		model:Destroy()
 	end
 	syncPlayerState(player)
+	VFXEventRE:FireClient(player, {
+		Type = "Harvest",
+		Pos = burstPos,
+		Color = seedCfg.CrystalColor,
+		Text = "+" .. seedCfg.DisplayName .. " (" .. FormatNumber(value) .. ")",
+	})
+	if RARE_RARITIES[seedCfg.Rarity] or mult >= 10 then
+		ServerAnnouncementRE:FireAllClients({
+			Title = string.format("🌟 %s HARVESTED A %s %s!", string.upper(player.DisplayName), string.upper(seedCfg.Rarity), string.upper(seedCfg.DisplayName)),
+			Subtitle = string.format("Worth %s Coins (%dx Multiplier)!", FormatNumber(value), mult),
+			Color = seedCfg.CrystalColor,
+		})
+	end
 	NotifyRE:FireClient(player, string.format("Harvested %s (%s Coins)!", seedCfg.DisplayName, FormatNumber(value)))
 end
 
@@ -3348,6 +3399,11 @@ function Farm.SellAll(player: Player)
 	data.Harvested = {}
 	_G.RiftGrove.Data.AddCoins(player, total)
 	syncPlayerState(player)
+	VFXEventRE:FireClient(player, {
+		Type = "Sell",
+		Amount = total,
+		Text = "+" .. FormatNumber(total) .. " COINS!",
+	})
 	NotifyRE:FireClient(player, string.format("Sold %d crystals for %s Coins!", count, FormatNumber(total)))
 end
 
@@ -3365,11 +3421,30 @@ function Farm.SellSingle(player: Player, uid: string)
 			table.remove(data.Harvested, i)
 			_G.RiftGrove.Data.AddCoins(player, value)
 			syncPlayerState(player)
+			VFXEventRE:FireClient(player, {
+				Type = "Sell",
+				Amount = value,
+				Text = "+" .. FormatNumber(value) .. " COINS!",
+			})
 			NotifyRE:FireClient(player, string.format("Sold %s for %s Coins!", name, FormatNumber(value)))
 			return
 		end
 	end
 end
+
+BuyWaterRE.OnServerEvent:Connect(function(player)
+	local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
+	if not data then return end
+	if data.Coins < WATER_COIN_PACK_COST then
+		NotifyRE:FireClient(player, string.format("Need %d Coins for +%d Water Cans!", WATER_COIN_PACK_COST, WATER_COIN_PACK_QTY))
+		return
+	end
+	_G.RiftGrove.Data.AddCoins(player, -WATER_COIN_PACK_COST)
+	data.WaterCans = (data.WaterCans or 0) + WATER_COIN_PACK_QTY
+	syncPlayerState(player)
+	VFXEventRE:FireClient(player, { Type = "Buy" })
+	NotifyRE:FireClient(player, string.format("Bought +%d Water Cans!", WATER_COIN_PACK_QTY))
+end)
 
 BuySeedRE.OnServerEvent:Connect(function(player, seedId: string)
 	local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
@@ -3391,6 +3466,14 @@ BuySeedRE.OnServerEvent:Connect(function(player, seedId: string)
 	data.Seeds[seedId] = (data.Seeds[seedId] or 0) + 1
 	ShopUpdatedRE:FireAllClients(CurrentShopStock, NextRestockAt)
 	syncPlayerState(player)
+	VFXEventRE:FireClient(player, { Type = RARE_RARITIES[cfg.Rarity] and "RarePull" or "Buy", Color = cfg.CrystalColor })
+	if RARE_RARITIES[cfg.Rarity] then
+		ServerAnnouncementRE:FireAllClients({
+			Title = string.format("💎 %s PULLED A %s %s!", string.upper(player.DisplayName), string.upper(cfg.Rarity), string.upper(cfg.DisplayName)),
+			Subtitle = "A rare crystal seed has entered the grove!",
+			Color = cfg.CrystalColor,
+		})
+	end
 	NotifyRE:FireClient(player, "Bought 1x " .. cfg.DisplayName .. "!")
 end)
 
@@ -3427,6 +3510,7 @@ PlantSeedRE.OnServerEvent:Connect(function(player, slotName: string, seedId: str
 	local model = buildCrystalTree(cfg, slotPart, player.UserId, slotName)
 	updatePlantVisual(model, cfg, 0.1, record.Mutations, record.Locked)
 	syncPlayerState(player)
+	VFXEventRE:FireClient(player, { Type = "Plant", Pos = slotPart.Position + Vector3.new(0, 1.5, 0), Color = cfg.CrystalColor })
 	NotifyRE:FireClient(player, "Planted " .. cfg.DisplayName .. "!")
 end)
 
@@ -3575,7 +3659,7 @@ _G.RiftGrove.Farm = Farm
     <string name="Name">WeatherManager</string>
     <bool name="Disabled">false</bool>
     <token name="RunContext">0</token>
-    <string name="ScriptGuid">{2F130821-5018-4749-95B9-C59332770629}</string>
+    <string name="ScriptGuid">{B44A79AC-AC3D-4480-BA6C-14F979685AAC}</string>
     <ProtectedString name="Source"><![CDATA[-- WeatherManager.server.luau
 -- Placed in ServerScriptService.Core.WeatherManager
 -- Runs the 10-minute server-wide Weather Event loop and applies multiplicative mutations to grown plants.
@@ -3588,6 +3672,8 @@ local MutationData = require(Modules:WaitForChild("MutationData"))
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local WeatherChangedRE = Remotes:WaitForChild("WeatherChanged") :: RemoteEvent
+local ServerAnnouncementRE = Remotes:WaitForChild("ServerAnnouncement") :: RemoteEvent
+local VFXEventRE = Remotes:WaitForChild("VFXEvent") :: RemoteEvent
 
 local WeatherManager = {}
 WeatherManager.CurrentWeather = nil :: any
@@ -3606,8 +3692,18 @@ local function applyMutationWave(weatherCfg: any)
 					if not table.find(record.Mutations, weatherCfg.MutationId) then
 						if math.random() <= chance then
 							table.insert(record.Mutations, weatherCfg.MutationId)
-							print(string.format("[WeatherManager] %s's %s gained %s (%dx)!",
-								player.Name, slotName, weatherCfg.MutationName, weatherCfg.Multiplier))
+							VFXEventRE:FireClient(player, {
+								Type = "Mutation",
+								Color = weatherCfg.Color,
+								Text = weatherCfg.MutationName .. " (" .. tostring(weatherCfg.Multiplier) .. "x)!",
+							})
+							if weatherCfg.Multiplier >= 10 then
+								ServerAnnouncementRE:FireAllClients({
+									Title = string.format("⚡ %s MUTATED A %s (%dx) CRYSTAL!", string.upper(player.DisplayName), string.upper(weatherCfg.MutationName), weatherCfg.Multiplier),
+									Subtitle = "Struck by " .. weatherCfg.DisplayName .. "!",
+									Color = weatherCfg.Color,
+								})
+							end
 						end
 					end
 				end
@@ -3674,7 +3770,7 @@ _G.RiftGrove.Weather = WeatherManager
     <string name="Name">TradeManager</string>
     <bool name="Disabled">false</bool>
     <token name="RunContext">0</token>
-    <string name="ScriptGuid">{01049C98-864E-4828-90E2-803186A9F1D8}</string>
+    <string name="ScriptGuid">{CA6A4827-EA64-49C1-B64A-EB0C749A89BD}</string>
     <ProtectedString name="Source"><![CDATA[-- TradeManager.server.luau
 -- Placed in ServerScriptService.Core.TradeManager
 -- Handles player-to-player trade requests, live dual-pane offers (Seeds, Harvested Crystals, Coins),
@@ -4040,7 +4136,7 @@ end)
     <string name="Name">StoreHandler</string>
     <bool name="Disabled">false</bool>
     <token name="RunContext">0</token>
-    <string name="ScriptGuid">{CBD4BB16-E291-4352-B9C4-276BD984C9C9}</string>
+    <string name="ScriptGuid">{6FCC4571-2332-461A-B24E-FA9351675CF3}</string>
     <ProtectedString name="Source"><![CDATA[-- StoreHandler.server.luau
 -- Placed in ServerScriptService.Monetization.StoreHandler
 -- Handles Game Passes, Developer Products, Auto-Harvest loop, VIP Gold Plot,
@@ -4115,7 +4211,13 @@ local function grantDevProduct(player: Player, productKey: string)
 	local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
 	if not data then return end
 
-	if productKey == "SummonSunburst" then
+	if productKey == "WaterPack" then
+		data.WaterCans = (data.WaterCans or 0) + 25
+		if _G.RiftGrove.Farm then
+			_G.RiftGrove.Farm.SyncPlayer(player)
+		end
+		NotifyRE:FireClient(player, "+25 Water Cans added to your inventory!")
+	elseif productKey == "SummonSunburst" then
 		if _G.RiftGrove.Weather then
 			_G.RiftGrove.Weather.TriggerWeather("Sunburst", player.DisplayName)
 		end
@@ -4281,7 +4383,7 @@ end)
   <Properties>
     <string name="Name">FarmClient</string>
     <bool name="Disabled">false</bool>
-    <string name="ScriptGuid">{4486A17D-69A3-445F-9F5D-5B354D93DBE0}</string>
+    <string name="ScriptGuid">{5DA60D11-1991-428D-B4CC-5510CFDE59AF}</string>
     <ProtectedString name="Source"><![CDATA[-- FarmClient.client.luau
 -- Placed in StarterPlayer.StarterPlayerScripts.FarmClient
 -- Handles clicking soil slots to plant the currently selected seed from the hotbar.
@@ -4316,7 +4418,7 @@ end)
   <Properties>
     <string name="Name">WeatherEffects</string>
     <bool name="Disabled">false</bool>
-    <string name="ScriptGuid">{81F311C0-F48F-437B-9786-C09D4D5EBFD3}</string>
+    <string name="ScriptGuid">{051653B4-D2CA-4C4F-AB2C-FCD9D296E669}</string>
     <ProtectedString name="Source"><![CDATA[-- WeatherEffects.client.luau
 -- Placed in StarterPlayer.StarterPlayerScripts.WeatherEffects
 -- Smoothly tweens Lighting & Atmosphere when a server-wide Weather Event starts or ends.
@@ -4368,7 +4470,7 @@ end)
   <Properties>
     <string name="Name">UIController</string>
     <bool name="Disabled">false</bool>
-    <string name="ScriptGuid">{C23B3AB2-8D79-481C-9B5D-AA43F6082671}</string>
+    <string name="ScriptGuid">{CCB26EBC-24B5-479F-A623-6760BBBE58C4}</string>
     <ProtectedString name="Source"><![CDATA[-- UIController.client.luau
 -- Placed in StarterPlayer.StarterPlayerScripts.UIController
 -- Builds and drives MainHUD, SeedShopUI, SellUI, TradeUI (Picker + Incoming + Dual-Pane), StoreUI, Hotbar, and Toasts.
@@ -4388,6 +4490,7 @@ local MonetizationConfig = require(Modules:WaitForChild("MonetizationConfig"))
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local BuySeedRE = Remotes:WaitForChild("BuySeed") :: RemoteEvent
+local BuyWaterRE = Remotes:WaitForChild("BuyWater") :: RemoteEvent
 local SellAllRE = Remotes:WaitForChild("SellAll") :: RemoteEvent
 local SellItemRE = Remotes:WaitForChild("SellItem") :: RemoteEvent
 local ShopUpdatedRE = Remotes:WaitForChild("ShopUpdated") :: RemoteEvent
@@ -4397,6 +4500,7 @@ local RequestSyncRE = Remotes:WaitForChild("RequestSync") :: RemoteEvent
 local NotifyRE = Remotes:WaitForChild("Notify") :: RemoteEvent
 local OpenShopRE = Remotes:WaitForChild("OpenShop") :: RemoteEvent
 local OpenSellRE = Remotes:WaitForChild("OpenSell") :: RemoteEvent
+local ServerAnnouncementRE = Remotes:WaitForChild("ServerAnnouncement") :: RemoteEvent
 
 -- Trade Remotes
 local TradeRequestRE = Remotes:WaitForChild("TradeRequest") :: RemoteEvent
@@ -4466,12 +4570,12 @@ screenGui.ResetOnSpawn = false
 screenGui.IgnoreGuiInset = true
 screenGui.Parent = playerGui
 
--- Toast Banner
+-- Toast Banner (shifted below centered stats pill)
 local toastLabel = Instance.new("TextLabel")
 toastLabel.Name = "Toast"
 toastLabel.AnchorPoint = Vector2.new(0.5, 0)
-toastLabel.Position = UDim2.new(0.5, 0, 0, 86)
-toastLabel.Size = UDim2.new(0, 440, 0, 38)
+toastLabel.Position = UDim2.new(0.5, 0, 0, 128)
+toastLabel.Size = UDim2.new(0, 440, 0, 36)
 toastLabel.BackgroundColor3 = Color3.fromRGB(20, 24, 38)
 toastLabel.BackgroundTransparency = 1
 toastLabel.TextTransparency = 1
@@ -4482,6 +4586,65 @@ toastLabel.Text = ""
 toastLabel.ZIndex = 20
 toastLabel.Parent = screenGui
 makeCorner(toastLabel, 10)
+
+-- Dramatic Server-Wide Rare Pull / Mutation Broadcast Banner
+local broadcastFrame = Instance.new("Frame")
+broadcastFrame.AnchorPoint = Vector2.new(0.5, 0)
+broadcastFrame.Position = UDim2.new(0.5, 0, 0, 170)
+broadcastFrame.Size = UDim2.new(0, 560, 0, 68)
+broadcastFrame.BackgroundColor3 = Color3.fromRGB(24, 16, 44)
+broadcastFrame.BackgroundTransparency = 0.08
+broadcastFrame.Visible = false
+broadcastFrame.ZIndex = 25
+broadcastFrame.Parent = screenGui
+makeCorner(broadcastFrame, 14)
+local broadcastStroke = Instance.new("UIStroke")
+broadcastStroke.Color = Color3.fromRGB(255, 215, 75)
+broadcastStroke.Thickness = 3
+broadcastStroke.Parent = broadcastFrame
+
+local broadcastTitle = Instance.new("TextLabel")
+broadcastTitle.Position = UDim2.new(0, 12, 0, 6)
+broadcastTitle.Size = UDim2.new(1, -24, 0, 30)
+broadcastTitle.BackgroundTransparency = 1
+broadcastTitle.Font = Enum.Font.GothamBlack
+broadcastTitle.TextSize = 18
+broadcastTitle.TextColor3 = Color3.fromRGB(255, 230, 100)
+broadcastTitle.Text = ""
+broadcastTitle.ZIndex = 26
+broadcastTitle.Parent = broadcastFrame
+
+local broadcastSub = Instance.new("TextLabel")
+broadcastSub.Position = UDim2.new(0, 12, 0, 36)
+broadcastSub.Size = UDim2.new(1, -24, 0, 24)
+broadcastSub.BackgroundTransparency = 1
+broadcastSub.Font = Enum.Font.GothamBold
+broadcastSub.TextSize = 14
+broadcastSub.TextColor3 = Color3.fromRGB(235, 240, 255)
+broadcastSub.Text = ""
+broadcastSub.ZIndex = 26
+broadcastSub.Parent = broadcastFrame
+
+local broadcastToken = 0
+local function showBroadcast(title: string, subtitle: string, color: Color3?)
+	broadcastToken += 1
+	local myToken = broadcastToken
+	broadcastTitle.Text = title
+	broadcastSub.Text = subtitle or ""
+	local accent = color or Color3.fromRGB(255, 215, 75)
+	broadcastStroke.Color = accent
+	broadcastTitle.TextColor3 = accent
+	broadcastFrame.Size = UDim2.new(0, 480, 0, 56)
+	broadcastFrame.Visible = true
+	TweenService:Create(broadcastFrame, TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+		Size = UDim2.new(0, 560, 0, 68),
+	}):Play()
+	task.delay(5, function()
+		if broadcastToken == myToken then
+			broadcastFrame.Visible = false
+		end
+	end)
+end
 
 local function showToast(msg: string, color: Color3?)
 	toastLabel.Text = msg
@@ -4498,36 +4661,49 @@ local function showToast(msg: string, color: Color3?)
 	end)
 end
 
--- Top Left: Coins & Bag
+-- Top Center (Below Weather): Coins, Water Cans & Bag Pill (never obstructed by Roblox top-left CoreGui)
 local statsFrame = Instance.new("Frame")
-statsFrame.Position = UDim2.new(0, 18, 0, 18)
-statsFrame.Size = UDim2.new(0, 215, 0, 74)
+statsFrame.AnchorPoint = Vector2.new(0.5, 0)
+statsFrame.Position = UDim2.new(0.5, 0, 0, 78)
+statsFrame.Size = UDim2.new(0, 420, 0, 40)
 statsFrame.BackgroundColor3 = Color3.fromRGB(18, 22, 34)
-statsFrame.BackgroundTransparency = 0.15
+statsFrame.BackgroundTransparency = 0.12
 statsFrame.Parent = screenGui
 makeCorner(statsFrame, 12)
-makeStroke(statsFrame, Color3.fromRGB(90, 120, 190), 2)
+makeStroke(statsFrame, Color3.fromRGB(95, 130, 210), 2)
+
+local statsLayout = Instance.new("UIListLayout")
+statsLayout.FillDirection = Enum.FillDirection.Horizontal
+statsLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+statsLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+statsLayout.Padding = UDim.new(0, 14)
+statsLayout.Parent = statsFrame
 
 local coinsLabel = Instance.new("TextLabel")
-coinsLabel.Position = UDim2.new(0, 14, 0, 8)
-coinsLabel.Size = UDim2.new(1, -28, 0, 30)
+coinsLabel.Size = UDim2.new(0, 135, 1, 0)
 coinsLabel.BackgroundTransparency = 1
-coinsLabel.TextXAlignment = Enum.TextXAlignment.Left
 coinsLabel.Font = Enum.Font.GothamBlack
-coinsLabel.TextSize = 21
+coinsLabel.TextSize = 17
 coinsLabel.TextColor3 = Color3.fromRGB(255, 220, 75)
 coinsLabel.Text = "Coins: 100"
 coinsLabel.Parent = statsFrame
 
+local waterLabel = Instance.new("TextLabel")
+waterLabel.Size = UDim2.new(0, 115, 1, 0)
+waterLabel.BackgroundTransparency = 1
+waterLabel.Font = Enum.Font.GothamBlack
+waterLabel.TextSize = 16
+waterLabel.TextColor3 = Color3.fromRGB(90, 225, 255)
+waterLabel.Text = "Water: 5"
+waterLabel.Parent = statsFrame
+
 local bagLabel = Instance.new("TextLabel")
-bagLabel.Position = UDim2.new(0, 14, 0, 40)
-bagLabel.Size = UDim2.new(1, -28, 0, 24)
+bagLabel.Size = UDim2.new(0, 120, 1, 0)
 bagLabel.BackgroundTransparency = 1
-bagLabel.TextXAlignment = Enum.TextXAlignment.Left
 bagLabel.Font = Enum.Font.GothamBold
-bagLabel.TextSize = 14
-bagLabel.TextColor3 = Color3.fromRGB(185, 215, 255)
-bagLabel.Text = "Bag: 0 crystals"
+bagLabel.TextSize = 15
+bagLabel.TextColor3 = Color3.fromRGB(190, 215, 255)
+bagLabel.Text = "Bag: 0"
 bagLabel.Parent = statsFrame
 
 -- Top Center: Weather Banner & Timer
@@ -4561,11 +4737,11 @@ weatherTimer.TextColor3 = Color3.fromRGB(170, 185, 215)
 weatherTimer.Text = "Next storm in 10:00"
 weatherTimer.Parent = weatherFrame
 
--- Top Right: Action Buttons (Shop, Sell, Trade, Store)
+-- Top Right: Action Buttons (Trade & Store only — walk up to SeedShop & SellStand booths!)
 local actionsFrame = Instance.new("Frame")
 actionsFrame.AnchorPoint = Vector2.new(1, 0)
 actionsFrame.Position = UDim2.new(1, -18, 0, 18)
-actionsFrame.Size = UDim2.new(0, 352, 0, 44)
+actionsFrame.Size = UDim2.new(0, 180, 0, 44)
 actionsFrame.BackgroundTransparency = 1
 actionsFrame.Parent = screenGui
 
@@ -4577,7 +4753,7 @@ actionsLayout.Parent = actionsFrame
 
 local function makeTopBtn(text: string, color: Color3): TextButton
 	local btn = Instance.new("TextButton")
-	btn.Size = UDim2.new(0, 80, 0, 42)
+	btn.Size = UDim2.new(0, 82, 0, 42)
 	btn.BackgroundColor3 = color
 	btn.Text = text
 	btn.TextColor3 = Color3.new(1, 1, 1)
@@ -4588,8 +4764,6 @@ local function makeTopBtn(text: string, color: Color3): TextButton
 	return btn
 end
 
-local shopBtn = makeTopBtn("Shop", Color3.fromRGB(55, 140, 225))
-local sellBtn = makeTopBtn("Sell", Color3.fromRGB(55, 185, 105))
 local tradeBtn = makeTopBtn("Trade", Color3.fromRGB(235, 145, 45))
 local storeBtn = makeTopBtn("Store", Color3.fromRGB(155, 80, 235))
 
@@ -4715,13 +4889,62 @@ shopList.Position = UDim2.new(0, 14, 0, 52)
 shopList.Size = UDim2.new(1, -28, 1, -66)
 shopList.BackgroundTransparency = 1
 shopList.ScrollBarThickness = 6
-shopList.CanvasSize = UDim2.new(0, 0, 0, #SEED_ORDER * 58)
+shopList.CanvasSize = UDim2.new(0, 0, 0, (#SEED_ORDER + 1) * 58)
 shopList.ZIndex = 11
 shopList.Parent = shopPanel
 
 local shopListLayout = Instance.new("UIListLayout")
 shopListLayout.Padding = UDim.new(0, 6)
 shopListLayout.Parent = shopList
+
+-- Water Cans Pack (Buy with Coins) at top of Seed Shop
+local waterRow = Instance.new("Frame")
+waterRow.Size = UDim2.new(1, -10, 0, 52)
+waterRow.BackgroundColor3 = Color3.fromRGB(22, 46, 68)
+waterRow.ZIndex = 11
+waterRow.Parent = shopList
+makeCorner(waterRow, 8)
+makeStroke(waterRow, Color3.fromRGB(80, 220, 255), 1.5)
+
+local waterRowName = Instance.new("TextLabel")
+waterRowName.Position = UDim2.new(0, 12, 0, 4)
+waterRowName.Size = UDim2.new(0.6, 0, 0, 22)
+waterRowName.BackgroundTransparency = 1
+waterRowName.TextXAlignment = Enum.TextXAlignment.Left
+waterRowName.Font = Enum.Font.GothamBlack
+waterRowName.TextSize = 14
+waterRowName.TextColor3 = Color3.fromRGB(100, 230, 255)
+waterRowName.Text = "💧 Water Cans (x5)"
+waterRowName.ZIndex = 12
+waterRowName.Parent = waterRow
+
+local waterRowDesc = Instance.new("TextLabel")
+waterRowDesc.Position = UDim2.new(0, 12, 0, 26)
+waterRowDesc.Size = UDim2.new(0.62, 0, 0, 20)
+waterRowDesc.BackgroundTransparency = 1
+waterRowDesc.TextXAlignment = Enum.TextXAlignment.Left
+waterRowDesc.Font = Enum.Font.Gotham
+waterRowDesc.TextSize = 12
+waterRowDesc.TextColor3 = Color3.fromRGB(190, 225, 245)
+waterRowDesc.Text = "+20% growth per watering can (Always in stock)"
+waterRowDesc.ZIndex = 12
+waterRowDesc.Parent = waterRow
+
+local buyWaterBtn = Instance.new("TextButton")
+buyWaterBtn.AnchorPoint = Vector2.new(1, 0.5)
+buyWaterBtn.Position = UDim2.new(1, -10, 0.5, 0)
+buyWaterBtn.Size = UDim2.new(0, 110, 0, 34)
+buyWaterBtn.BackgroundColor3 = Color3.fromRGB(40, 165, 225)
+buyWaterBtn.Text = "Buy 75"
+buyWaterBtn.TextColor3 = Color3.new(1, 1, 1)
+buyWaterBtn.Font = Enum.Font.GothamBold
+buyWaterBtn.TextSize = 13
+buyWaterBtn.ZIndex = 12
+buyWaterBtn.Parent = waterRow
+makeCorner(buyWaterBtn, 8)
+buyWaterBtn.MouseButton1Click:Connect(function()
+	BuyWaterRE:FireServer()
+end)
 
 local stockLabels: { [string]: TextLabel } = {}
 
@@ -5347,23 +5570,6 @@ local function closeAllModals()
 	storePanel.Visible = false
 end
 
-shopBtn.MouseButton1Click:Connect(function()
-	local wasOpen = shopPanel.Visible
-	closeAllModals()
-	shopPanel.Visible = not wasOpen
-	if shopPanel.Visible then RequestSyncRE:FireServer() end
-end)
-
-sellBtn.MouseButton1Click:Connect(function()
-	local wasOpen = sellPanel.Visible
-	closeAllModals()
-	sellPanel.Visible = not wasOpen
-	if sellPanel.Visible then
-		RequestSyncRE:FireServer()
-		refreshSellModal()
-	end
-end)
-
 tradeBtn.MouseButton1Click:Connect(function()
 	local wasOpen = tradePickerPanel.Visible
 	closeAllModals()
@@ -5396,10 +5602,17 @@ StateSyncRE.OnClientEvent:Connect(function(state)
 	currentSeeds = state.Seeds or {}
 	currentHarvested = state.Harvested or {}
 	coinsLabel.Text = "Coins: " .. FormatNumber(currentCoins)
-	bagLabel.Text = string.format("Bag: %d crystals", #currentHarvested)
+	waterLabel.Text = "Water: " .. tostring(state.WaterCans or 0)
+	bagLabel.Text = "Bag: " .. tostring(#currentHarvested)
 	refreshHotbar()
 	if sellPanel.Visible then refreshSellModal() end
 	if tradeWindow.Visible then renderTradeWindow() end
+end)
+
+ServerAnnouncementRE.OnClientEvent:Connect(function(payload)
+	if payload and payload.Title then
+		showBroadcast(payload.Title, payload.Subtitle or "", payload.Color)
+	end
 end)
 
 ShopUpdatedRE.OnClientEvent:Connect(function(stock, _nextRestockAt)
@@ -5467,6 +5680,210 @@ end)
 
 -- Request initial state & shop stock immediately once UI is mounted
 RequestSyncRE:FireServer()
+]]></ProtectedString>
+  </Properties>
+</Item>
+<Item class="LocalScript" referent="RBX192">
+  <Properties>
+    <string name="Name">EffectsClient</string>
+    <bool name="Disabled">false</bool>
+    <string name="ScriptGuid">{2AE22AA5-67FD-4F1F-A832-00948986FFA0}</string>
+    <ProtectedString name="Source"><![CDATA[-- EffectsClient.client.luau
+-- Placed in StarterPlayer.StarterPlayerScripts.EffectsClient
+-- High-dopamine SFX, 3D particle bursts, floating +Coins popups, screen flashes, and camera micro-shake.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local SoundService = game:GetService("SoundService")
+local TweenService = game:GetService("TweenService")
+local Workspace = game:GetService("Workspace")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local VFXEventRE = Remotes:WaitForChild("VFXEvent") :: RemoteEvent
+local ServerAnnouncementRE = Remotes:WaitForChild("ServerAnnouncement") :: RemoteEvent
+
+-- Verified classic Roblox SFX IDs
+local SFX = {
+	Plant = { Id = "rbxassetid://12221967", Volume = 0.65, Pitch = 1.15 },
+	Water = { Id = "rbxassetid://9114222045", Volume = 0.75, Pitch = 1.1 },
+	Harvest = { Id = "rbxassetid://4612375233", Volume = 0.8, Pitch = 1.0 },
+	Sell = { Id = "rbxassetid://131886985", Volume = 0.9, Pitch = 1.05 },
+	Buy = { Id = "rbxassetid://6026984224", Volume = 0.65, Pitch = 1.05 },
+	Mutation = { Id = "rbxassetid://5852470908", Volume = 0.9, Pitch = 1.0 },
+	RarePull = { Id = "rbxassetid://1843529634", Volume = 0.95, Pitch = 1.0 },
+	Broadcast = { Id = "rbxassetid://4590662766", Volume = 0.85, Pitch = 1.0 },
+}
+
+local streakCount = 0
+local lastActionTime = 0
+
+local function playSfx(key: string, pitchBoost: number?)
+	local cfg = SFX[key]
+	if not cfg then return end
+	local s = Instance.new("Sound")
+	s.SoundId = cfg.Id
+	s.Volume = cfg.Volume
+	s.PlaybackSpeed = cfg.Pitch + (pitchBoost or 0)
+	s.Parent = SoundService
+	s:Play()
+	task.delay(4, function()
+		if s.Parent then s:Destroy() end
+	end)
+end
+
+-- Overlay ScreenGui for screen flashes & floating dopamine popups
+local fxGui = Instance.new("ScreenGui")
+fxGui.Name = "RiftGroveFX"
+fxGui.ResetOnSpawn = false
+fxGui.IgnoreGuiInset = true
+fxGui.DisplayOrder = 15
+fxGui.Parent = playerGui
+
+local flashFrame = Instance.new("Frame")
+flashFrame.Size = UDim2.fromScale(1, 1)
+flashFrame.BackgroundColor3 = Color3.new(1, 1, 1)
+flashFrame.BackgroundTransparency = 1
+flashFrame.ZIndex = 1
+flashFrame.Parent = fxGui
+
+local function screenFlash(color: Color3, peakAlpha: number)
+	flashFrame.BackgroundColor3 = color
+	flashFrame.BackgroundTransparency = 1 - peakAlpha
+	TweenService:Create(flashFrame, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		BackgroundTransparency = 1,
+	}):Play()
+end
+
+local function spawnFloatingPopup(text: string, color: Color3, scale: number?)
+	local lbl = Instance.new("TextLabel")
+	lbl.AnchorPoint = Vector2.new(0.5, 0.5)
+	lbl.Position = UDim2.new(0.5 + (math.random(-12, 12) / 100), 0, 0.48, 0)
+	lbl.Size = UDim2.new(0, 380, 0, 48)
+	lbl.BackgroundTransparency = 1
+	lbl.Font = Enum.Font.GothamBlack
+	lbl.TextSize = math.floor(28 * (scale or 1))
+	lbl.TextColor3 = color
+	lbl.TextStrokeTransparency = 0.2
+	lbl.TextStrokeColor3 = Color3.fromRGB(12, 10, 24)
+	lbl.Text = text
+	lbl.ZIndex = 5
+	lbl.Parent = fxGui
+
+	TweenService:Create(lbl, TweenInfo.new(1.15, Enum.EasingStyle.Cubic, Enum.EasingDirection.Out), {
+		Position = lbl.Position + UDim2.new(0, 0, -0.14, 0),
+		TextTransparency = 1,
+		TextStrokeTransparency = 1,
+	}):Play()
+	task.delay(1.2, function()
+		if lbl.Parent then lbl:Destroy() end
+	end)
+end
+
+local function cameraShake(intensity: number, duration: number)
+	local cam = Workspace.CurrentCamera
+	if not cam then return end
+	task.spawn(function()
+		local t0 = os.clock()
+		while (os.clock() - t0) < duration do
+			local alpha = 1 - ((os.clock() - t0) / duration)
+			local dx = (math.random() - 0.5) * intensity * alpha
+			local dy = (math.random() - 0.5) * intensity * alpha
+			cam.CFrame = cam.CFrame * CFrame.new(dx, dy, 0)
+			task.wait(0.02)
+		end
+	end)
+end
+
+local function spawnWorldBurst(pos: Vector3?, color: Color3, count: number)
+	if not pos then return end
+	local p = Instance.new("Part")
+	p.Anchored = true
+	p.CanCollide = false
+	p.Transparency = 1
+	p.Size = Vector3.new(1, 1, 1)
+	p.CFrame = CFrame.new(pos)
+	p.Parent = Workspace
+
+	local pe = Instance.new("ParticleEmitter")
+	pe.Color = ColorSequence.new(color)
+	pe.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.7),
+		NumberSequenceKeypoint.new(1, 0),
+	})
+	pe.Lifetime = NumberRange.new(0.45, 0.9)
+	pe.Speed = NumberRange.new(6, 15)
+	pe.SpreadAngle = Vector2.new(180, 180)
+	pe.LightEmission = 1
+	pe.Rate = 0
+	pe.Parent = p
+	pe:Emit(count)
+
+	task.delay(1.2, function()
+		if p.Parent then p:Destroy() end
+	end)
+end
+
+VFXEventRE.OnClientEvent:Connect(function(payload)
+	if type(payload) ~= "table" then return end
+	local kind = payload.Type
+	local color = payload.Color or Color3.fromRGB(255, 225, 90)
+
+	local now = os.clock()
+	if (now - lastActionTime) < 2.2 then
+		streakCount = math.min(8, streakCount + 1)
+	else
+		streakCount = 0
+	end
+	lastActionTime = now
+	local pitchBoost = streakCount * 0.05
+
+	if kind == "Plant" then
+		playSfx("Plant", pitchBoost)
+		spawnWorldBurst(payload.Pos, color, 20)
+	elseif kind == "Water" then
+		playSfx("Water", pitchBoost)
+		spawnWorldBurst(payload.Pos, Color3.fromRGB(70, 220, 255), 30)
+		spawnFloatingPopup("+20% GROWTH!", Color3.fromRGB(95, 230, 255), 0.85)
+	elseif kind == "Harvest" then
+		playSfx("Harvest", pitchBoost)
+		spawnWorldBurst(payload.Pos, color, 40)
+		screenFlash(color, 0.14)
+		cameraShake(0.18, 0.15)
+		if payload.Text then
+			spawnFloatingPopup(payload.Text, color, 1.0)
+		end
+	elseif kind == "Sell" then
+		playSfx("Sell", 0)
+		screenFlash(Color3.fromRGB(255, 220, 80), 0.22)
+		cameraShake(0.32, 0.22)
+		if payload.Text then
+			spawnFloatingPopup(payload.Text, Color3.fromRGB(255, 225, 85), 1.25)
+		end
+	elseif kind == "Buy" then
+		playSfx("Buy", pitchBoost)
+	elseif kind == "Mutation" then
+		playSfx("Mutation", 0)
+		screenFlash(color, 0.30)
+		cameraShake(0.45, 0.30)
+		if payload.Text then
+			spawnFloatingPopup("⚡ " .. payload.Text, color, 1.3)
+		end
+	elseif kind == "RarePull" then
+		playSfx("RarePull", 0)
+		screenFlash(color, 0.32)
+		cameraShake(0.4, 0.28)
+		spawnFloatingPopup("💎 RARE PULL!", color, 1.35)
+	end
+end)
+
+ServerAnnouncementRE.OnClientEvent:Connect(function(payload)
+	playSfx("Broadcast", 0)
+	if payload and payload.Color then
+		screenFlash(payload.Color, 0.18)
+	end
+end)
 ]]></ProtectedString>
   </Properties>
 </Item>
