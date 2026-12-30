@@ -174,12 +174,19 @@ function Build-Plot($name, $cx, $cz) {
     Model-Item $name ($parts -join "`n")
 }
 
-$plots = @(
-    (Build-Plot 'Plot1' -46 -32),
-    (Build-Plot 'Plot2'  46 -32),
-    (Build-Plot 'Plot3' -46  32),
-    (Build-Plot 'Plot4'  46  32)
-) -join "`n"
+# 12 Player Plots (2 rows of 6 along North & South boulevards for 10-12 players per server)
+$plotXs = @(-115, -69, -23, 23, 69, 115)
+$plotModels = @()
+$pIdx = 1
+foreach ($px in $plotXs) {
+    $plotModels += Build-Plot "Plot$pIdx" $px -58
+    $pIdx++
+}
+foreach ($px in $plotXs) {
+    $plotModels += Build-Plot "Plot$pIdx" $px 58
+    $pIdx++
+}
+$plots = $plotModels -join "`n"
 
 $seedShop = Model-Item 'SeedShop' (@(
     (Part-Item 'Counter' -16 2 0 10 3.5 5 120 82 50 $MAT.WoodPlanks 1 (Booth-Interact 'Open Shop' 'Seed Shop')),
@@ -199,25 +206,31 @@ $sellStand = Model-Item 'SellStand' (@(
 ) -join "`n")
 
 $decor = @(
-    (Part-Item 'CrystalSpire1' -75 8 -60 4.5 16 4.5 135 70 255 $MAT.Neon 1 (Light-Item 155 80 255 32 2.4)),
-    (Part-Item 'CrystalSpire2'  75 9 -60 4.5 18 4.5 65 215 255 $MAT.Neon 1 (Light-Item 70 220 255 32 2.4)),
-    (Part-Item 'CrystalSpire3' -75 7  60 4.5 14 4.5 85 245 145 $MAT.Neon 1 (Light-Item 90 255 155 32 2.4)),
-    (Part-Item 'CrystalSpire4'  75 10 60 4.5 20 4.5 255 190 70 $MAT.Neon 1 (Light-Item 255 200 80 32 2.4)),
-    (Part-Item 'PlazaFloor' 0 -0.2 0 50 0.6 36 188 192 204 $MAT.Cobblestone),
-    (Part-Item 'PathNorth' 0 -0.25 -26 8 0.5 20 212 215 225 $MAT.Marble),
-    (Part-Item 'PathSouth' 0 -0.25  26 8 0.5 20 212 215 225 $MAT.Marble),
-    (Part-Item 'PathCross' 0 -0.25 -32 60 0.5 6 212 215 225 $MAT.Marble),
-    (Part-Item 'PathCrossS' 0 -0.25 32 60 0.5 6 212 215 225 $MAT.Marble),
-    (Build-Tree 'Tree1' -22 -24 1.1 72 178 92),
-    (Build-Tree 'Tree2'  22 -24 1.0 90 190 105),
-    (Build-Tree 'Tree3' -22  24 1.2 130 105 235),
-    (Build-Tree 'Tree4'  22  24 0.95 72 178 92),
-    (Build-Tree 'Tree5' -74   0 1.3 85 205 145),
-    (Build-Tree 'Tree6'  74   0 1.25 145 110 245),
-    (Build-Bush 'Bush1' -10 -14 255 105 180),
-    (Build-Bush 'Bush2'  10 -14 110 215 255),
-    (Build-Bush 'Bush3' -10  14 255 215 80),
-    (Build-Bush 'Bush4'  10  14 185 110 255)
+    (Part-Item 'CrystalSpire1' -142 10 -86 5.5 20 5.5 135 70 255 $MAT.Neon 1 (Light-Item 155 80 255 38 2.5)),
+    (Part-Item 'CrystalSpire2'  142 11 -86 5.5 22 5.5 65 215 255 $MAT.Neon 1 (Light-Item 70 220 255 38 2.5)),
+    (Part-Item 'CrystalSpire3' -142 9   86 5.5 18 5.5 85 245 145 $MAT.Neon 1 (Light-Item 90 255 155 38 2.5)),
+    (Part-Item 'CrystalSpire4'  142 12  86 5.5 24 5.5 255 190 70 $MAT.Neon 1 (Light-Item 255 200 80 38 2.5)),
+    (Part-Item 'CrystalSpire5' -142 8    0 4.5 16 4.5 255 85 165 $MAT.Neon 1 (Light-Item 255 95 175 34 2.2)),
+    (Part-Item 'CrystalSpire6'  142 8    0 4.5 16 4.5 95 235 255 $MAT.Neon 1 (Light-Item 105 235 255 34 2.2)),
+    (Part-Item 'PlazaFloor' 0 -0.2 0 54 0.6 38 188 192 204 $MAT.Cobblestone),
+    (Part-Item 'PathNorth' 0 -0.25 -29 10 0.5 24 212 215 225 $MAT.Marble),
+    (Part-Item 'PathSouth' 0 -0.25  29 10 0.5 24 212 215 225 $MAT.Marble),
+    (Part-Item 'BoulevardN' 0 -0.25 -38 242 0.5 8 212 215 225 $MAT.Marble),
+    (Part-Item 'BoulevardS' 0 -0.25  38 242 0.5 8 212 215 225 $MAT.Marble),
+    (Build-Tree 'Tree1' -38 -24 1.15 72 178 92),
+    (Build-Tree 'Tree2'  38 -24 1.10 90 190 105),
+    (Build-Tree 'Tree3' -38  24 1.20 130 105 235),
+    (Build-Tree 'Tree4'  38  24 1.05 72 178 92),
+    (Build-Tree 'Tree5' -92   0 1.30 85 205 145),
+    (Build-Tree 'Tree6'  92   0 1.25 145 110 245),
+    (Build-Tree 'Tree7' -136 -28 1.20 90 195 115),
+    (Build-Tree 'Tree8'  136 -28 1.15 155 100 245),
+    (Build-Tree 'Tree9' -136  28 1.15 75 185 100),
+    (Build-Tree 'Tree10' 136  28 1.25 95 210 155),
+    (Build-Bush 'Bush1' -10 -15 255 105 180),
+    (Build-Bush 'Bush2'  10 -15 110 215 255),
+    (Build-Bush 'Bush3' -10  15 255 215 80),
+    (Build-Bush 'Bush4'  10  15 185 110 255)
 ) -join "`n"
 
 $spawn = @"
@@ -239,7 +252,7 @@ $spawn = @"
 "@
 
 $workspace = "<Item class=`"Workspace`" referent=`"$(Next-Ref)`"><Properties><string name=`"Name`">Workspace</string></Properties>`n" +
-    (Part-Item 'IslandBase' 0 -3 0 180 4.5 150 78 86 102 $MAT.Slate) + "`n" +
+    (Part-Item 'IslandBase' 0 -3 0 310 5 200 78 86 102 $MAT.Slate) + "`n" +
     $spawn + "`n" +
     (Folder-Item 'Map' (@(
         $seedShop,
