@@ -33,7 +33,20 @@ local HarvestPlantRE = ensureRemote("HarvestPlant")
 local BuySeedRE = ensureRemote("BuySeed")
 local SellAllRE = ensureRemote("SellAll")
 local ShopUpdatedRE = ensureRemote("ShopUpdated")
+local StateSyncRE = ensureRemote("StateSync")
+local NotifyRE = ensureRemote("Notify")
+local OpenShopRE = ensureRemote("OpenShop")
 ensureRemote("WeatherChanged")
+
+local function syncPlayerState(player: Player)
+	local data = _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
+	if not data then return end
+	StateSyncRE:FireClient(player, {
+		Coins = data.Coins,
+		Seeds = data.Seeds,
+		HarvestedCount = #data.Harvested,
+	})
+end
 
 local ActivePlants = Workspace:FindFirstChild("ActivePlants")
 if not ActivePlants then
@@ -230,6 +243,8 @@ function Farm.HarvestSlot(player: Player, slotName: string)
 	if model then
 		model:Destroy()
 	end
+	syncPlayerState(player)
+	NotifyRE:FireClient(player, string.format("Harvested %s (Worth %d)!", seedCfg.DisplayName, value))
 end
 
 BuySeedRE.OnServerEvent:Connect(function(player, seedId: string)
@@ -238,13 +253,21 @@ BuySeedRE.OnServerEvent:Connect(function(player, seedId: string)
 	if not data or not cfg then return end
 
 	local stock = CurrentShopStock[seedId] or 0
-	if stock <= 0 then return end
-	if data.Coins < cfg.Cost then return end
+	if stock <= 0 then
+		NotifyRE:FireClient(player, cfg.DisplayName .. " is out of stock!")
+		return
+	end
+	if data.Coins < cfg.Cost then
+		NotifyRE:FireClient(player, "Not enough Coins for " .. cfg.DisplayName .. "!")
+		return
+	end
 
 	_G.RiftGrove.Data.AddCoins(player, -cfg.Cost)
 	CurrentShopStock[seedId] = stock - 1
 	data.Seeds[seedId] = (data.Seeds[seedId] or 0) + 1
 	ShopUpdatedRE:FireAllClients(CurrentShopStock, os.time() + SHOP_RESTOCK_INTERVAL)
+	syncPlayerState(player)
+	NotifyRE:FireClient(player, "Bought 1x " .. cfg.DisplayName .. "!")
 end)
 
 PlantSeedRE.OnServerEvent:Connect(function(player, slotName: string, seedId: string)
@@ -273,6 +296,7 @@ PlantSeedRE.OnServerEvent:Connect(function(player, slotName: string, seedId: str
 
 	local model = buildCrystalTree(cfg, slotPart, player.UserId, slotName)
 	updatePlantVisual(model, cfg, 0.1, record.Mutations)
+	syncPlayerState(player)
 end)
 
 HarvestPlantRE.OnServerEvent:Connect(function(player, slotName: string)
@@ -281,14 +305,57 @@ end)
 
 SellAllRE.OnServerEvent:Connect(function(player)
 	local data = _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
-	if not data or #data.Harvested == 0 then return end
+	if not data or #data.Harvested == 0 then
+		NotifyRE:FireClient(player, "Nothing to sell yet!")
+		return
+	end
 
+	local count = #data.Harvested
 	local total = 0
 	for _, item in ipairs(data.Harvested) do
 		total += item.Value
 	end
 	data.Harvested = {}
 	_G.RiftGrove.Data.AddCoins(player, total)
+	syncPlayerState(player)
+	NotifyRE:FireClient(player, string.format("Sold %d crystals for %d Coins!", count, total))
+end)
+
+-- Wire SeedShop & SellStand ProximityPrompts if present in Workspace.Map
+task.spawn(function()
+	local map = Workspace:FindFirstChild("Map")
+	if not map then return end
+	local seedShop = map:FindFirstChild("SeedShop")
+	if seedShop then
+		local prompt = seedShop:FindFirstChildWhichIsA("ProximityPrompt", true)
+		if prompt then
+			prompt.Triggered:Connect(function(p)
+				OpenShopRE:FireClient(p)
+			end)
+		end
+	end
+	local sellStand = map:FindFirstChild("SellStand")
+	if sellStand then
+		local prompt = sellStand:FindFirstChildWhichIsA("ProximityPrompt", true)
+		if prompt then
+			prompt.Triggered:Connect(function(p)
+				local data = _G.RiftGrove.Data and _G.RiftGrove.Data.Get(p)
+				if not data or #data.Harvested == 0 then
+					NotifyRE:FireClient(p, "Nothing to sell yet!")
+					return
+				end
+				local count = #data.Harvested
+				local total = 0
+				for _, item in ipairs(data.Harvested) do
+					total += item.Value
+				end
+				data.Harvested = {}
+				_G.RiftGrove.Data.AddCoins(p, total)
+				syncPlayerState(p)
+				NotifyRE:FireClient(p, string.format("Sold %d crystals for %d Coins!", count, total))
+			end)
+		end
+	end
 end)
 
 -- Online-only growth update loop
@@ -321,10 +388,12 @@ task.spawn(function()
 	end
 end)
 
--- Restore saved plants when players join (resumes online-only progress)
+-- Restore saved plants and sync initial UI when players join (online-only progress)
 Players.PlayerAdded:Connect(function(player)
 	task.wait(2)
 	Farm.SpawnPlayerPlants(player)
+	syncPlayerState(player)
+	ShopUpdatedRE:FireClient(player, CurrentShopStock, os.time() + SHOP_RESTOCK_INTERVAL)
 end)
 
 _G.RiftGrove = _G.RiftGrove or {}
