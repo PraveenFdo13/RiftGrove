@@ -1,11 +1,10 @@
 -- UIController.client.luau
 -- Placed in StarterPlayer.StarterPlayerScripts.UIController
--- Builds and drives MainHUD, SeedShopUI, StoreUI, Seed Hotbar, and Toast Notifications procedurally.
+-- Builds and drives MainHUD, SeedShopUI, SellUI, TradeUI (Picker + Incoming + Dual-Pane), StoreUI, Hotbar, and Toasts.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
-local MarketplaceService = game:GetService("MarketplaceService")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -18,13 +17,23 @@ local FormatNumber = require(Modules:WaitForChild("FormatNumber"))
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local BuySeedRE = Remotes:WaitForChild("BuySeed") :: RemoteEvent
 local SellAllRE = Remotes:WaitForChild("SellAll") :: RemoteEvent
+local SellItemRE = Remotes:WaitForChild("SellItem") :: RemoteEvent
 local ShopUpdatedRE = Remotes:WaitForChild("ShopUpdated") :: RemoteEvent
 local WeatherChangedRE = Remotes:WaitForChild("WeatherChanged") :: RemoteEvent
 local StateSyncRE = Remotes:WaitForChild("StateSync") :: RemoteEvent
+local RequestSyncRE = Remotes:WaitForChild("RequestSync") :: RemoteEvent
 local NotifyRE = Remotes:WaitForChild("Notify") :: RemoteEvent
 local OpenShopRE = Remotes:WaitForChild("OpenShop") :: RemoteEvent
+local OpenSellRE = Remotes:WaitForChild("OpenSell") :: RemoteEvent
 
--- Shared client selection exposed via _G for FarmClient
+-- Trade Remotes
+local TradeRequestRE = Remotes:WaitForChild("TradeRequest") :: RemoteEvent
+local TradeResponseRE = Remotes:WaitForChild("TradeResponse") :: RemoteEvent
+local TradeUpdateOfferRE = Remotes:WaitForChild("TradeUpdateOffer") :: RemoteEvent
+local TradeReadyRE = Remotes:WaitForChild("TradeReady") :: RemoteEvent
+local TradeCancelRE = Remotes:WaitForChild("TradeCancel") :: RemoteEvent
+local TradeStateRE = Remotes:WaitForChild("TradeState") :: RemoteEvent
+
 _G.RiftGroveSelectedSeed = "QuartzSprout"
 
 local RARITY_COLORS = {
@@ -46,6 +55,11 @@ local SEED_ORDER = {
 	"VoidRiftTree",
 }
 
+local currentCoins = 100
+local currentSeeds: { [string]: number } = {}
+local currentHarvested: { any } = {}
+local currentTradeState: any = nil
+
 local function makeCorner(parent: Instance, radius: number)
 	local c = Instance.new("UICorner")
 	c.CornerRadius = UDim.new(0, radius)
@@ -60,6 +74,14 @@ local function makeStroke(parent: Instance, color: Color3, thickness: number)
 	s.Parent = parent
 end
 
+local function clearChildren(container: Instance)
+	for _, child in ipairs(container:GetChildren()) do
+		if not child:IsA("UIListLayout") and not child:IsA("UIGridLayout") and not child:IsA("UIPadding") then
+			child:Destroy()
+		end
+	end
+end
+
 -- Root ScreenGui
 local screenGui = Instance.new("ScreenGui")
 screenGui.Name = "RiftGroveHUD"
@@ -67,26 +89,27 @@ screenGui.ResetOnSpawn = false
 screenGui.IgnoreGuiInset = true
 screenGui.Parent = playerGui
 
--- Toast Notification Banner
+-- Toast Banner
 local toastLabel = Instance.new("TextLabel")
 toastLabel.Name = "Toast"
 toastLabel.AnchorPoint = Vector2.new(0.5, 0)
-toastLabel.Position = UDim2.new(0.5, 0, 0, 88)
-toastLabel.Size = UDim2.new(0, 420, 0, 38)
-toastLabel.BackgroundColor3 = Color3.fromRGB(22, 24, 38)
+toastLabel.Position = UDim2.new(0.5, 0, 0, 86)
+toastLabel.Size = UDim2.new(0, 440, 0, 38)
+toastLabel.BackgroundColor3 = Color3.fromRGB(20, 24, 38)
 toastLabel.BackgroundTransparency = 1
 toastLabel.TextTransparency = 1
 toastLabel.TextColor3 = Color3.fromRGB(255, 245, 200)
 toastLabel.Font = Enum.Font.GothamBold
-toastLabel.TextSize = 16
+toastLabel.TextSize = 15
 toastLabel.Text = ""
+toastLabel.ZIndex = 20
 toastLabel.Parent = screenGui
 makeCorner(toastLabel, 10)
 
 local function showToast(msg: string, color: Color3?)
 	toastLabel.Text = msg
 	toastLabel.TextColor3 = color or Color3.fromRGB(255, 245, 200)
-	toastLabel.BackgroundTransparency = 0.15
+	toastLabel.BackgroundTransparency = 0.12
 	toastLabel.TextTransparency = 0
 	task.delay(3, function()
 		if toastLabel.Text == msg then
@@ -101,7 +124,7 @@ end
 -- Top Left: Coins & Bag
 local statsFrame = Instance.new("Frame")
 statsFrame.Position = UDim2.new(0, 18, 0, 18)
-statsFrame.Size = UDim2.new(0, 210, 0, 74)
+statsFrame.Size = UDim2.new(0, 215, 0, 74)
 statsFrame.BackgroundColor3 = Color3.fromRGB(18, 22, 34)
 statsFrame.BackgroundTransparency = 0.15
 statsFrame.Parent = screenGui
@@ -114,7 +137,7 @@ coinsLabel.Size = UDim2.new(1, -28, 0, 30)
 coinsLabel.BackgroundTransparency = 1
 coinsLabel.TextXAlignment = Enum.TextXAlignment.Left
 coinsLabel.Font = Enum.Font.GothamBlack
-coinsLabel.TextSize = 22
+coinsLabel.TextSize = 21
 coinsLabel.TextColor3 = Color3.fromRGB(255, 220, 75)
 coinsLabel.Text = "Coins: 100"
 coinsLabel.Parent = statsFrame
@@ -127,7 +150,7 @@ bagLabel.TextXAlignment = Enum.TextXAlignment.Left
 bagLabel.Font = Enum.Font.GothamBold
 bagLabel.TextSize = 14
 bagLabel.TextColor3 = Color3.fromRGB(185, 215, 255)
-bagLabel.Text = "Bag: 0 harvested"
+bagLabel.Text = "Bag: 0 crystals"
 bagLabel.Parent = statsFrame
 
 -- Top Center: Weather Banner & Timer
@@ -161,11 +184,11 @@ weatherTimer.TextColor3 = Color3.fromRGB(170, 185, 215)
 weatherTimer.Text = "Next storm in 10:00"
 weatherTimer.Parent = weatherFrame
 
--- Top Right: Action Buttons
+-- Top Right: Action Buttons (Shop, Sell, Trade, Store)
 local actionsFrame = Instance.new("Frame")
 actionsFrame.AnchorPoint = Vector2.new(1, 0)
 actionsFrame.Position = UDim2.new(1, -18, 0, 18)
-actionsFrame.Size = UDim2.new(0, 270, 0, 44)
+actionsFrame.Size = UDim2.new(0, 352, 0, 44)
 actionsFrame.BackgroundTransparency = 1
 actionsFrame.Parent = screenGui
 
@@ -177,7 +200,7 @@ actionsLayout.Parent = actionsFrame
 
 local function makeTopBtn(text: string, color: Color3): TextButton
 	local btn = Instance.new("TextButton")
-	btn.Size = UDim2.new(0, 82, 0, 42)
+	btn.Size = UDim2.new(0, 80, 0, 42)
 	btn.BackgroundColor3 = color
 	btn.Text = text
 	btn.TextColor3 = Color3.new(1, 1, 1)
@@ -189,8 +212,9 @@ local function makeTopBtn(text: string, color: Color3): TextButton
 end
 
 local shopBtn = makeTopBtn("Shop", Color3.fromRGB(55, 140, 225))
-local sellBtn = makeTopBtn("Sell", Color3.fromRGB(60, 185, 105))
-local storeBtn = makeTopBtn("Store", Color3.fromRGB(165, 85, 235))
+local sellBtn = makeTopBtn("Sell", Color3.fromRGB(55, 185, 105))
+local tradeBtn = makeTopBtn("Trade", Color3.fromRGB(235, 145, 45))
+local storeBtn = makeTopBtn("Store", Color3.fromRGB(155, 80, 235))
 
 -- Bottom Seed Hotbar
 local hotbar = Instance.new("Frame")
@@ -211,7 +235,6 @@ hotbarLayout.Padding = UDim.new(0, 6)
 hotbarLayout.Parent = hotbar
 
 local seedButtons: { [string]: TextButton } = {}
-local currentSeeds: { [string]: number } = {}
 
 local function refreshHotbar()
 	for _, seedId in ipairs(SEED_ORDER) do
@@ -251,47 +274,57 @@ for _, seedId in ipairs(SEED_ORDER) do
 	seedButtons[seedId] = btn
 end
 
--- Seed Shop Modal
-local shopPanel = Instance.new("Frame")
-shopPanel.AnchorPoint = Vector2.new(0.5, 0.5)
-shopPanel.Position = UDim2.new(0.5, 0, 0.5, 0)
-shopPanel.Size = UDim2.new(0, 480, 0, 410)
-shopPanel.BackgroundColor3 = Color3.fromRGB(20, 24, 38)
-shopPanel.Visible = false
-shopPanel.Parent = screenGui
-makeCorner(shopPanel, 14)
-makeStroke(shopPanel, Color3.fromRGB(80, 150, 245), 2)
+-- Helper to create a clean modal frame
+local function makeModal(title: string, width: number, height: number, borderColor: Color3): (Frame, TextLabel)
+	local panel = Instance.new("Frame")
+	panel.AnchorPoint = Vector2.new(0.5, 0.5)
+	panel.Position = UDim2.new(0.5, 0, 0.5, 0)
+	panel.Size = UDim2.new(0, width, 0, height)
+	panel.BackgroundColor3 = Color3.fromRGB(20, 24, 38)
+	panel.Visible = false
+	panel.ZIndex = 10
+	panel.Parent = screenGui
+	makeCorner(panel, 14)
+	makeStroke(panel, borderColor, 2)
 
-local shopHeader = Instance.new("TextLabel")
-shopHeader.Position = UDim2.new(0, 16, 0, 10)
-shopHeader.Size = UDim2.new(1, -80, 0, 32)
-shopHeader.BackgroundTransparency = 1
-shopHeader.TextXAlignment = Enum.TextXAlignment.Left
-shopHeader.Font = Enum.Font.GothamBlack
-shopHeader.TextSize = 20
-shopHeader.TextColor3 = Color3.new(1, 1, 1)
-shopHeader.Text = "Seed Shop"
-shopHeader.Parent = shopPanel
+	local header = Instance.new("TextLabel")
+	header.Position = UDim2.new(0, 16, 0, 10)
+	header.Size = UDim2.new(1, -70, 0, 32)
+	header.BackgroundTransparency = 1
+	header.TextXAlignment = Enum.TextXAlignment.Left
+	header.Font = Enum.Font.GothamBlack
+	header.TextSize = 20
+	header.TextColor3 = Color3.new(1, 1, 1)
+	header.Text = title
+	header.ZIndex = 11
+	header.Parent = panel
 
-local shopClose = Instance.new("TextButton")
-shopClose.AnchorPoint = Vector2.new(1, 0)
-shopClose.Position = UDim2.new(1, -12, 0, 10)
-shopClose.Size = UDim2.new(0, 34, 0, 32)
-shopClose.BackgroundColor3 = Color3.fromRGB(200, 65, 75)
-shopClose.Text = "X"
-shopClose.TextColor3 = Color3.new(1, 1, 1)
-shopClose.Font = Enum.Font.GothamBold
-shopClose.TextSize = 15
-shopClose.Parent = shopPanel
-makeCorner(shopClose, 8)
-shopClose.MouseButton1Click:Connect(function() shopPanel.Visible = false end)
+	local closeBtn = Instance.new("TextButton")
+	closeBtn.AnchorPoint = Vector2.new(1, 0)
+	closeBtn.Position = UDim2.new(1, -12, 0, 10)
+	closeBtn.Size = UDim2.new(0, 34, 0, 32)
+	closeBtn.BackgroundColor3 = Color3.fromRGB(200, 65, 75)
+	closeBtn.Text = "X"
+	closeBtn.TextColor3 = Color3.new(1, 1, 1)
+	closeBtn.Font = Enum.Font.GothamBold
+	closeBtn.TextSize = 15
+	closeBtn.ZIndex = 11
+	closeBtn.Parent = panel
+	makeCorner(closeBtn, 8)
+	closeBtn.MouseButton1Click:Connect(function() panel.Visible = false end)
 
+	return panel, header
+end
+
+-- 1. SEED SHOP MODAL
+local shopPanel = makeModal("Seed Shop", 490, 420, Color3.fromRGB(80, 150, 245))
 local shopList = Instance.new("ScrollingFrame")
 shopList.Position = UDim2.new(0, 14, 0, 52)
 shopList.Size = UDim2.new(1, -28, 1, -66)
 shopList.BackgroundTransparency = 1
 shopList.ScrollBarThickness = 6
 shopList.CanvasSize = UDim2.new(0, 0, 0, #SEED_ORDER * 58)
+shopList.ZIndex = 11
 shopList.Parent = shopPanel
 
 local shopListLayout = Instance.new("UIListLayout")
@@ -305,42 +338,46 @@ for _, seedId in ipairs(SEED_ORDER) do
 	local row = Instance.new("Frame")
 	row.Size = UDim2.new(1, -10, 0, 52)
 	row.BackgroundColor3 = Color3.fromRGB(30, 35, 54)
+	row.ZIndex = 11
 	row.Parent = shopList
 	makeCorner(row, 8)
 	makeStroke(row, RARITY_COLORS[cfg.Rarity], 1.2)
 
 	local nameLbl = Instance.new("TextLabel")
 	nameLbl.Position = UDim2.new(0, 12, 0, 4)
-	nameLbl.Size = UDim2.new(0.55, 0, 0, 22)
+	nameLbl.Size = UDim2.new(0.6, 0, 0, 22)
 	nameLbl.BackgroundTransparency = 1
 	nameLbl.TextXAlignment = Enum.TextXAlignment.Left
 	nameLbl.Font = Enum.Font.GothamBold
 	nameLbl.TextSize = 14
 	nameLbl.TextColor3 = RARITY_COLORS[cfg.Rarity]
 	nameLbl.Text = string.format("%s (%s)", cfg.DisplayName, cfg.Rarity)
+	nameLbl.ZIndex = 12
 	nameLbl.Parent = row
 
 	local infoLbl = Instance.new("TextLabel")
 	infoLbl.Position = UDim2.new(0, 12, 0, 26)
-	infoLbl.Size = UDim2.new(0.6, 0, 0, 20)
+	infoLbl.Size = UDim2.new(0.65, 0, 0, 20)
 	infoLbl.BackgroundTransparency = 1
 	infoLbl.TextXAlignment = Enum.TextXAlignment.Left
 	infoLbl.Font = Enum.Font.Gotham
 	infoLbl.TextSize = 12
 	infoLbl.TextColor3 = Color3.fromRGB(190, 205, 225)
-	infoLbl.Text = string.format("Grow: %ds | Base: %s | Stock: 0", cfg.GrowTime, FormatNumber(cfg.BaseValue))
+	infoLbl.Text = string.format("Grow: %ds | Base: %s | Stock: ...", cfg.GrowTime, FormatNumber(cfg.BaseValue))
+	infoLbl.ZIndex = 12
 	infoLbl.Parent = row
 	stockLabels[seedId] = infoLbl
 
 	local buyBtn = Instance.new("TextButton")
 	buyBtn.AnchorPoint = Vector2.new(1, 0.5)
 	buyBtn.Position = UDim2.new(1, -10, 0.5, 0)
-	buyBtn.Size = UDim2.new(0, 108, 0, 34)
+	buyBtn.Size = UDim2.new(0, 110, 0, 34)
 	buyBtn.BackgroundColor3 = Color3.fromRGB(55, 175, 100)
 	buyBtn.Text = "Buy " .. FormatNumber(cfg.Cost)
 	buyBtn.TextColor3 = Color3.new(1, 1, 1)
 	buyBtn.Font = Enum.Font.GothamBold
 	buyBtn.TextSize = 13
+	buyBtn.ZIndex = 12
 	buyBtn.Parent = row
 	makeCorner(buyBtn, 8)
 	buyBtn.MouseButton1Click:Connect(function()
@@ -348,44 +385,410 @@ for _, seedId in ipairs(SEED_ORDER) do
 	end)
 end
 
--- Store Modal (Robux passes & dev products placeholder)
-local storePanel = Instance.new("Frame")
-storePanel.AnchorPoint = Vector2.new(0.5, 0.5)
-storePanel.Position = UDim2.new(0.5, 0, 0.5, 0)
-storePanel.Size = UDim2.new(0, 420, 0, 310)
-storePanel.BackgroundColor3 = Color3.fromRGB(24, 18, 38)
-storePanel.Visible = false
-storePanel.Parent = screenGui
-makeCorner(storePanel, 14)
-makeStroke(storePanel, Color3.fromRGB(175, 95, 255), 2)
+-- 2. SELL MODAL (Individual + Sell All)
+local sellPanel = makeModal("Crystal Merchant — Sell", 490, 410, Color3.fromRGB(65, 210, 120))
+local sellAllBtn = Instance.new("TextButton")
+sellAllBtn.Position = UDim2.new(0, 14, 0, 50)
+sellAllBtn.Size = UDim2.new(1, -28, 0, 40)
+sellAllBtn.BackgroundColor3 = Color3.fromRGB(50, 185, 100)
+sellAllBtn.TextColor3 = Color3.new(1, 1, 1)
+sellAllBtn.Font = Enum.Font.GothamBlack
+sellAllBtn.TextSize = 16
+sellAllBtn.Text = "Sell All (0 Coins)"
+sellAllBtn.ZIndex = 11
+sellAllBtn.Parent = sellPanel
+makeCorner(sellAllBtn, 10)
+sellAllBtn.MouseButton1Click:Connect(function()
+	SellAllRE:FireServer()
+end)
 
-local storeHeader = Instance.new("TextLabel")
-storeHeader.Position = UDim2.new(0, 16, 0, 10)
-storeHeader.Size = UDim2.new(1, -80, 0, 32)
-storeHeader.BackgroundTransparency = 1
-storeHeader.TextXAlignment = Enum.TextXAlignment.Left
-storeHeader.Font = Enum.Font.GothamBlack
-storeHeader.TextSize = 20
-storeHeader.TextColor3 = Color3.new(1, 1, 1)
-storeHeader.Text = "Rift Store (Robux)"
-storeHeader.Parent = storePanel
+local sellList = Instance.new("ScrollingFrame")
+sellList.Position = UDim2.new(0, 14, 0, 100)
+sellList.Size = UDim2.new(1, -28, 1, -114)
+sellList.BackgroundTransparency = 1
+sellList.ScrollBarThickness = 6
+sellList.ZIndex = 11
+sellList.Parent = sellPanel
+local sellLayout = Instance.new("UIListLayout")
+sellLayout.Padding = UDim.new(0, 6)
+sellLayout.Parent = sellList
 
-local storeClose = Instance.new("TextButton")
-storeClose.AnchorPoint = Vector2.new(1, 0)
-storeClose.Position = UDim2.new(1, -12, 0, 10)
-storeClose.Size = UDim2.new(0, 34, 0, 32)
-storeClose.BackgroundColor3 = Color3.fromRGB(200, 65, 75)
-storeClose.Text = "X"
-storeClose.TextColor3 = Color3.new(1, 1, 1)
-storeClose.Font = Enum.Font.GothamBold
-storeClose.TextSize = 15
-storeClose.Parent = storePanel
-makeCorner(storeClose, 8)
-storeClose.MouseButton1Click:Connect(function() storePanel.Visible = false end)
+local function refreshSellModal()
+	clearChildren(sellList)
+	local total = 0
+	for _, item in ipairs(currentHarvested) do
+		total += (item.Value or 0)
+		local row = Instance.new("Frame")
+		row.Size = UDim2.new(1, -10, 0, 48)
+		row.BackgroundColor3 = Color3.fromRGB(28, 36, 52)
+		row.ZIndex = 11
+		row.Parent = sellList
+		makeCorner(row, 8)
 
+		local mutText = (item.Mutations and #item.Mutations > 0)
+			and (" [" .. table.concat(item.Mutations, "+") .. " " .. tostring(item.Multiplier or 1) .. "x]")
+			or ""
+
+		local lbl = Instance.new("TextLabel")
+		lbl.Position = UDim2.new(0, 12, 0, 0)
+		lbl.Size = UDim2.new(0.68, 0, 1, 0)
+		lbl.BackgroundTransparency = 1
+		lbl.TextXAlignment = Enum.TextXAlignment.Left
+		lbl.Font = Enum.Font.GothamBold
+		lbl.TextSize = 13
+		lbl.TextColor3 = Color3.fromRGB(230, 240, 255)
+		lbl.Text = (item.DisplayName or item.SeedId) .. mutText
+		lbl.ZIndex = 12
+		lbl.Parent = row
+
+		local sBtn = Instance.new("TextButton")
+		sBtn.AnchorPoint = Vector2.new(1, 0.5)
+		sBtn.Position = UDim2.new(1, -8, 0.5, 0)
+		sBtn.Size = UDim2.new(0, 110, 0, 32)
+		sBtn.BackgroundColor3 = Color3.fromRGB(60, 175, 100)
+		sBtn.TextColor3 = Color3.new(1, 1, 1)
+		sBtn.Font = Enum.Font.GothamBold
+		sBtn.TextSize = 12
+		sBtn.Text = "Sell " .. FormatNumber(item.Value or 0)
+		sBtn.ZIndex = 12
+		sBtn.Parent = row
+		makeCorner(sBtn, 8)
+		sBtn.MouseButton1Click:Connect(function()
+			SellItemRE:FireServer(item.Uid)
+		end)
+	end
+
+	if #currentHarvested == 0 then
+		local empty = Instance.new("TextLabel")
+		empty.Size = UDim2.new(1, 0, 0, 40)
+		empty.BackgroundTransparency = 1
+		empty.Font = Enum.Font.GothamMedium
+		empty.TextSize = 14
+		empty.TextColor3 = Color3.fromRGB(165, 180, 205)
+		empty.Text = "No harvested crystals yet. Plant seeds on your plot and press E to harvest!"
+		empty.TextWrapped = true
+		empty.ZIndex = 12
+		empty.Parent = sellList
+	end
+
+	sellList.CanvasSize = UDim2.new(0, 0, 0, math.max(50, #currentHarvested * 54))
+	sellAllBtn.Text = string.format("Sell All (%s Coins)", FormatNumber(total))
+end
+
+-- 3. TRADE PICKER MODAL
+local tradePickerPanel = makeModal("Trade With Players", 400, 340, Color3.fromRGB(240, 155, 50))
+local playerList = Instance.new("ScrollingFrame")
+playerList.Position = UDim2.new(0, 14, 0, 52)
+playerList.Size = UDim2.new(1, -28, 1, -66)
+playerList.BackgroundTransparency = 1
+playerList.ScrollBarThickness = 6
+playerList.ZIndex = 11
+playerList.Parent = tradePickerPanel
+local playerListLayout = Instance.new("UIListLayout")
+playerListLayout.Padding = UDim.new(0, 6)
+playerListLayout.Parent = playerList
+
+local function refreshTradePicker()
+	clearChildren(playerList)
+	local count = 0
+	for _, other in ipairs(Players:GetPlayers()) do
+		if other ~= player then
+			count += 1
+			local row = Instance.new("Frame")
+			row.Size = UDim2.new(1, -10, 0, 44)
+			row.BackgroundColor3 = Color3.fromRGB(32, 36, 54)
+			row.ZIndex = 11
+			row.Parent = playerList
+			makeCorner(row, 8)
+
+			local lbl = Instance.new("TextLabel")
+			lbl.Position = UDim2.new(0, 12, 0, 0)
+			lbl.Size = UDim2.new(0.6, 0, 1, 0)
+			lbl.BackgroundTransparency = 1
+			lbl.TextXAlignment = Enum.TextXAlignment.Left
+			lbl.Font = Enum.Font.GothamBold
+			lbl.TextSize = 14
+			lbl.TextColor3 = Color3.new(1, 1, 1)
+			lbl.Text = other.DisplayName
+			lbl.ZIndex = 12
+			lbl.Parent = row
+
+			local reqBtn = Instance.new("TextButton")
+			reqBtn.AnchorPoint = Vector2.new(1, 0.5)
+			reqBtn.Position = UDim2.new(1, -8, 0.5, 0)
+			reqBtn.Size = UDim2.new(0, 110, 0, 30)
+			reqBtn.BackgroundColor3 = Color3.fromRGB(235, 145, 45)
+			reqBtn.Text = "Trade"
+			reqBtn.TextColor3 = Color3.new(1, 1, 1)
+			reqBtn.Font = Enum.Font.GothamBold
+			reqBtn.TextSize = 13
+			reqBtn.ZIndex = 12
+			reqBtn.Parent = row
+			makeCorner(reqBtn, 8)
+			reqBtn.MouseButton1Click:Connect(function()
+				TradeRequestRE:FireServer(other.UserId)
+				tradePickerPanel.Visible = false
+			end)
+		end
+	end
+
+	if count == 0 then
+		local empty = Instance.new("TextLabel")
+		empty.Size = UDim2.new(1, -10, 0, 60)
+		empty.BackgroundTransparency = 1
+		empty.TextWrapped = true
+		empty.Font = Enum.Font.GothamMedium
+		empty.TextSize = 14
+		empty.TextColor3 = Color3.fromRGB(185, 195, 220)
+		empty.Text = "No other players in this server yet.\nTo test trading in Studio, go to Test → Start Local Server (2 Players)!"
+		empty.ZIndex = 12
+		empty.Parent = playerList
+	end
+	playerList.CanvasSize = UDim2.new(0, 0, 0, math.max(70, count * 50))
+end
+
+-- 4. INCOMING TRADE REQUEST POPUP
+local incomingFrame = Instance.new("Frame")
+incomingFrame.AnchorPoint = Vector2.new(0.5, 0)
+incomingFrame.Position = UDim2.new(0.5, 0, 0, 132)
+incomingFrame.Size = UDim2.new(0, 360, 0, 96)
+incomingFrame.BackgroundColor3 = Color3.fromRGB(24, 28, 46)
+incomingFrame.Visible = false
+incomingFrame.ZIndex = 18
+incomingFrame.Parent = screenGui
+makeCorner(incomingFrame, 12)
+makeStroke(incomingFrame, Color3.fromRGB(245, 165, 55), 2)
+
+local incomingText = Instance.new("TextLabel")
+incomingText.Position = UDim2.new(0, 12, 0, 8)
+incomingText.Size = UDim2.new(1, -24, 0, 34)
+incomingText.BackgroundTransparency = 1
+incomingText.Font = Enum.Font.GothamBold
+incomingText.TextSize = 15
+incomingText.TextColor3 = Color3.new(1, 1, 1)
+incomingText.Text = "Incoming Trade Request"
+incomingText.ZIndex = 19
+incomingText.Parent = incomingFrame
+
+local pendingFromUserId: number? = nil
+
+local acceptTradeBtn = Instance.new("TextButton")
+acceptTradeBtn.Position = UDim2.new(0, 20, 0, 48)
+acceptTradeBtn.Size = UDim2.new(0, 148, 0, 36)
+acceptTradeBtn.BackgroundColor3 = Color3.fromRGB(55, 185, 100)
+acceptTradeBtn.Text = "Accept"
+acceptTradeBtn.TextColor3 = Color3.new(1, 1, 1)
+acceptTradeBtn.Font = Enum.Font.GothamBold
+acceptTradeBtn.TextSize = 14
+acceptTradeBtn.ZIndex = 19
+acceptTradeBtn.Parent = incomingFrame
+makeCorner(acceptTradeBtn, 8)
+
+local declineTradeBtn = Instance.new("TextButton")
+declineTradeBtn.AnchorPoint = Vector2.new(1, 0)
+declineTradeBtn.Position = UDim2.new(1, -20, 0, 48)
+declineTradeBtn.Size = UDim2.new(0, 148, 0, 36)
+declineTradeBtn.BackgroundColor3 = Color3.fromRGB(205, 65, 75)
+declineTradeBtn.Text = "Decline"
+declineTradeBtn.TextColor3 = Color3.new(1, 1, 1)
+declineTradeBtn.Font = Enum.Font.GothamBold
+declineTradeBtn.TextSize = 14
+declineTradeBtn.ZIndex = 19
+declineTradeBtn.Parent = incomingFrame
+makeCorner(declineTradeBtn, 8)
+
+acceptTradeBtn.MouseButton1Click:Connect(function()
+	if pendingFromUserId then
+		TradeResponseRE:FireServer(pendingFromUserId, true)
+		pendingFromUserId = nil
+	end
+	incomingFrame.Visible = false
+end)
+
+declineTradeBtn.MouseButton1Click:Connect(function()
+	if pendingFromUserId then
+		TradeResponseRE:FireServer(pendingFromUserId, false)
+		pendingFromUserId = nil
+	end
+	incomingFrame.Visible = false
+end)
+
+-- 5. ACTIVE DUAL-PANE TRADE WINDOW
+local tradeWindow, tradeHeader = makeModal("Trading", 620, 440, Color3.fromRGB(245, 165, 55))
+
+local myPane = Instance.new("ScrollingFrame")
+myPane.Position = UDim2.new(0, 14, 0, 52)
+myPane.Size = UDim2.new(0.48, -10, 1, -118)
+myPane.BackgroundColor3 = Color3.fromRGB(26, 30, 48)
+myPane.ScrollBarThickness = 5
+myPane.ZIndex = 11
+myPane.Parent = tradeWindow
+makeCorner(myPane, 10)
+local myPaneLayout = Instance.new("UIListLayout")
+myPaneLayout.Padding = UDim.new(0, 5)
+myPaneLayout.Parent = myPane
+
+local theirPane = Instance.new("ScrollingFrame")
+theirPane.AnchorPoint = Vector2.new(1, 0)
+theirPane.Position = UDim2.new(1, -14, 0, 52)
+theirPane.Size = UDim2.new(0.48, -10, 1, -118)
+theirPane.BackgroundColor3 = Color3.fromRGB(26, 30, 48)
+theirPane.ScrollBarThickness = 5
+theirPane.ZIndex = 11
+theirPane.Parent = tradeWindow
+makeCorner(theirPane, 10)
+local theirPaneLayout = Instance.new("UIListLayout")
+theirPaneLayout.Padding = UDim.new(0, 5)
+theirPaneLayout.Parent = theirPane
+
+local readyBtn = Instance.new("TextButton")
+readyBtn.AnchorPoint = Vector2.new(0, 1)
+readyBtn.Position = UDim2.new(0, 14, 1, -12)
+readyBtn.Size = UDim2.new(0, 280, 0, 42)
+readyBtn.BackgroundColor3 = Color3.fromRGB(55, 185, 100)
+readyBtn.Text = "Ready Up"
+readyBtn.TextColor3 = Color3.new(1, 1, 1)
+readyBtn.Font = Enum.Font.GothamBlack
+readyBtn.TextSize = 15
+readyBtn.ZIndex = 12
+readyBtn.Parent = tradeWindow
+makeCorner(readyBtn, 10)
+
+local cancelTradeBtn = Instance.new("TextButton")
+cancelTradeBtn.AnchorPoint = Vector2.new(1, 1)
+cancelTradeBtn.Position = UDim2.new(1, -14, 1, -12)
+cancelTradeBtn.Size = UDim2.new(0, 280, 0, 42)
+cancelTradeBtn.BackgroundColor3 = Color3.fromRGB(205, 65, 75)
+cancelTradeBtn.Text = "Cancel Trade"
+cancelTradeBtn.TextColor3 = Color3.new(1, 1, 1)
+cancelTradeBtn.Font = Enum.Font.GothamBlack
+cancelTradeBtn.TextSize = 15
+cancelTradeBtn.ZIndex = 12
+cancelTradeBtn.Parent = tradeWindow
+makeCorner(cancelTradeBtn, 10)
+
+readyBtn.MouseButton1Click:Connect(function()
+	TradeReadyRE:FireServer()
+end)
+
+cancelTradeBtn.MouseButton1Click:Connect(function()
+	TradeCancelRE:FireServer()
+end)
+
+local function addTradeRow(parent: Instance, text: string, btnText: string?, btnColor: Color3?, onClick: (() -> ())?)
+	local row = Instance.new("Frame")
+	row.Size = UDim2.new(1, -8, 0, 34)
+	row.BackgroundColor3 = Color3.fromRGB(36, 42, 64)
+	row.ZIndex = 12
+	row.Parent = parent
+	makeCorner(row, 6)
+
+	local lbl = Instance.new("TextLabel")
+	lbl.Position = UDim2.new(0, 8, 0, 0)
+	lbl.Size = UDim2.new(btnText and 0.65 or 0.94, 0, 1, 0)
+	lbl.BackgroundTransparency = 1
+	lbl.TextXAlignment = Enum.TextXAlignment.Left
+	lbl.Font = Enum.Font.GothamBold
+	lbl.TextSize = 12
+	lbl.TextColor3 = Color3.new(1, 1, 1)
+	lbl.Text = text
+	lbl.ZIndex = 13
+	lbl.Parent = row
+
+	if btnText and onClick then
+		local b = Instance.new("TextButton")
+		b.AnchorPoint = Vector2.new(1, 0.5)
+		b.Position = UDim2.new(1, -6, 0.5, 0)
+		b.Size = UDim2.new(0, 74, 0, 26)
+		b.BackgroundColor3 = btnColor or Color3.fromRGB(70, 145, 235)
+		b.Text = btnText
+		b.TextColor3 = Color3.new(1, 1, 1)
+		b.Font = Enum.Font.GothamBold
+		b.TextSize = 11
+		b.ZIndex = 13
+		b.Parent = row
+		makeCorner(b, 6)
+		b.MouseButton1Click:Connect(onClick)
+	end
+end
+
+local function renderTradeWindow()
+	if not currentTradeState or not currentTradeState.Active then
+		tradeWindow.Visible = false
+		return
+	end
+	tradeWindow.Visible = true
+	tradeHeader.Text = "Trading with " .. (currentTradeState.PartnerName or "Player")
+
+	local myOffer = currentTradeState.MyOffer
+	local theirOffer = currentTradeState.TheirOffer
+
+	-- Render Left Pane (Your Offer + Controls to add/remove)
+	clearChildren(myPane)
+	addTradeRow(myPane, "YOUR OFFER" .. (myOffer.Ready and " [READY]" or ""), nil, nil, nil)
+	addTradeRow(myPane, "Coins: " .. FormatNumber(myOffer.Coins or 0), "+100", Color3.fromRGB(220, 175, 45), function()
+		TradeUpdateOfferRE:FireServer({ Action = "SetCoins", Amount = (myOffer.Coins or 0) + 100 })
+	end)
+	if (myOffer.Coins or 0) > 0 then
+		addTradeRow(myPane, "Reset Offered Coins", "Clear", Color3.fromRGB(190, 70, 80), function()
+			TradeUpdateOfferRE:FireServer({ Action = "SetCoins", Amount = 0 })
+		end)
+	end
+
+	-- Seeds you own -> +1 / -1
+	for _, seedId in ipairs(SEED_ORDER) do
+		local owned = currentSeeds[seedId] or 0
+		local offered = (myOffer.Seeds and myOffer.Seeds[seedId]) or 0
+		if owned > 0 or offered > 0 then
+			local cfg = SeedData[seedId]
+			addTradeRow(myPane, string.format("%s (%d/%d)", cfg.DisplayName, offered, owned), offered < owned and "+1" or "Remove", offered < owned and Color3.fromRGB(60, 170, 105) or Color3.fromRGB(195, 70, 80), function()
+				if offered < owned then
+					TradeUpdateOfferRE:FireServer({ Action = "AddSeed", Id = seedId })
+				else
+					TradeUpdateOfferRE:FireServer({ Action = "RemoveSeed", Id = seedId })
+				end
+			end)
+		end
+	end
+
+	-- Harvested Crystals -> Add / Remove
+	local offeredUids: { [string]: boolean } = {}
+	for _, item in ipairs(myOffer.Crystals or {}) do
+		offeredUids[item.Uid] = true
+	end
+	for _, item in ipairs(currentHarvested) do
+		local inOffer = offeredUids[item.Uid] == true
+		addTradeRow(myPane, string.format("%s (%s)", item.DisplayName or item.SeedId, FormatNumber(item.Value or 0)), inOffer and "Remove" or "Add", inOffer and Color3.fromRGB(195, 70, 80) or Color3.fromRGB(65, 145, 235), function()
+			TradeUpdateOfferRE:FireServer({ Action = inOffer and "RemoveCrystal" or "AddCrystal", Id = item.Uid })
+		end)
+	end
+	myPane.CanvasSize = UDim2.new(0, 0, 0, #myPane:GetChildren() * 40)
+
+	-- Render Right Pane (Partner's Offer)
+	clearChildren(theirPane)
+	addTradeRow(theirPane, (currentTradeState.PartnerName or "Partner") .. "'S OFFER" .. (theirOffer.Ready and " [READY]" or ""), nil, nil, nil)
+	addTradeRow(theirPane, "Coins: " .. FormatNumber(theirOffer.Coins or 0), nil, nil, nil)
+	for seedId, qty in pairs(theirOffer.Seeds or {}) do
+		if qty > 0 then
+			local cfg = SeedData[seedId]
+			addTradeRow(theirPane, string.format("%s x%d", cfg and cfg.DisplayName or seedId, qty), nil, nil, nil)
+		end
+	end
+	for _, item in ipairs(theirOffer.Crystals or {}) do
+		local mutText = (item.Mutations and #item.Mutations > 0) and (" [" .. table.concat(item.Mutations, "+") .. "]") or ""
+		addTradeRow(theirPane, string.format("%s%s (%s)", item.DisplayName or item.SeedId, mutText, FormatNumber(item.Value or 0)), nil, nil, nil)
+	end
+	theirPane.CanvasSize = UDim2.new(0, 0, 0, #theirPane:GetChildren() * 40)
+
+	readyBtn.Text = myOffer.Ready and "Unready (Waiting...)" or "Ready Up"
+	readyBtn.BackgroundColor3 = myOffer.Ready and Color3.fromRGB(220, 165, 45) or Color3.fromRGB(55, 185, 100)
+end
+
+-- 6. STORE MODAL
+local storePanel = makeModal("Rift Store (Robux)", 420, 310, Color3.fromRGB(175, 95, 255))
 local storeNote = Instance.new("TextLabel")
 storeNote.Position = UDim2.new(0, 16, 0, 52)
-storeNote.Size = UDim2.new(1, -32, 0, 220)
+storeNote.Size = UDim2.new(1, -32, 0, 230)
 storeNote.BackgroundTransparency = 1
 storeNote.TextXAlignment = Enum.TextXAlignment.Left
 storeNote.TextYAlignment = Enum.TextYAlignment.Top
@@ -393,6 +796,7 @@ storeNote.TextWrapped = true
 storeNote.Font = Enum.Font.GothamMedium
 storeNote.TextSize = 14
 storeNote.TextColor3 = Color3.fromRGB(220, 210, 245)
+storeNote.ZIndex = 11
 storeNote.Text = [[Game Passes:
 • Auto-Harvest & Sell — 199 R$
 • 2x Mutation Luck — 349 R$
@@ -406,35 +810,70 @@ Developer Products:
 • Instant Grow All — 39 R$
 • Starter Pack — 49 R$
 
-(Add your published IDs in StoreHandler.server.luau to enable purchases.)]]
+(Add your published IDs in StoreHandler.server.luau.)]]
 storeNote.Parent = storePanel
 
--- Wire top buttons
-shopBtn.MouseButton1Click:Connect(function()
-	storePanel.Visible = false
-	shopPanel.Visible = not shopPanel.Visible
-end)
-storeBtn.MouseButton1Click:Connect(function()
+-- Modal visibility helper
+local function closeAllModals()
 	shopPanel.Visible = false
-	storePanel.Visible = not storePanel.Visible
+	sellPanel.Visible = false
+	tradePickerPanel.Visible = false
+	storePanel.Visible = false
+end
+
+shopBtn.MouseButton1Click:Connect(function()
+	local wasOpen = shopPanel.Visible
+	closeAllModals()
+	shopPanel.Visible = not wasOpen
+	if shopPanel.Visible then RequestSyncRE:FireServer() end
 end)
+
 sellBtn.MouseButton1Click:Connect(function()
-	SellAllRE:FireServer()
+	local wasOpen = sellPanel.Visible
+	closeAllModals()
+	sellPanel.Visible = not wasOpen
+	if sellPanel.Visible then
+		RequestSyncRE:FireServer()
+		refreshSellModal()
+	end
+end)
+
+tradeBtn.MouseButton1Click:Connect(function()
+	local wasOpen = tradePickerPanel.Visible
+	closeAllModals()
+	tradePickerPanel.Visible = not wasOpen
+	if tradePickerPanel.Visible then refreshTradePicker() end
+end)
+
+storeBtn.MouseButton1Click:Connect(function()
+	local wasOpen = storePanel.Visible
+	closeAllModals()
+	storePanel.Visible = not wasOpen
 end)
 
 OpenShopRE.OnClientEvent:Connect(function()
-	storePanel.Visible = false
+	closeAllModals()
 	shopPanel.Visible = true
+end)
+
+OpenSellRE.OnClientEvent:Connect(function()
+	closeAllModals()
+	refreshSellModal()
+	sellPanel.Visible = true
 end)
 
 -- Remote Listeners
 local nextWeatherAt = os.time() + MutationData.WeatherInterval
 
 StateSyncRE.OnClientEvent:Connect(function(state)
-	coinsLabel.Text = "Coins: " .. FormatNumber(state.Coins or 0)
-	bagLabel.Text = string.format("Bag: %d harvested", state.HarvestedCount or 0)
+	currentCoins = state.Coins or 0
 	currentSeeds = state.Seeds or {}
+	currentHarvested = state.Harvested or {}
+	coinsLabel.Text = "Coins: " .. FormatNumber(currentCoins)
+	bagLabel.Text = string.format("Bag: %d crystals", #currentHarvested)
 	refreshHotbar()
+	if sellPanel.Visible then refreshSellModal() end
+	if tradeWindow.Visible then renderTradeWindow() end
 end)
 
 ShopUpdatedRE.OnClientEvent:Connect(function(stock, _nextRestockAt)
@@ -446,7 +885,6 @@ ShopUpdatedRE.OnClientEvent:Connect(function(stock, _nextRestockAt)
 			lbl.Text = string.format("Grow: %ds | Base: %s | Stock: %d", cfg.GrowTime, FormatNumber(cfg.BaseValue), count)
 		end
 	end
-	showToast("Seed Shop restocked!", Color3.fromRGB(110, 215, 255))
 end)
 
 WeatherChangedRE.OnClientEvent:Connect(function(payload)
@@ -468,6 +906,28 @@ NotifyRE.OnClientEvent:Connect(function(msg: string)
 	showToast(msg, Color3.fromRGB(145, 255, 175))
 end)
 
+TradeRequestRE.OnClientEvent:Connect(function(payload)
+	if payload and payload.FromUserId then
+		pendingFromUserId = payload.FromUserId
+		incomingText.Text = (payload.FromName or "Someone") .. " wants to trade!"
+		incomingFrame.Visible = true
+	end
+end)
+
+TradeStateRE.OnClientEvent:Connect(function(state)
+	currentTradeState = state
+	if state and state.Active then
+		closeAllModals()
+		incomingFrame.Visible = false
+		renderTradeWindow()
+	else
+		tradeWindow.Visible = false
+		if state and state.Reason then
+			showToast(state.Reason, Color3.fromRGB(255, 210, 120))
+		end
+	end
+end)
+
 -- Countdown timer loop
 task.spawn(function()
 	while true do
@@ -478,3 +938,6 @@ task.spawn(function()
 		task.wait(1)
 	end
 end)
+
+-- Request initial state & shop stock immediately once UI is mounted
+RequestSyncRE:FireServer()
