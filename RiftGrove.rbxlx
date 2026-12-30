@@ -2183,7 +2183,7 @@
 <Item class="ModuleScript" referent="RBX170">
   <Properties>
     <string name="Name">SeedData</string>
-    <string name="ScriptGuid">{E27ABFBD-E879-47A1-BD07-C7D2CF5D776D}</string>
+    <string name="ScriptGuid">{A4081348-5298-43EE-BF64-0DD470A8990D}</string>
     <ProtectedString name="Source"><![CDATA[-- SeedData.luau
 -- Placed in ReplicatedStorage.Modules.SeedData
 
@@ -2302,7 +2302,7 @@ return SeedData
 <Item class="ModuleScript" referent="RBX171">
   <Properties>
     <string name="Name">MutationData</string>
-    <string name="ScriptGuid">{D0CE1010-5D09-4EAE-A937-381772FEB09E}</string>
+    <string name="ScriptGuid">{0F4FA7EA-567A-4804-8643-AE7045852AD3}</string>
     <ProtectedString name="Source"><![CDATA[-- MutationData.luau
 -- Placed in ReplicatedStorage.Modules.MutationData
 
@@ -2446,7 +2446,7 @@ return MutationData
 <Item class="ModuleScript" referent="RBX172">
   <Properties>
     <string name="Name">FormatNumber</string>
-    <string name="ScriptGuid">{00623FBC-51CD-4975-8D91-D33509EDF89B}</string>
+    <string name="ScriptGuid">{EC4AF802-4E91-422B-B1E9-C072479F2E43}</string>
     <ProtectedString name="Source"><![CDATA[-- FormatNumber.luau
 -- Placed in ReplicatedStorage.Modules.FormatNumber
 
@@ -2482,7 +2482,7 @@ return FormatNumber
 <Item class="ModuleScript" referent="RBX173">
   <Properties>
     <string name="Name">MonetizationConfig</string>
-    <string name="ScriptGuid">{248BF263-F15C-4433-8E48-3B45E0255C6E}</string>
+    <string name="ScriptGuid">{85DEA961-5735-474C-897A-06624F3918C7}</string>
     <ProtectedString name="Source"><![CDATA[-- MonetizationConfig.luau
 -- Placed in ReplicatedStorage.Modules.MonetizationConfig
 -- Single source of truth for Game Passes & Developer Products.
@@ -2495,28 +2495,28 @@ MonetizationConfig.GamePasses = {
 		Key = "AutoHarvest",
 		Name = "Auto-Harvest & Sell",
 		Price = 199,
-		Id = 0,
+		Id = 2135067691,
 		Description = "Automatically harvests grown unlocked plants & sells them for Coins.",
 	},
 	{
 		Key = "DoubleLuck",
 		Name = "2x Mutation Luck",
 		Price = 349,
-		Id = 0,
+		Id = 2134930106,
 		Description = "Doubles your chance to absorb rare Weather Storm mutations.",
 	},
 	{
 		Key = "FastGrow",
 		Name = "+50% Grow Speed",
 		Price = 249,
-		Id = 0,
+		Id = 2135273379,
 		Description = "Cuts plant growth time in half on all soil slots.",
 	},
 	{
 		Key = "VIPPlot",
 		Name = "VIP Gold Plot",
 		Price = 299,
-		Id = 0,
+		Id = 2135417197,
 		Description = "Glowing gold plot border + permanent +25% bonus Coins on every sale.",
 	},
 }
@@ -2526,42 +2526,42 @@ MonetizationConfig.DevProducts = {
 		Key = "WaterPack",
 		Name = "Water Refill (+25 Cans)",
 		Price = 29,
-		Id = 0,
+		Id = 3756246211,
 		Description = "Instantly adds 25 Water Cans to supercharge your crystal growth!",
 	},
 	{
 		Key = "InstantGrowAll",
 		Name = "Instant Grow All",
 		Price = 39,
-		Id = 0,
+		Id = 3756246419,
 		Description = "Instantly finishes all currently growing crystal trees on your plot.",
 	},
 	{
 		Key = "InstantRestock",
 		Name = "Instant Restock Shop",
 		Price = 49,
-		Id = 0,
+		Id = 3756246561,
 		Description = "Immediately rerolls the Seed Shop stock for the entire server.",
 	},
 	{
 		Key = "StarterPack",
 		Name = "Starter Pack (One-Time)",
 		Price = 49,
-		Id = 0,
+		Id = 3756246718,
 		Description = "500% Value: 1x Mythic Void Rift Seed + 2,500 Coins + Instant Grow All!",
 	},
 	{
 		Key = "SummonSunburst",
 		Name = "Summon Sunburst (2x)",
 		Price = 79,
-		Id = 0,
+		Id = 3756246917,
 		Description = "Summons a server-wide Sunburst storm with your name announced!",
 	},
 	{
 		Key = "SummonVoidEclipse",
 		Name = "Summon Void Eclipse (100x)",
 		Price = 249,
-		Id = 0,
+		Id = 3756247083,
 		Description = "Summons a Mythic Void Eclipse (100x mutation) across the whole server!",
 	},
 }
@@ -2597,7 +2597,7 @@ return MonetizationConfig
     <string name="Name">DataManager</string>
     <bool name="Disabled">false</bool>
     <token name="RunContext">0</token>
-    <string name="ScriptGuid">{6E3BBB78-D144-403F-8682-8195B6BBC999}</string>
+    <string name="ScriptGuid">{F3A578E9-D5CA-463C-AB0C-7BFCBE15EA3F}</string>
     <ProtectedString name="Source"><![CDATA[-- DataManager.server.luau
 -- Placed in ServerScriptService.Core.DataManager
 -- Manages player data, DataStoreService persistence, and leaderstats (online-only growth).
@@ -2747,7 +2747,7 @@ _G.RiftGrove.Data = DataManager
     <string name="Name">PlotManager</string>
     <bool name="Disabled">false</bool>
     <token name="RunContext">0</token>
-    <string name="ScriptGuid">{1D91BF80-F386-4508-A43B-D88E6F156217}</string>
+    <string name="ScriptGuid">{587D5F4D-C186-45B1-B569-B03B192AB80F}</string>
     <ProtectedString name="Source"><![CDATA[-- PlotManager.server.luau
 -- Placed in ServerScriptService.Core.PlotManager
 -- Assigns floating plots under Workspace.Map.Plots to joining players.
@@ -2859,7 +2859,7 @@ _G.RiftGrove.Plots = PlotManager
     <string name="Name">FarmServer</string>
     <bool name="Disabled">false</bool>
     <token name="RunContext">0</token>
-    <string name="ScriptGuid">{289334F8-14AE-4242-A260-4427FA170CD1}</string>
+    <string name="ScriptGuid">{8B9DAD5A-0E5A-4322-B74C-49136DC90A67}</string>
     <ProtectedString name="Source"><![CDATA[-- FarmServer.server.luau
 -- Placed in ServerScriptService.Core.FarmServer
 -- Handles Remotes, rotating Seed Shop, planting, watering, locking, procedural multi-crystal trees,
@@ -3659,7 +3659,7 @@ _G.RiftGrove.Farm = Farm
     <string name="Name">WeatherManager</string>
     <bool name="Disabled">false</bool>
     <token name="RunContext">0</token>
-    <string name="ScriptGuid">{B44A79AC-AC3D-4480-BA6C-14F979685AAC}</string>
+    <string name="ScriptGuid">{3F23FB27-210B-421B-B96D-51290E7F5D94}</string>
     <ProtectedString name="Source"><![CDATA[-- WeatherManager.server.luau
 -- Placed in ServerScriptService.Core.WeatherManager
 -- Runs the 10-minute server-wide Weather Event loop and applies multiplicative mutations to grown plants.
@@ -3770,7 +3770,7 @@ _G.RiftGrove.Weather = WeatherManager
     <string name="Name">TradeManager</string>
     <bool name="Disabled">false</bool>
     <token name="RunContext">0</token>
-    <string name="ScriptGuid">{CA6A4827-EA64-49C1-B64A-EB0C749A89BD}</string>
+    <string name="ScriptGuid">{AFB216AC-4D61-48BD-BFFF-DEC68B440FB0}</string>
     <ProtectedString name="Source"><![CDATA[-- TradeManager.server.luau
 -- Placed in ServerScriptService.Core.TradeManager
 -- Handles player-to-player trade requests, live dual-pane offers (Seeds, Harvested Crystals, Coins),
@@ -4136,7 +4136,7 @@ end)
     <string name="Name">StoreHandler</string>
     <bool name="Disabled">false</bool>
     <token name="RunContext">0</token>
-    <string name="ScriptGuid">{6FCC4571-2332-461A-B24E-FA9351675CF3}</string>
+    <string name="ScriptGuid">{6140933D-5A2A-4A2F-A27F-06644574A5D2}</string>
     <ProtectedString name="Source"><![CDATA[-- StoreHandler.server.luau
 -- Placed in ServerScriptService.Monetization.StoreHandler
 -- Handles Game Passes, Developer Products, Auto-Harvest loop, VIP Gold Plot,
@@ -4171,6 +4171,7 @@ local PurchaseItemRE = ensureRemote("PurchaseItem")
 local PassesSyncRE = ensureRemote("PassesSync")
 local ShowStarterPackRE = ensureRemote("ShowStarterPack")
 local NotifyRE = ensureRemote("Notify")
+local ServerAnnouncementRE = ensureRemote("ServerAnnouncement")
 
 local function applyVIPVisuals(player: Player)
 	local plot = _G.RiftGrove and _G.RiftGrove.Plots and _G.RiftGrove.Plots.GetPlot(player)
@@ -4221,10 +4222,20 @@ local function grantDevProduct(player: Player, productKey: string)
 		if _G.RiftGrove.Weather then
 			_G.RiftGrove.Weather.TriggerWeather("Sunburst", player.DisplayName)
 		end
+		ServerAnnouncementRE:FireAllClients({
+			Title = string.format("☀️ %s SUMMONED A SUNBURST STORM!", string.upper(player.DisplayName)),
+			Subtitle = "2x Radiant Mutation chance active across the server!",
+			Color = Color3.fromRGB(255, 220, 90),
+		})
 	elseif productKey == "SummonVoidEclipse" then
 		if _G.RiftGrove.Weather then
 			_G.RiftGrove.Weather.TriggerWeather("VoidEclipse", player.DisplayName)
 		end
+		ServerAnnouncementRE:FireAllClients({
+			Title = string.format("🌌 %s SUMMONED A VOID ECLIPSE!", string.upper(player.DisplayName)),
+			Subtitle = "MYTHIC 100x Void-Touched Mutation storm active now!",
+			Color = Color3.fromRGB(175, 75, 255),
+		})
 	elseif productKey == "InstantRestock" then
 		if _G.RiftGrove.Farm then
 			_G.RiftGrove.Farm.RestockShop()
@@ -4273,6 +4284,13 @@ PurchaseItemRE.OnServerEvent:Connect(function(player, kind: string, key: string)
 	elseif kind == "DevProduct" then
 		local cfg = MonetizationConfig.ProductByKey[key]
 		if not cfg then return end
+		if key == "StarterPack" then
+			local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
+			if data and data.StarterPackClaimed then
+				NotifyRE:FireClient(player, "You already claimed the Starter Pack!")
+				return
+			end
+		end
 		if cfg.Id > 0 then
 			MarketplaceService:PromptProductPurchase(player, cfg.Id)
 		elseif RunService:IsStudio() then
@@ -4383,7 +4401,7 @@ end)
   <Properties>
     <string name="Name">FarmClient</string>
     <bool name="Disabled">false</bool>
-    <string name="ScriptGuid">{5DA60D11-1991-428D-B4CC-5510CFDE59AF}</string>
+    <string name="ScriptGuid">{32DD4C1C-EB5D-41E9-88AD-8D0B12CD0875}</string>
     <ProtectedString name="Source"><![CDATA[-- FarmClient.client.luau
 -- Placed in StarterPlayer.StarterPlayerScripts.FarmClient
 -- Handles clicking soil slots to plant the currently selected seed from the hotbar.
@@ -4418,7 +4436,7 @@ end)
   <Properties>
     <string name="Name">WeatherEffects</string>
     <bool name="Disabled">false</bool>
-    <string name="ScriptGuid">{051653B4-D2CA-4C4F-AB2C-FCD9D296E669}</string>
+    <string name="ScriptGuid">{BF4C5EE1-6FA5-4FA5-BA6F-DDC90CAB4366}</string>
     <ProtectedString name="Source"><![CDATA[-- WeatherEffects.client.luau
 -- Placed in StarterPlayer.StarterPlayerScripts.WeatherEffects
 -- Smoothly tweens Lighting & Atmosphere when a server-wide Weather Event starts or ends.
@@ -4470,7 +4488,7 @@ end)
   <Properties>
     <string name="Name">UIController</string>
     <bool name="Disabled">false</bool>
-    <string name="ScriptGuid">{CCB26EBC-24B5-479F-A623-6760BBBE58C4}</string>
+    <string name="ScriptGuid">{FE2888A2-ED06-44AE-AE11-3EC922F887C9}</string>
     <ProtectedString name="Source"><![CDATA[-- UIController.client.luau
 -- Placed in StarterPlayer.StarterPlayerScripts.UIController
 -- Builds and drives MainHUD, SeedShopUI, SellUI, TradeUI (Picker + Incoming + Dual-Pane), StoreUI, Hotbar, and Toasts.
@@ -5687,7 +5705,7 @@ RequestSyncRE:FireServer()
   <Properties>
     <string name="Name">EffectsClient</string>
     <bool name="Disabled">false</bool>
-    <string name="ScriptGuid">{2AE22AA5-67FD-4F1F-A832-00948986FFA0}</string>
+    <string name="ScriptGuid">{A57E483C-98CF-4B93-B60B-365DF673D799}</string>
     <ProtectedString name="Source"><![CDATA[-- EffectsClient.client.luau
 -- Placed in StarterPlayer.StarterPlayerScripts.EffectsClient
 -- High-dopamine SFX, 3D particle bursts, floating +Coins popups, screen flashes, and camera micro-shake.
