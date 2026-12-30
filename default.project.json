@@ -1,0 +1,33 @@
+{
+  "name": "RiftGrove",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Modules": {
+        "$path": "src/ReplicatedStorage/Modules"
+      },
+      "Remotes": {
+        "$className": "Folder"
+      },
+      "Assets": {
+        "$className": "Folder",
+        "PlantModels": {
+          "$className": "Folder"
+        }
+      }
+    },
+    "ServerScriptService": {
+      "Core": {
+        "$path": "src/ServerScriptService/Core"
+      },
+      "Monetization": {
+        "$path": "src/ServerScriptService/Monetization"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "$path": "src/StarterPlayer/StarterPlayerScripts"
+      }
+    }
+  }
+}
