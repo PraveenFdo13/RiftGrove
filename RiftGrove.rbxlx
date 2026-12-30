@@ -2179,11 +2179,11 @@
   </Properties>
 </Item>
 <Item class="ReplicatedStorage" referent="RBX169"><Properties><string name="Name">ReplicatedStorage</string></Properties>
-<Item class="Folder" referent="RBX173"><Properties><string name="Name">Modules</string></Properties>
+<Item class="Folder" referent="RBX174"><Properties><string name="Name">Modules</string></Properties>
 <Item class="ModuleScript" referent="RBX170">
   <Properties>
     <string name="Name">SeedData</string>
-    <string name="ScriptGuid">{090711D6-02D5-4A60-A0D4-6FE550461A79}</string>
+    <string name="ScriptGuid">{EAF6A7B7-9D6F-4C20-A215-1D0BD6206D51}</string>
     <ProtectedString name="Source"><![CDATA[-- SeedData.luau
 -- Placed in ReplicatedStorage.Modules.SeedData
 
@@ -2302,7 +2302,7 @@ return SeedData
 <Item class="ModuleScript" referent="RBX171">
   <Properties>
     <string name="Name">MutationData</string>
-    <string name="ScriptGuid">{AF7F0588-C750-4A32-A6C5-CB88D64748FE}</string>
+    <string name="ScriptGuid">{73CA68C2-A886-4965-A68E-C17914048165}</string>
     <ProtectedString name="Source"><![CDATA[-- MutationData.luau
 -- Placed in ReplicatedStorage.Modules.MutationData
 
@@ -2446,7 +2446,7 @@ return MutationData
 <Item class="ModuleScript" referent="RBX172">
   <Properties>
     <string name="Name">FormatNumber</string>
-    <string name="ScriptGuid">{03C287AC-BF55-4815-BF37-569645654BA7}</string>
+    <string name="ScriptGuid">{3B91B9D7-8CF1-4405-90D4-FDA3A5AF4390}</string>
     <ProtectedString name="Source"><![CDATA[-- FormatNumber.luau
 -- Placed in ReplicatedStorage.Modules.FormatNumber
 
@@ -2479,24 +2479,118 @@ return FormatNumber
 ]]></ProtectedString>
   </Properties>
 </Item>
+<Item class="ModuleScript" referent="RBX173">
+  <Properties>
+    <string name="Name">MonetizationConfig</string>
+    <string name="ScriptGuid">{FD201C19-9684-4EA9-90D4-F579A7F6E908}</string>
+    <ProtectedString name="Source"><![CDATA[-- MonetizationConfig.luau
+-- Placed in ReplicatedStorage.Modules.MonetizationConfig
+-- Single source of truth for Game Passes & Developer Products.
+-- Replace Id = 0 with your published Roblox Creator Hub IDs before releasing!
+
+local MonetizationConfig = {}
+
+MonetizationConfig.GamePasses = {
+	{
+		Key = "AutoHarvest",
+		Name = "Auto-Harvest & Sell",
+		Price = 199,
+		Id = 0,
+		Description = "Automatically harvests grown unlocked plants & sells them for Coins.",
+	},
+	{
+		Key = "DoubleLuck",
+		Name = "2x Mutation Luck",
+		Price = 349,
+		Id = 0,
+		Description = "Doubles your chance to absorb rare Weather Storm mutations.",
+	},
+	{
+		Key = "FastGrow",
+		Name = "+50% Grow Speed",
+		Price = 249,
+		Id = 0,
+		Description = "Cuts plant growth time in half on all soil slots.",
+	},
+	{
+		Key = "VIPPlot",
+		Name = "VIP Gold Plot",
+		Price = 299,
+		Id = 0,
+		Description = "Glowing gold plot border + permanent +25% bonus Coins on every sale.",
+	},
+}
+
+MonetizationConfig.DevProducts = {
+	{
+		Key = "InstantGrowAll",
+		Name = "Instant Grow All",
+		Price = 39,
+		Id = 0,
+		Description = "Instantly finishes all currently growing crystal trees on your plot.",
+	},
+	{
+		Key = "InstantRestock",
+		Name = "Instant Restock Shop",
+		Price = 49,
+		Id = 0,
+		Description = "Immediately rerolls the Seed Shop stock for the entire server.",
+	},
+	{
+		Key = "StarterPack",
+		Name = "Starter Pack (One-Time)",
+		Price = 49,
+		Id = 0,
+		Description = "500% Value: 1x Mythic Void Rift Seed + 2,500 Coins + Instant Grow All!",
+	},
+	{
+		Key = "SummonSunburst",
+		Name = "Summon Sunburst (2x)",
+		Price = 79,
+		Id = 0,
+		Description = "Summons a server-wide Sunburst storm with your name announced!",
+	},
+	{
+		Key = "SummonVoidEclipse",
+		Name = "Summon Void Eclipse (100x)",
+		Price = 249,
+		Id = 0,
+		Description = "Summons a Mythic Void Eclipse (100x mutation) across the whole server!",
+	},
+}
+
+MonetizationConfig.PassByKey = {}
+for _, p in ipairs(MonetizationConfig.GamePasses) do
+	MonetizationConfig.PassByKey[p.Key] = p
+end
+
+MonetizationConfig.ProductByKey = {}
+for _, p in ipairs(MonetizationConfig.DevProducts) do
+	MonetizationConfig.ProductByKey[p.Key] = p
+end
+
+return MonetizationConfig
+]]></ProtectedString>
+  </Properties>
 </Item>
-<Item class="Folder" referent="RBX174"><Properties><string name="Name">Remotes</string></Properties>
+</Item>
+<Item class="Folder" referent="RBX175"><Properties><string name="Name">Remotes</string></Properties>
 
 </Item>
-<Item class="Folder" referent="RBX176"><Properties><string name="Name">Assets</string></Properties>
-<Item class="Folder" referent="RBX175"><Properties><string name="Name">PlantModels</string></Properties>
+<Item class="Folder" referent="RBX177"><Properties><string name="Name">Assets</string></Properties>
+<Item class="Folder" referent="RBX176"><Properties><string name="Name">PlantModels</string></Properties>
 
 </Item>
 </Item>
 </Item>
-<Item class="ServerScriptService" referent="RBX177"><Properties><string name="Name">ServerScriptService</string></Properties>
-<Item class="Folder" referent="RBX183"><Properties><string name="Name">Core</string></Properties>
-<Item class="Script" referent="RBX178">
+<Item class="ServerScriptService" referent="RBX178"><Properties><string name="Name">ServerScriptService</string></Properties>
+<Item class="Folder" referent="RBX184"><Properties><string name="Name">Core</string></Properties>
+<Item class="Script" referent="RBX179">
   <Properties>
     <string name="Name">DataManager</string>
     <bool name="Disabled">false</bool>
     <token name="RunContext">0</token>
-    <string name="ScriptGuid">{F9C9DC2E-12FF-45DF-81DC-6A76FD037201}</string>
+    <string name="ScriptGuid">{8D291EC5-DFB8-4133-A13D-F109D27C4BE3}</string>
     <ProtectedString name="Source"><![CDATA[-- DataManager.server.luau
 -- Placed in ServerScriptService.Core.DataManager
 -- Manages player data, DataStoreService persistence, and leaderstats (online-only growth).
@@ -2639,12 +2733,12 @@ _G.RiftGrove.Data = DataManager
 ]]></ProtectedString>
   </Properties>
 </Item>
-<Item class="Script" referent="RBX179">
+<Item class="Script" referent="RBX180">
   <Properties>
     <string name="Name">PlotManager</string>
     <bool name="Disabled">false</bool>
     <token name="RunContext">0</token>
-    <string name="ScriptGuid">{DFF708A1-16AD-4824-9AD3-BB674D2787BA}</string>
+    <string name="ScriptGuid">{7AF22DA8-360F-4651-BEFD-9E3E9FFCD242}</string>
     <ProtectedString name="Source"><![CDATA[-- PlotManager.server.luau
 -- Placed in ServerScriptService.Core.PlotManager
 -- Assigns floating plots under Workspace.Map.Plots to joining players.
@@ -2751,12 +2845,12 @@ _G.RiftGrove.Plots = PlotManager
 ]]></ProtectedString>
   </Properties>
 </Item>
-<Item class="Script" referent="RBX180">
+<Item class="Script" referent="RBX181">
   <Properties>
     <string name="Name">FarmServer</string>
     <bool name="Disabled">false</bool>
     <token name="RunContext">0</token>
-    <string name="ScriptGuid">{4A5531A7-B749-4A9D-A28C-5B4E18AB11FD}</string>
+    <string name="ScriptGuid">{9866F9C8-5375-432A-BA40-1609C96EF897}</string>
     <ProtectedString name="Source"><![CDATA[-- FarmServer.server.luau
 -- Placed in ServerScriptService.Core.FarmServer
 -- Handles Remotes, rotating Seed Shop, planting, watering, locking, procedural multi-crystal trees,
@@ -3248,6 +3342,9 @@ function Farm.SellAll(player: Player)
 	for _, item in ipairs(data.Harvested) do
 		total += item.Value
 	end
+	if data.OwnedPasses and data.OwnedPasses.VIPPlot then
+		total = math.floor(total * 1.25)
+	end
 	data.Harvested = {}
 	_G.RiftGrove.Data.AddCoins(player, total)
 	syncPlayerState(player)
@@ -3261,6 +3358,9 @@ function Farm.SellSingle(player: Player, uid: string)
 	for i, item in ipairs(data.Harvested) do
 		if item.Uid == uid then
 			local value = item.Value or 0
+			if data.OwnedPasses and data.OwnedPasses.VIPPlot then
+				value = math.floor(value * 1.25)
+			end
 			local name = item.DisplayName or item.SeedId
 			table.remove(data.Harvested, i)
 			_G.RiftGrove.Data.AddCoins(player, value)
@@ -3470,12 +3570,12 @@ _G.RiftGrove.Farm = Farm
 ]]></ProtectedString>
   </Properties>
 </Item>
-<Item class="Script" referent="RBX181">
+<Item class="Script" referent="RBX182">
   <Properties>
     <string name="Name">WeatherManager</string>
     <bool name="Disabled">false</bool>
     <token name="RunContext">0</token>
-    <string name="ScriptGuid">{F8A17233-EDB0-4EFA-BCE9-9214E3B6B343}</string>
+    <string name="ScriptGuid">{2F130821-5018-4749-95B9-C59332770629}</string>
     <ProtectedString name="Source"><![CDATA[-- WeatherManager.server.luau
 -- Placed in ServerScriptService.Core.WeatherManager
 -- Runs the 10-minute server-wide Weather Event loop and applies multiplicative mutations to grown plants.
@@ -3569,12 +3669,12 @@ _G.RiftGrove.Weather = WeatherManager
 ]]></ProtectedString>
   </Properties>
 </Item>
-<Item class="Script" referent="RBX182">
+<Item class="Script" referent="RBX183">
   <Properties>
     <string name="Name">TradeManager</string>
     <bool name="Disabled">false</bool>
     <token name="RunContext">0</token>
-    <string name="ScriptGuid">{EB92EA3C-C592-43EB-95DE-930910F48ACC}</string>
+    <string name="ScriptGuid">{01049C98-864E-4828-90E2-803186A9F1D8}</string>
     <ProtectedString name="Source"><![CDATA[-- TradeManager.server.luau
 -- Placed in ServerScriptService.Core.TradeManager
 -- Handles player-to-player trade requests, live dual-pane offers (Seeds, Harvested Crystals, Coins),
@@ -3934,64 +4034,203 @@ end)
   </Properties>
 </Item>
 </Item>
-<Item class="Folder" referent="RBX185"><Properties><string name="Name">Monetization</string></Properties>
-<Item class="Script" referent="RBX184">
+<Item class="Folder" referent="RBX186"><Properties><string name="Name">Monetization</string></Properties>
+<Item class="Script" referent="RBX185">
   <Properties>
     <string name="Name">StoreHandler</string>
     <bool name="Disabled">false</bool>
     <token name="RunContext">0</token>
-    <string name="ScriptGuid">{2583038B-765B-41D8-A3A1-0012E3EA840F}</string>
+    <string name="ScriptGuid">{CBD4BB16-E291-4352-B9C4-276BD984C9C9}</string>
     <ProtectedString name="Source"><![CDATA[-- StoreHandler.server.luau
 -- Placed in ServerScriptService.Monetization.StoreHandler
--- Handles Game Passes & Developer Products (replace placeholder IDs with your published IDs).
+-- Handles Game Passes, Developer Products, Auto-Harvest loop, VIP Gold Plot,
+-- 3-minute Starter Pack popup, and Studio Test Mode when IDs are still 0.
 
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
-local GAME_PASS_IDS = {
-	AutoHarvest = 0,     -- 199 R$
-	DoubleLuck = 0,      -- 349 R$
-	FastGrow = 0,        -- 249 R$ (+50% Grow Speed)
-	VIPPlot = 0,         -- 299 R$ (+6 extra slots + gold border)
-}
+local Modules = ReplicatedStorage:WaitForChild("Modules")
+local MonetizationConfig = require(Modules:WaitForChild("MonetizationConfig"))
 
-local DEV_PRODUCT_IDS = {
-	SummonSunburst = 0,    -- 79 R$
-	SummonVoidEclipse = 0, -- 249 R$
-	InstantRestock = 0,    -- 49 R$
-	InstantGrowAll = 0,    -- 39 R$
-	StarterPack = 0,       -- 49 R$
-}
+local Remotes = ReplicatedStorage:FindFirstChild("Remotes")
+if not Remotes then
+	Remotes = Instance.new("Folder")
+	Remotes.Name = "Remotes"
+	Remotes.Parent = ReplicatedStorage
+end
 
-local function checkPasses(player: Player)
-	local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
-	if not data then return end
-	data.OwnedPasses = data.OwnedPasses or {}
+local function ensureRemote(name: string): RemoteEvent
+	local ev = Remotes:FindFirstChild(name)
+	if not ev then
+		ev = Instance.new("RemoteEvent")
+		ev.Name = name
+		ev.Parent = Remotes
+	end
+	return ev :: RemoteEvent
+end
 
-	for passKey, passId in pairs(GAME_PASS_IDS) do
-		if passId > 0 then
-			local ok, owns = pcall(function()
-				return MarketplaceService:UserOwnsGamePassAsync(player.UserId, passId)
-			end)
-			if ok and owns then
-				data.OwnedPasses[passKey] = true
-			end
+local PurchaseItemRE = ensureRemote("PurchaseItem")
+local PassesSyncRE = ensureRemote("PassesSync")
+local ShowStarterPackRE = ensureRemote("ShowStarterPack")
+local NotifyRE = ensureRemote("Notify")
+
+local function applyVIPVisuals(player: Player)
+	local plot = _G.RiftGrove and _G.RiftGrove.Plots and _G.RiftGrove.Plots.GetPlot(player)
+	if not plot then return end
+	for _, borderName in ipairs({ "BorderN", "BorderS", "BorderW", "BorderE" }) do
+		local part = plot:FindFirstChild(borderName)
+		if part and part:IsA("BasePart") then
+			part.Material = Enum.Material.Neon
+			part.Color = Color3.fromRGB(255, 205, 55)
 		end
 	end
 end
 
-Players.PlayerAdded:Connect(function(player)
-	task.wait(1.5)
-	checkPasses(player)
+local function syncPasses(player: Player)
+	local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
+	if not data then return end
+	data.OwnedPasses = data.OwnedPasses or {}
+	PassesSyncRE:FireClient(player, {
+		OwnedPasses = data.OwnedPasses,
+		StarterPackClaimed = data.StarterPackClaimed == true,
+	})
+end
+
+local function grantGamePass(player: Player, passKey: string)
+	local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
+	if not data then return end
+	data.OwnedPasses = data.OwnedPasses or {}
+	data.OwnedPasses[passKey] = true
+	if passKey == "VIPPlot" then
+		applyVIPVisuals(player)
+	end
+	syncPasses(player)
+	local cfg = MonetizationConfig.PassByKey[passKey]
+	NotifyRE:FireClient(player, "Unlocked Game Pass: " .. (cfg and cfg.Name or passKey) .. "!")
+end
+
+local function grantDevProduct(player: Player, productKey: string)
+	local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
+	if not data then return end
+
+	if productKey == "SummonSunburst" then
+		if _G.RiftGrove.Weather then
+			_G.RiftGrove.Weather.TriggerWeather("Sunburst", player.DisplayName)
+		end
+	elseif productKey == "SummonVoidEclipse" then
+		if _G.RiftGrove.Weather then
+			_G.RiftGrove.Weather.TriggerWeather("VoidEclipse", player.DisplayName)
+		end
+	elseif productKey == "InstantRestock" then
+		if _G.RiftGrove.Farm then
+			_G.RiftGrove.Farm.RestockShop()
+		end
+		NotifyRE:FireClient(player, "Seed Shop restocked for the whole server!")
+	elseif productKey == "InstantGrowAll" then
+		if _G.RiftGrove.Farm then
+			_G.RiftGrove.Farm.InstantGrowAll(player)
+		end
+		NotifyRE:FireClient(player, "All your planted trees finished growing!")
+	elseif productKey == "StarterPack" then
+		if data.StarterPackClaimed then
+			NotifyRE:FireClient(player, "You already claimed the Starter Pack!")
+			return
+		end
+		data.StarterPackClaimed = true
+		_G.RiftGrove.Data.AddCoins(player, 2500)
+		data.Seeds.VoidRiftTree = (data.Seeds.VoidRiftTree or 0) + 1
+		if _G.RiftGrove.Farm then
+			_G.RiftGrove.Farm.InstantGrowAll(player)
+			_G.RiftGrove.Farm.SyncPlayer(player)
+		end
+		syncPasses(player)
+		NotifyRE:FireClient(player, "Starter Pack claimed! +2,500 Coins & 1x Void Rift Tree!")
+	end
+end
+
+-- Client requests to buy a Game Pass or Dev Product
+PurchaseItemRE.OnServerEvent:Connect(function(player, kind: string, key: string)
+	if kind == "GamePass" then
+		local cfg = MonetizationConfig.PassByKey[key]
+		if not cfg then return end
+		local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
+		if data and data.OwnedPasses and data.OwnedPasses[key] then
+			NotifyRE:FireClient(player, "You already own " .. cfg.Name .. "!")
+			return
+		end
+		if cfg.Id > 0 then
+			MarketplaceService:PromptGamePassPurchase(player, cfg.Id)
+		elseif RunService:IsStudio() then
+			-- Studio Test Mode: grant immediately so you can test perks before publishing IDs
+			grantGamePass(player, key)
+		else
+			NotifyRE:FireClient(player, cfg.Name .. " is coming soon (ID not set yet).")
+		end
+	elseif kind == "DevProduct" then
+		local cfg = MonetizationConfig.ProductByKey[key]
+		if not cfg then return end
+		if cfg.Id > 0 then
+			MarketplaceService:PromptProductPurchase(player, cfg.Id)
+		elseif RunService:IsStudio() then
+			grantDevProduct(player, key)
+		else
+			NotifyRE:FireClient(player, cfg.Name .. " is coming soon (ID not set yet).")
+		end
+	end
 end)
+
+-- Check owned passes on join & schedule 3-minute Starter Pack popup
+local function initPlayerMonetization(player: Player)
+	task.spawn(function()
+		local tries = 0
+		while tries < 20 and (not _G.RiftGrove or not _G.RiftGrove.Data or not _G.RiftGrove.Data.Get(player)) do
+			tries += 1
+			task.wait(0.25)
+		end
+		local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
+		if not data then return end
+		data.OwnedPasses = data.OwnedPasses or {}
+
+		for _, cfg in ipairs(MonetizationConfig.GamePasses) do
+			if cfg.Id > 0 then
+				local ok, owns = pcall(function()
+					return MarketplaceService:UserOwnsGamePassAsync(player.UserId, cfg.Id)
+				end)
+				if ok and owns then
+					data.OwnedPasses[cfg.Key] = true
+				end
+			end
+		end
+
+		if data.OwnedPasses.VIPPlot then
+			applyVIPVisuals(player)
+		end
+		syncPasses(player)
+
+		-- Show Starter Pack popup after 3 minutes if not yet claimed
+		if not data.StarterPackClaimed then
+			task.delay(180, function()
+				if player.Parent and not data.StarterPackClaimed then
+					ShowStarterPackRE:FireClient(player)
+				end
+			end)
+		end
+	end)
+end
+
+Players.PlayerAdded:Connect(initPlayerMonetization)
+for _, p in ipairs(Players:GetPlayers()) do
+	initPlayerMonetization(p)
+end
 
 MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(player, passId, wasPurchased)
 	if not wasPurchased then return end
-	local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
-	if not data then return end
-	for passKey, id in pairs(GAME_PASS_IDS) do
-		if id == passId and id > 0 then
-			data.OwnedPasses[passKey] = true
+	for _, cfg in ipairs(MonetizationConfig.GamePasses) do
+		if cfg.Id == passId and cfg.Id > 0 then
+			grantGamePass(player, cfg.Key)
+			break
 		end
 	end
 end)
@@ -4001,38 +4240,48 @@ MarketplaceService.ProcessReceipt = function(receiptInfo)
 	if not player then
 		return Enum.ProductPurchaseDecision.NotProcessedYet
 	end
-
-	local productId = receiptInfo.ProductId
-	if productId == DEV_PRODUCT_IDS.SummonSunburst and productId > 0 then
-		_G.RiftGrove.Weather.TriggerWeather("Sunburst", player.DisplayName)
-	elseif productId == DEV_PRODUCT_IDS.SummonVoidEclipse and productId > 0 then
-		_G.RiftGrove.Weather.TriggerWeather("VoidEclipse", player.DisplayName)
-	elseif productId == DEV_PRODUCT_IDS.InstantRestock and productId > 0 then
-		_G.RiftGrove.Farm.RestockShop()
-	elseif productId == DEV_PRODUCT_IDS.InstantGrowAll and productId > 0 then
-		_G.RiftGrove.Farm.InstantGrowAll(player)
-	elseif productId == DEV_PRODUCT_IDS.StarterPack and productId > 0 then
-		local data = _G.RiftGrove.Data.Get(player)
-		if data then
-			_G.RiftGrove.Data.AddCoins(player, 2500)
-			data.Seeds.VoidRiftTree = (data.Seeds.VoidRiftTree or 0) + 1
+	for _, cfg in ipairs(MonetizationConfig.DevProducts) do
+		if cfg.Id == receiptInfo.ProductId and cfg.Id > 0 then
+			grantDevProduct(player, cfg.Key)
+			return Enum.ProductPurchaseDecision.PurchaseGranted
 		end
 	end
-
 	return Enum.ProductPurchaseDecision.PurchaseGranted
 end
+
+-- Auto-Harvest & Sell loop for players who own the AutoHarvest Game Pass
+task.spawn(function()
+	while true do
+		task.wait(5)
+		for _, player in ipairs(Players:GetPlayers()) do
+			local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
+			if data and data.OwnedPasses and data.OwnedPasses.AutoHarvest and _G.RiftGrove.Farm then
+				local harvestedAny = false
+				for slotName, record in pairs(data.Plots) do
+					if not record.Locked and (record.Elapsed or 0) >= record.GrowTime then
+						_G.RiftGrove.Farm.HarvestSlot(player, slotName)
+						harvestedAny = true
+					end
+				end
+				if harvestedAny and #data.Harvested > 0 then
+					_G.RiftGrove.Farm.SellAll(player)
+				end
+			end
+		end
+	end
+end)
 ]]></ProtectedString>
   </Properties>
 </Item>
 </Item>
 </Item>
-<Item class="StarterPlayer" referent="RBX186"><Properties><string name="Name">StarterPlayer</string></Properties>
-<Item class="StarterPlayerScripts" referent="RBX187"><Properties><string name="Name">StarterPlayerScripts</string></Properties>
-<Item class="LocalScript" referent="RBX188">
+<Item class="StarterPlayer" referent="RBX187"><Properties><string name="Name">StarterPlayer</string></Properties>
+<Item class="StarterPlayerScripts" referent="RBX188"><Properties><string name="Name">StarterPlayerScripts</string></Properties>
+<Item class="LocalScript" referent="RBX189">
   <Properties>
     <string name="Name">FarmClient</string>
     <bool name="Disabled">false</bool>
-    <string name="ScriptGuid">{4AA09D15-1584-4B62-972B-4AD08D3A1CA9}</string>
+    <string name="ScriptGuid">{4486A17D-69A3-445F-9F5D-5B354D93DBE0}</string>
     <ProtectedString name="Source"><![CDATA[-- FarmClient.client.luau
 -- Placed in StarterPlayer.StarterPlayerScripts.FarmClient
 -- Handles clicking soil slots to plant the currently selected seed from the hotbar.
@@ -4063,11 +4312,11 @@ end)
 ]]></ProtectedString>
   </Properties>
 </Item>
-<Item class="LocalScript" referent="RBX189">
+<Item class="LocalScript" referent="RBX190">
   <Properties>
     <string name="Name">WeatherEffects</string>
     <bool name="Disabled">false</bool>
-    <string name="ScriptGuid">{AE945F3D-2361-4705-8055-D9E8E8FC8560}</string>
+    <string name="ScriptGuid">{81F311C0-F48F-437B-9786-C09D4D5EBFD3}</string>
     <ProtectedString name="Source"><![CDATA[-- WeatherEffects.client.luau
 -- Placed in StarterPlayer.StarterPlayerScripts.WeatherEffects
 -- Smoothly tweens Lighting & Atmosphere when a server-wide Weather Event starts or ends.
@@ -4115,11 +4364,11 @@ end)
 ]]></ProtectedString>
   </Properties>
 </Item>
-<Item class="LocalScript" referent="RBX190">
+<Item class="LocalScript" referent="RBX191">
   <Properties>
     <string name="Name">UIController</string>
     <bool name="Disabled">false</bool>
-    <string name="ScriptGuid">{AA395425-5CC7-48D8-9FCF-1D0FFA426A1B}</string>
+    <string name="ScriptGuid">{C23B3AB2-8D79-481C-9B5D-AA43F6082671}</string>
     <ProtectedString name="Source"><![CDATA[-- UIController.client.luau
 -- Placed in StarterPlayer.StarterPlayerScripts.UIController
 -- Builds and drives MainHUD, SeedShopUI, SellUI, TradeUI (Picker + Incoming + Dual-Pane), StoreUI, Hotbar, and Toasts.
@@ -4135,6 +4384,7 @@ local Modules = ReplicatedStorage:WaitForChild("Modules")
 local SeedData = require(Modules:WaitForChild("SeedData"))
 local MutationData = require(Modules:WaitForChild("MutationData"))
 local FormatNumber = require(Modules:WaitForChild("FormatNumber"))
+local MonetizationConfig = require(Modules:WaitForChild("MonetizationConfig"))
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local BuySeedRE = Remotes:WaitForChild("BuySeed") :: RemoteEvent
@@ -4155,6 +4405,11 @@ local TradeUpdateOfferRE = Remotes:WaitForChild("TradeUpdateOffer") :: RemoteEve
 local TradeReadyRE = Remotes:WaitForChild("TradeReady") :: RemoteEvent
 local TradeCancelRE = Remotes:WaitForChild("TradeCancel") :: RemoteEvent
 local TradeStateRE = Remotes:WaitForChild("TradeState") :: RemoteEvent
+
+-- Monetization Remotes
+local PurchaseItemRE = Remotes:WaitForChild("PurchaseItem") :: RemoteEvent
+local PassesSyncRE = Remotes:WaitForChild("PassesSync") :: RemoteEvent
+local ShowStarterPackRE = Remotes:WaitForChild("ShowStarterPack") :: RemoteEvent
 
 _G.RiftGroveSelectedSeed = "QuartzSprout"
 
@@ -4440,6 +4695,21 @@ end
 
 -- 1. SEED SHOP MODAL
 local shopPanel = makeModal("Seed Shop", 490, 420, Color3.fromRGB(80, 150, 245))
+local restockNowBtn = Instance.new("TextButton")
+restockNowBtn.AnchorPoint = Vector2.new(1, 0)
+restockNowBtn.Position = UDim2.new(1, -54, 0, 10)
+restockNowBtn.Size = UDim2.new(0, 145, 0, 32)
+restockNowBtn.BackgroundColor3 = Color3.fromRGB(155, 80, 235)
+restockNowBtn.Text = "Restock (49 R$)"
+restockNowBtn.TextColor3 = Color3.new(1, 1, 1)
+restockNowBtn.Font = Enum.Font.GothamBold
+restockNowBtn.TextSize = 13
+restockNowBtn.ZIndex = 12
+restockNowBtn.Parent = shopPanel
+makeCorner(restockNowBtn, 8)
+restockNowBtn.MouseButton1Click:Connect(function()
+	PurchaseItemRE:FireServer("DevProduct", "InstantRestock")
+end)
 local shopList = Instance.new("ScrollingFrame")
 shopList.Position = UDim2.new(0, 14, 0, 52)
 shopList.Size = UDim2.new(1, -28, 1, -66)
@@ -4906,34 +5176,168 @@ local function renderTradeWindow()
 	readyBtn.BackgroundColor3 = myOffer.Ready and Color3.fromRGB(220, 165, 45) or Color3.fromRGB(55, 185, 100)
 end
 
--- 6. STORE MODAL
-local storePanel = makeModal("Rift Store (Robux)", 420, 310, Color3.fromRGB(175, 95, 255))
-local storeNote = Instance.new("TextLabel")
-storeNote.Position = UDim2.new(0, 16, 0, 52)
-storeNote.Size = UDim2.new(1, -32, 0, 230)
-storeNote.BackgroundTransparency = 1
-storeNote.TextXAlignment = Enum.TextXAlignment.Left
-storeNote.TextYAlignment = Enum.TextYAlignment.Top
-storeNote.TextWrapped = true
-storeNote.Font = Enum.Font.GothamMedium
-storeNote.TextSize = 14
-storeNote.TextColor3 = Color3.fromRGB(220, 210, 245)
-storeNote.ZIndex = 11
-storeNote.Text = [[Game Passes:
-• Auto-Harvest & Sell — 199 R$
-• 2x Mutation Luck — 349 R$
-• +50% Grow Speed — 249 R$
-• VIP Plot Expansion — 299 R$
+-- 6. INTERACTIVE STORE MODAL (Game Passes & Developer Products)
+local storePanel = makeModal("Rift Store (Robux)", 520, 440, Color3.fromRGB(175, 95, 255))
+local storeList = Instance.new("ScrollingFrame")
+storeList.Position = UDim2.new(0, 14, 0, 52)
+storeList.Size = UDim2.new(1, -28, 1, -66)
+storeList.BackgroundTransparency = 1
+storeList.ScrollBarThickness = 6
+storeList.ZIndex = 11
+storeList.Parent = storePanel
+local storeLayout = Instance.new("UIListLayout")
+storeLayout.Padding = UDim.new(0, 7)
+storeLayout.Parent = storeList
 
-Developer Products:
-• Summon Sunburst — 79 R$
-• Summon Void Eclipse — 249 R$
-• Instant Restock Shop — 49 R$
-• Instant Grow All — 39 R$
-• Starter Pack — 49 R$
+local ownedPasses: { [string]: boolean } = {}
+local starterPackClaimed = false
+local passButtons: { [string]: TextButton } = {}
+local starterPackStoreBtn: TextButton? = nil
 
-(Add your published IDs in StoreHandler.server.luau.)]]
-storeNote.Parent = storePanel
+local function addStoreHeader(text: string, color: Color3)
+	local h = Instance.new("TextLabel")
+	h.Size = UDim2.new(1, -10, 0, 24)
+	h.BackgroundTransparency = 1
+	h.TextXAlignment = Enum.TextXAlignment.Left
+	h.Font = Enum.Font.GothamBlack
+	h.TextSize = 14
+	h.TextColor3 = color
+	h.Text = text
+	h.ZIndex = 12
+	h.Parent = storeList
+end
+
+local function addStoreItem(kind: string, cfg: any, accent: Color3): TextButton
+	local row = Instance.new("Frame")
+	row.Size = UDim2.new(1, -10, 0, 58)
+	row.BackgroundColor3 = Color3.fromRGB(30, 32, 54)
+	row.ZIndex = 11
+	row.Parent = storeList
+	makeCorner(row, 8)
+	makeStroke(row, accent, 1.3)
+
+	local nameLbl = Instance.new("TextLabel")
+	nameLbl.Position = UDim2.new(0, 12, 0, 5)
+	nameLbl.Size = UDim2.new(0.66, 0, 0, 22)
+	nameLbl.BackgroundTransparency = 1
+	nameLbl.TextXAlignment = Enum.TextXAlignment.Left
+	nameLbl.Font = Enum.Font.GothamBold
+	nameLbl.TextSize = 14
+	nameLbl.TextColor3 = Color3.new(1, 1, 1)
+	nameLbl.Text = cfg.Name
+	nameLbl.ZIndex = 12
+	nameLbl.Parent = row
+
+	local descLbl = Instance.new("TextLabel")
+	descLbl.Position = UDim2.new(0, 12, 0, 27)
+	descLbl.Size = UDim2.new(0.68, 0, 0, 26)
+	descLbl.BackgroundTransparency = 1
+	descLbl.TextXAlignment = Enum.TextXAlignment.Left
+	descLbl.TextWrapped = true
+	descLbl.Font = Enum.Font.Gotham
+	descLbl.TextSize = 11
+	descLbl.TextColor3 = Color3.fromRGB(190, 200, 225)
+	descLbl.Text = cfg.Description
+	descLbl.ZIndex = 12
+	descLbl.Parent = row
+
+	local btn = Instance.new("TextButton")
+	btn.AnchorPoint = Vector2.new(1, 0.5)
+	btn.Position = UDim2.new(1, -10, 0.5, 0)
+	btn.Size = UDim2.new(0, 108, 0, 34)
+	btn.BackgroundColor3 = accent
+	btn.Text = tostring(cfg.Price) .. " R$"
+	btn.TextColor3 = Color3.new(1, 1, 1)
+	btn.Font = Enum.Font.GothamBlack
+	btn.TextSize = 13
+	btn.ZIndex = 12
+	btn.Parent = row
+	makeCorner(btn, 8)
+	btn.MouseButton1Click:Connect(function()
+		PurchaseItemRE:FireServer(kind, cfg.Key)
+	end)
+
+	return btn
+end
+
+addStoreHeader("GAME PASSES (PERMANENT PERKS)", Color3.fromRGB(255, 215, 85))
+for _, cfg in ipairs(MonetizationConfig.GamePasses) do
+	passButtons[cfg.Key] = addStoreItem("GamePass", cfg, Color3.fromRGB(145, 85, 235))
+end
+
+addStoreHeader("DEVELOPER PRODUCTS (BOOSTS & STORMS)", Color3.fromRGB(100, 220, 255))
+for _, cfg in ipairs(MonetizationConfig.DevProducts) do
+	local b = addStoreItem("DevProduct", cfg, Color3.fromRGB(55, 165, 115))
+	if cfg.Key == "StarterPack" then
+		starterPackStoreBtn = b
+	end
+end
+
+storeList.CanvasSize = UDim2.new(0, 0, 0, (#MonetizationConfig.GamePasses + #MonetizationConfig.DevProducts) * 65 + 70)
+
+local function refreshStoreButtons()
+	for _, cfg in ipairs(MonetizationConfig.GamePasses) do
+		local btn = passButtons[cfg.Key]
+		if btn then
+			if ownedPasses[cfg.Key] then
+				btn.Text = "Owned"
+				btn.BackgroundColor3 = Color3.fromRGB(65, 85, 105)
+			else
+				btn.Text = tostring(cfg.Price) .. " R$"
+				btn.BackgroundColor3 = Color3.fromRGB(145, 85, 235)
+			end
+		end
+	end
+	if starterPackStoreBtn and starterPackClaimed then
+		starterPackStoreBtn.Text = "Claimed"
+		starterPackStoreBtn.BackgroundColor3 = Color3.fromRGB(65, 85, 105)
+	end
+end
+
+-- 7. STARTER PACK POPUP (Triggers after 3 minutes for new players)
+local starterPopup = makeModal("LIMITED STARTER PACK (500% VALUE!)", 420, 240, Color3.fromRGB(255, 205, 55))
+local spDesc = Instance.new("TextLabel")
+spDesc.Position = UDim2.new(0, 16, 0, 52)
+spDesc.Size = UDim2.new(1, -32, 0, 110)
+spDesc.BackgroundTransparency = 1
+spDesc.TextWrapped = true
+spDesc.Font = Enum.Font.GothamBold
+spDesc.TextSize = 15
+spDesc.TextColor3 = Color3.fromRGB(240, 242, 255)
+spDesc.Text = "• 1x Mythic Void Rift Tree Seed\n• +2,500 Coins\n• Instant Grow All on your plot!"
+spDesc.ZIndex = 12
+spDesc.Parent = starterPopup
+
+local spBuyBtn = Instance.new("TextButton")
+spBuyBtn.AnchorPoint = Vector2.new(0.5, 1)
+spBuyBtn.Position = UDim2.new(0.5, 0, 1, -16)
+spBuyBtn.Size = UDim2.new(0, 260, 0, 44)
+spBuyBtn.BackgroundColor3 = Color3.fromRGB(245, 175, 35)
+spBuyBtn.Text = "Claim Now — 49 R$"
+spBuyBtn.TextColor3 = Color3.fromRGB(20, 16, 8)
+spBuyBtn.Font = Enum.Font.GothamBlack
+spBuyBtn.TextSize = 16
+spBuyBtn.ZIndex = 12
+spBuyBtn.Parent = starterPopup
+makeCorner(spBuyBtn, 10)
+spBuyBtn.MouseButton1Click:Connect(function()
+	PurchaseItemRE:FireServer("DevProduct", "StarterPack")
+	starterPopup.Visible = false
+end)
+
+PassesSyncRE.OnClientEvent:Connect(function(payload)
+	if payload then
+		ownedPasses = payload.OwnedPasses or {}
+		starterPackClaimed = payload.StarterPackClaimed == true
+		refreshStoreButtons()
+	end
+end)
+
+ShowStarterPackRE.OnClientEvent:Connect(function()
+	if not starterPackClaimed then
+		starterPopup.Visible = true
+	end
+end)
 
 -- Modal visibility helper
 local function closeAllModals()
