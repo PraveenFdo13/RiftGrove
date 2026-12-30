@@ -2183,7 +2183,7 @@
 <Item class="ModuleScript" referent="RBX170">
   <Properties>
     <string name="Name">SeedData</string>
-    <string name="ScriptGuid">{06909883-4769-40D7-86EF-871D78795386}</string>
+    <string name="ScriptGuid">{090711D6-02D5-4A60-A0D4-6FE550461A79}</string>
     <ProtectedString name="Source"><![CDATA[-- SeedData.luau
 -- Placed in ReplicatedStorage.Modules.SeedData
 
@@ -2302,7 +2302,7 @@ return SeedData
 <Item class="ModuleScript" referent="RBX171">
   <Properties>
     <string name="Name">MutationData</string>
-    <string name="ScriptGuid">{F1A30A2D-887E-498A-8E86-52F1CA769122}</string>
+    <string name="ScriptGuid">{AF7F0588-C750-4A32-A6C5-CB88D64748FE}</string>
     <ProtectedString name="Source"><![CDATA[-- MutationData.luau
 -- Placed in ReplicatedStorage.Modules.MutationData
 
@@ -2325,7 +2325,7 @@ local MutationData = {}
 
 MutationData.WeatherInterval = 600 -- 10 minutes between storms
 
-MutationData.Weathers: { WeatherConfig } = {
+MutationData.Weathers = {
 	{
 		Id = "Sunburst",
 		DisplayName = "Sunburst",
@@ -2398,8 +2398,8 @@ MutationData.Weathers: { WeatherConfig } = {
 	},
 }
 
-MutationData.ById: { [string]: WeatherConfig } = {}
-MutationData.ByMutationId: { [string]: WeatherConfig } = {}
+MutationData.ById = {} :: { [string]: WeatherConfig }
+MutationData.ByMutationId = {} :: { [string]: WeatherConfig }
 
 for _, weather in ipairs(MutationData.Weathers) do
 	MutationData.ById[weather.Id] = weather
@@ -2446,7 +2446,7 @@ return MutationData
 <Item class="ModuleScript" referent="RBX172">
   <Properties>
     <string name="Name">FormatNumber</string>
-    <string name="ScriptGuid">{06688676-01F3-4A6E-BA23-0DD753C5664D}</string>
+    <string name="ScriptGuid">{03C287AC-BF55-4815-BF37-569645654BA7}</string>
     <ProtectedString name="Source"><![CDATA[-- FormatNumber.luau
 -- Placed in ReplicatedStorage.Modules.FormatNumber
 
@@ -2496,7 +2496,7 @@ return FormatNumber
     <string name="Name">DataManager</string>
     <bool name="Disabled">false</bool>
     <token name="RunContext">0</token>
-    <string name="ScriptGuid">{5773C56A-85BA-4A90-A789-573CF16FB3B8}</string>
+    <string name="ScriptGuid">{F9C9DC2E-12FF-45DF-81DC-6A76FD037201}</string>
     <ProtectedString name="Source"><![CDATA[-- DataManager.server.luau
 -- Placed in ServerScriptService.Core.DataManager
 -- Manages player data, DataStoreService persistence, and leaderstats (online-only growth).
@@ -2644,7 +2644,7 @@ _G.RiftGrove.Data = DataManager
     <string name="Name">PlotManager</string>
     <bool name="Disabled">false</bool>
     <token name="RunContext">0</token>
-    <string name="ScriptGuid">{B7E31C5A-6742-4FA1-B0AE-6EADFE478C41}</string>
+    <string name="ScriptGuid">{DFF708A1-16AD-4824-9AD3-BB674D2787BA}</string>
     <ProtectedString name="Source"><![CDATA[-- PlotManager.server.luau
 -- Placed in ServerScriptService.Core.PlotManager
 -- Assigns floating plots under Workspace.Map.Plots to joining players.
@@ -2756,7 +2756,7 @@ _G.RiftGrove.Plots = PlotManager
     <string name="Name">FarmServer</string>
     <bool name="Disabled">false</bool>
     <token name="RunContext">0</token>
-    <string name="ScriptGuid">{78199A0E-8A6D-4903-8313-78EB70A89ADC}</string>
+    <string name="ScriptGuid">{4A5531A7-B749-4A9D-A28C-5B4E18AB11FD}</string>
     <ProtectedString name="Source"><![CDATA[-- FarmServer.server.luau
 -- Placed in ServerScriptService.Core.FarmServer
 -- Handles Remotes, rotating Seed Shop, planting, watering, locking, procedural multi-crystal trees,
@@ -3475,7 +3475,7 @@ _G.RiftGrove.Farm = Farm
     <string name="Name">WeatherManager</string>
     <bool name="Disabled">false</bool>
     <token name="RunContext">0</token>
-    <string name="ScriptGuid">{522D6E8E-6B2D-4EF8-8AB6-CC48F78DD241}</string>
+    <string name="ScriptGuid">{F8A17233-EDB0-4EFA-BCE9-9214E3B6B343}</string>
     <ProtectedString name="Source"><![CDATA[-- WeatherManager.server.luau
 -- Placed in ServerScriptService.Core.WeatherManager
 -- Runs the 10-minute server-wide Weather Event loop and applies multiplicative mutations to grown plants.
@@ -3574,7 +3574,7 @@ _G.RiftGrove.Weather = WeatherManager
     <string name="Name">TradeManager</string>
     <bool name="Disabled">false</bool>
     <token name="RunContext">0</token>
-    <string name="ScriptGuid">{497772A5-756B-4E45-8635-8488682DBDFD}</string>
+    <string name="ScriptGuid">{EB92EA3C-C592-43EB-95DE-930910F48ACC}</string>
     <ProtectedString name="Source"><![CDATA[-- TradeManager.server.luau
 -- Placed in ServerScriptService.Core.TradeManager
 -- Handles player-to-player trade requests, live dual-pane offers (Seeds, Harvested Crystals, Coins),
@@ -3940,7 +3940,7 @@ end)
     <string name="Name">StoreHandler</string>
     <bool name="Disabled">false</bool>
     <token name="RunContext">0</token>
-    <string name="ScriptGuid">{3F6F38AA-22FB-487E-9594-2CE3C1D52DCA}</string>
+    <string name="ScriptGuid">{2583038B-765B-41D8-A3A1-0012E3EA840F}</string>
     <ProtectedString name="Source"><![CDATA[-- StoreHandler.server.luau
 -- Placed in ServerScriptService.Monetization.StoreHandler
 -- Handles Game Passes & Developer Products (replace placeholder IDs with your published IDs).
@@ -4032,7 +4032,7 @@ end
   <Properties>
     <string name="Name">FarmClient</string>
     <bool name="Disabled">false</bool>
-    <string name="ScriptGuid">{EA70CD59-02E9-4691-A937-25135F1A5669}</string>
+    <string name="ScriptGuid">{4AA09D15-1584-4B62-972B-4AD08D3A1CA9}</string>
     <ProtectedString name="Source"><![CDATA[-- FarmClient.client.luau
 -- Placed in StarterPlayer.StarterPlayerScripts.FarmClient
 -- Handles clicking soil slots to plant the currently selected seed from the hotbar.
@@ -4067,7 +4067,7 @@ end)
   <Properties>
     <string name="Name">WeatherEffects</string>
     <bool name="Disabled">false</bool>
-    <string name="ScriptGuid">{46F0DC62-1144-4658-8FA6-AA9B2712F916}</string>
+    <string name="ScriptGuid">{AE945F3D-2361-4705-8055-D9E8E8FC8560}</string>
     <ProtectedString name="Source"><![CDATA[-- WeatherEffects.client.luau
 -- Placed in StarterPlayer.StarterPlayerScripts.WeatherEffects
 -- Smoothly tweens Lighting & Atmosphere when a server-wide Weather Event starts or ends.
@@ -4119,7 +4119,7 @@ end)
   <Properties>
     <string name="Name">UIController</string>
     <bool name="Disabled">false</bool>
-    <string name="ScriptGuid">{1201576C-78BC-4280-8AB7-48E336282867}</string>
+    <string name="ScriptGuid">{AA395425-5CC7-48D8-9FCF-1D0FFA426A1B}</string>
     <ProtectedString name="Source"><![CDATA[-- UIController.client.luau
 -- Placed in StarterPlayer.StarterPlayerScripts.UIController
 -- Builds and drives MainHUD, SeedShopUI, SellUI, TradeUI (Picker + Incoming + Dual-Pane), StoreUI, Hotbar, and Toasts.
