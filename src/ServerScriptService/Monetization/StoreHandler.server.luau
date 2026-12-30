@@ -72,7 +72,13 @@ local function grantDevProduct(player: Player, productKey: string)
 	local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
 	if not data then return end
 
-	if productKey == "SummonSunburst" then
+	if productKey == "WaterPack" then
+		data.WaterCans = (data.WaterCans or 0) + 25
+		if _G.RiftGrove.Farm then
+			_G.RiftGrove.Farm.SyncPlayer(player)
+		end
+		NotifyRE:FireClient(player, "+25 Water Cans added to your inventory!")
+	elseif productKey == "SummonSunburst" then
 		if _G.RiftGrove.Weather then
 			_G.RiftGrove.Weather.TriggerWeather("Sunburst", player.DisplayName)
 		end
