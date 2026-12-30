@@ -13,6 +13,7 @@ local Modules = ReplicatedStorage:WaitForChild("Modules")
 local SeedData = require(Modules:WaitForChild("SeedData"))
 local MutationData = require(Modules:WaitForChild("MutationData"))
 local FormatNumber = require(Modules:WaitForChild("FormatNumber"))
+local MonetizationConfig = require(Modules:WaitForChild("MonetizationConfig"))
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local BuySeedRE = Remotes:WaitForChild("BuySeed") :: RemoteEvent
@@ -33,6 +34,11 @@ local TradeUpdateOfferRE = Remotes:WaitForChild("TradeUpdateOffer") :: RemoteEve
 local TradeReadyRE = Remotes:WaitForChild("TradeReady") :: RemoteEvent
 local TradeCancelRE = Remotes:WaitForChild("TradeCancel") :: RemoteEvent
 local TradeStateRE = Remotes:WaitForChild("TradeState") :: RemoteEvent
+
+-- Monetization Remotes
+local PurchaseItemRE = Remotes:WaitForChild("PurchaseItem") :: RemoteEvent
+local PassesSyncRE = Remotes:WaitForChild("PassesSync") :: RemoteEvent
+local ShowStarterPackRE = Remotes:WaitForChild("ShowStarterPack") :: RemoteEvent
 
 _G.RiftGroveSelectedSeed = "QuartzSprout"
 
@@ -318,6 +324,21 @@ end
 
 -- 1. SEED SHOP MODAL
 local shopPanel = makeModal("Seed Shop", 490, 420, Color3.fromRGB(80, 150, 245))
+local restockNowBtn = Instance.new("TextButton")
+restockNowBtn.AnchorPoint = Vector2.new(1, 0)
+restockNowBtn.Position = UDim2.new(1, -54, 0, 10)
+restockNowBtn.Size = UDim2.new(0, 145, 0, 32)
+restockNowBtn.BackgroundColor3 = Color3.fromRGB(155, 80, 235)
+restockNowBtn.Text = "Restock (49 R$)"
+restockNowBtn.TextColor3 = Color3.new(1, 1, 1)
+restockNowBtn.Font = Enum.Font.GothamBold
+restockNowBtn.TextSize = 13
+restockNowBtn.ZIndex = 12
+restockNowBtn.Parent = shopPanel
+makeCorner(restockNowBtn, 8)
+restockNowBtn.MouseButton1Click:Connect(function()
+	PurchaseItemRE:FireServer("DevProduct", "InstantRestock")
+end)
 local shopList = Instance.new("ScrollingFrame")
 shopList.Position = UDim2.new(0, 14, 0, 52)
 shopList.Size = UDim2.new(1, -28, 1, -66)
@@ -784,34 +805,168 @@ local function renderTradeWindow()
 	readyBtn.BackgroundColor3 = myOffer.Ready and Color3.fromRGB(220, 165, 45) or Color3.fromRGB(55, 185, 100)
 end
 
--- 6. STORE MODAL
-local storePanel = makeModal("Rift Store (Robux)", 420, 310, Color3.fromRGB(175, 95, 255))
-local storeNote = Instance.new("TextLabel")
-storeNote.Position = UDim2.new(0, 16, 0, 52)
-storeNote.Size = UDim2.new(1, -32, 0, 230)
-storeNote.BackgroundTransparency = 1
-storeNote.TextXAlignment = Enum.TextXAlignment.Left
-storeNote.TextYAlignment = Enum.TextYAlignment.Top
-storeNote.TextWrapped = true
-storeNote.Font = Enum.Font.GothamMedium
-storeNote.TextSize = 14
-storeNote.TextColor3 = Color3.fromRGB(220, 210, 245)
-storeNote.ZIndex = 11
-storeNote.Text = [[Game Passes:
-• Auto-Harvest & Sell — 199 R$
-• 2x Mutation Luck — 349 R$
-• +50% Grow Speed — 249 R$
-• VIP Plot Expansion — 299 R$
+-- 6. INTERACTIVE STORE MODAL (Game Passes & Developer Products)
+local storePanel = makeModal("Rift Store (Robux)", 520, 440, Color3.fromRGB(175, 95, 255))
+local storeList = Instance.new("ScrollingFrame")
+storeList.Position = UDim2.new(0, 14, 0, 52)
+storeList.Size = UDim2.new(1, -28, 1, -66)
+storeList.BackgroundTransparency = 1
+storeList.ScrollBarThickness = 6
+storeList.ZIndex = 11
+storeList.Parent = storePanel
+local storeLayout = Instance.new("UIListLayout")
+storeLayout.Padding = UDim.new(0, 7)
+storeLayout.Parent = storeList
 
-Developer Products:
-• Summon Sunburst — 79 R$
-• Summon Void Eclipse — 249 R$
-• Instant Restock Shop — 49 R$
-• Instant Grow All — 39 R$
-• Starter Pack — 49 R$
+local ownedPasses: { [string]: boolean } = {}
+local starterPackClaimed = false
+local passButtons: { [string]: TextButton } = {}
+local starterPackStoreBtn: TextButton? = nil
 
-(Add your published IDs in StoreHandler.server.luau.)]]
-storeNote.Parent = storePanel
+local function addStoreHeader(text: string, color: Color3)
+	local h = Instance.new("TextLabel")
+	h.Size = UDim2.new(1, -10, 0, 24)
+	h.BackgroundTransparency = 1
+	h.TextXAlignment = Enum.TextXAlignment.Left
+	h.Font = Enum.Font.GothamBlack
+	h.TextSize = 14
+	h.TextColor3 = color
+	h.Text = text
+	h.ZIndex = 12
+	h.Parent = storeList
+end
+
+local function addStoreItem(kind: string, cfg: any, accent: Color3): TextButton
+	local row = Instance.new("Frame")
+	row.Size = UDim2.new(1, -10, 0, 58)
+	row.BackgroundColor3 = Color3.fromRGB(30, 32, 54)
+	row.ZIndex = 11
+	row.Parent = storeList
+	makeCorner(row, 8)
+	makeStroke(row, accent, 1.3)
+
+	local nameLbl = Instance.new("TextLabel")
+	nameLbl.Position = UDim2.new(0, 12, 0, 5)
+	nameLbl.Size = UDim2.new(0.66, 0, 0, 22)
+	nameLbl.BackgroundTransparency = 1
+	nameLbl.TextXAlignment = Enum.TextXAlignment.Left
+	nameLbl.Font = Enum.Font.GothamBold
+	nameLbl.TextSize = 14
+	nameLbl.TextColor3 = Color3.new(1, 1, 1)
+	nameLbl.Text = cfg.Name
+	nameLbl.ZIndex = 12
+	nameLbl.Parent = row
+
+	local descLbl = Instance.new("TextLabel")
+	descLbl.Position = UDim2.new(0, 12, 0, 27)
+	descLbl.Size = UDim2.new(0.68, 0, 0, 26)
+	descLbl.BackgroundTransparency = 1
+	descLbl.TextXAlignment = Enum.TextXAlignment.Left
+	descLbl.TextWrapped = true
+	descLbl.Font = Enum.Font.Gotham
+	descLbl.TextSize = 11
+	descLbl.TextColor3 = Color3.fromRGB(190, 200, 225)
+	descLbl.Text = cfg.Description
+	descLbl.ZIndex = 12
+	descLbl.Parent = row
+
+	local btn = Instance.new("TextButton")
+	btn.AnchorPoint = Vector2.new(1, 0.5)
+	btn.Position = UDim2.new(1, -10, 0.5, 0)
+	btn.Size = UDim2.new(0, 108, 0, 34)
+	btn.BackgroundColor3 = accent
+	btn.Text = tostring(cfg.Price) .. " R$"
+	btn.TextColor3 = Color3.new(1, 1, 1)
+	btn.Font = Enum.Font.GothamBlack
+	btn.TextSize = 13
+	btn.ZIndex = 12
+	btn.Parent = row
+	makeCorner(btn, 8)
+	btn.MouseButton1Click:Connect(function()
+		PurchaseItemRE:FireServer(kind, cfg.Key)
+	end)
+
+	return btn
+end
+
+addStoreHeader("GAME PASSES (PERMANENT PERKS)", Color3.fromRGB(255, 215, 85))
+for _, cfg in ipairs(MonetizationConfig.GamePasses) do
+	passButtons[cfg.Key] = addStoreItem("GamePass", cfg, Color3.fromRGB(145, 85, 235))
+end
+
+addStoreHeader("DEVELOPER PRODUCTS (BOOSTS & STORMS)", Color3.fromRGB(100, 220, 255))
+for _, cfg in ipairs(MonetizationConfig.DevProducts) do
+	local b = addStoreItem("DevProduct", cfg, Color3.fromRGB(55, 165, 115))
+	if cfg.Key == "StarterPack" then
+		starterPackStoreBtn = b
+	end
+end
+
+storeList.CanvasSize = UDim2.new(0, 0, 0, (#MonetizationConfig.GamePasses + #MonetizationConfig.DevProducts) * 65 + 70)
+
+local function refreshStoreButtons()
+	for _, cfg in ipairs(MonetizationConfig.GamePasses) do
+		local btn = passButtons[cfg.Key]
+		if btn then
+			if ownedPasses[cfg.Key] then
+				btn.Text = "Owned"
+				btn.BackgroundColor3 = Color3.fromRGB(65, 85, 105)
+			else
+				btn.Text = tostring(cfg.Price) .. " R$"
+				btn.BackgroundColor3 = Color3.fromRGB(145, 85, 235)
+			end
+		end
+	end
+	if starterPackStoreBtn and starterPackClaimed then
+		starterPackStoreBtn.Text = "Claimed"
+		starterPackStoreBtn.BackgroundColor3 = Color3.fromRGB(65, 85, 105)
+	end
+end
+
+-- 7. STARTER PACK POPUP (Triggers after 3 minutes for new players)
+local starterPopup = makeModal("LIMITED STARTER PACK (500% VALUE!)", 420, 240, Color3.fromRGB(255, 205, 55))
+local spDesc = Instance.new("TextLabel")
+spDesc.Position = UDim2.new(0, 16, 0, 52)
+spDesc.Size = UDim2.new(1, -32, 0, 110)
+spDesc.BackgroundTransparency = 1
+spDesc.TextWrapped = true
+spDesc.Font = Enum.Font.GothamBold
+spDesc.TextSize = 15
+spDesc.TextColor3 = Color3.fromRGB(240, 242, 255)
+spDesc.Text = "• 1x Mythic Void Rift Tree Seed\n• +2,500 Coins\n• Instant Grow All on your plot!"
+spDesc.ZIndex = 12
+spDesc.Parent = starterPopup
+
+local spBuyBtn = Instance.new("TextButton")
+spBuyBtn.AnchorPoint = Vector2.new(0.5, 1)
+spBuyBtn.Position = UDim2.new(0.5, 0, 1, -16)
+spBuyBtn.Size = UDim2.new(0, 260, 0, 44)
+spBuyBtn.BackgroundColor3 = Color3.fromRGB(245, 175, 35)
+spBuyBtn.Text = "Claim Now — 49 R$"
+spBuyBtn.TextColor3 = Color3.fromRGB(20, 16, 8)
+spBuyBtn.Font = Enum.Font.GothamBlack
+spBuyBtn.TextSize = 16
+spBuyBtn.ZIndex = 12
+spBuyBtn.Parent = starterPopup
+makeCorner(spBuyBtn, 10)
+spBuyBtn.MouseButton1Click:Connect(function()
+	PurchaseItemRE:FireServer("DevProduct", "StarterPack")
+	starterPopup.Visible = false
+end)
+
+PassesSyncRE.OnClientEvent:Connect(function(payload)
+	if payload then
+		ownedPasses = payload.OwnedPasses or {}
+		starterPackClaimed = payload.StarterPackClaimed == true
+		refreshStoreButtons()
+	end
+end)
+
+ShowStarterPackRE.OnClientEvent:Connect(function()
+	if not starterPackClaimed then
+		starterPopup.Visible = true
+	end
+end)
 
 -- Modal visibility helper
 local function closeAllModals()
