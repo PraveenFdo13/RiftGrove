@@ -314,7 +314,8 @@ $starterPlayer = "<Item class=`"StarterPlayer`" referent=`"$(Next-Ref)`"><Proper
     "<Item class=`"StarterPlayerScripts`" referent=`"$(Next-Ref)`"><Properties><string name=`"Name`">StarterPlayerScripts</string></Properties>`n" +
     (Script-Item 'LocalScript' 'FarmClient' 'src\StarterPlayer\StarterPlayerScripts\FarmClient.client.luau') + "`n" +
     (Script-Item 'LocalScript' 'WeatherEffects' 'src\StarterPlayer\StarterPlayerScripts\WeatherEffects.client.luau') + "`n" +
-    (Script-Item 'LocalScript' 'UIController' 'src\StarterPlayer\StarterPlayerScripts\UIController.client.luau') + "`n</Item>`n</Item>"
+    (Script-Item 'LocalScript' 'UIController' 'src\StarterPlayer\StarterPlayerScripts\UIController.client.luau') + "`n" +
+    (Script-Item 'LocalScript' 'EffectsClient' 'src\StarterPlayer\StarterPlayerScripts\EffectsClient.client.luau') + "`n</Item>`n</Item>"
 
 $xml = @"
 <roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
