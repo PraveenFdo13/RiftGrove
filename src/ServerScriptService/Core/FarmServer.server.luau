@@ -489,6 +489,9 @@ function Farm.SellAll(player: Player)
 	for _, item in ipairs(data.Harvested) do
 		total += item.Value
 	end
+	if data.OwnedPasses and data.OwnedPasses.VIPPlot then
+		total = math.floor(total * 1.25)
+	end
 	data.Harvested = {}
 	_G.RiftGrove.Data.AddCoins(player, total)
 	syncPlayerState(player)
@@ -502,6 +505,9 @@ function Farm.SellSingle(player: Player, uid: string)
 	for i, item in ipairs(data.Harvested) do
 		if item.Uid == uid then
 			local value = item.Value or 0
+			if data.OwnedPasses and data.OwnedPasses.VIPPlot then
+				value = math.floor(value * 1.25)
+			end
 			local name = item.DisplayName or item.SeedId
 			table.remove(data.Harvested, i)
 			_G.RiftGrove.Data.AddCoins(player, value)
