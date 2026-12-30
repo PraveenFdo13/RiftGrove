@@ -27,6 +27,7 @@ export type PlantRecord = {
 
 export type PlayerData = {
 	Coins: number,
+	WaterCans: number,
 	Seeds: { [string]: number }, -- seedId -> count
 	Harvested: { { SeedId: string, Value: number, Mutations: { string } } },
 	Plots: { [string]: PlantRecord }, -- slotName -> PlantRecord
@@ -36,6 +37,7 @@ export type PlayerData = {
 local function defaultData(): PlayerData
 	return {
 		Coins = 100,
+		WaterCans = 5,
 		Seeds = {
 			QuartzSprout = 2,
 		},
