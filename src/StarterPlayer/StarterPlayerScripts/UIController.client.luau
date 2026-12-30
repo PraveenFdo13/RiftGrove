@@ -17,6 +17,7 @@ local MonetizationConfig = require(Modules:WaitForChild("MonetizationConfig"))
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local BuySeedRE = Remotes:WaitForChild("BuySeed") :: RemoteEvent
+local BuyWaterRE = Remotes:WaitForChild("BuyWater") :: RemoteEvent
 local SellAllRE = Remotes:WaitForChild("SellAll") :: RemoteEvent
 local SellItemRE = Remotes:WaitForChild("SellItem") :: RemoteEvent
 local ShopUpdatedRE = Remotes:WaitForChild("ShopUpdated") :: RemoteEvent
@@ -26,6 +27,7 @@ local RequestSyncRE = Remotes:WaitForChild("RequestSync") :: RemoteEvent
 local NotifyRE = Remotes:WaitForChild("Notify") :: RemoteEvent
 local OpenShopRE = Remotes:WaitForChild("OpenShop") :: RemoteEvent
 local OpenSellRE = Remotes:WaitForChild("OpenSell") :: RemoteEvent
+local ServerAnnouncementRE = Remotes:WaitForChild("ServerAnnouncement") :: RemoteEvent
 
 -- Trade Remotes
 local TradeRequestRE = Remotes:WaitForChild("TradeRequest") :: RemoteEvent
@@ -95,12 +97,12 @@ screenGui.ResetOnSpawn = false
 screenGui.IgnoreGuiInset = true
 screenGui.Parent = playerGui
 
--- Toast Banner
+-- Toast Banner (shifted below centered stats pill)
 local toastLabel = Instance.new("TextLabel")
 toastLabel.Name = "Toast"
 toastLabel.AnchorPoint = Vector2.new(0.5, 0)
-toastLabel.Position = UDim2.new(0.5, 0, 0, 86)
-toastLabel.Size = UDim2.new(0, 440, 0, 38)
+toastLabel.Position = UDim2.new(0.5, 0, 0, 128)
+toastLabel.Size = UDim2.new(0, 440, 0, 36)
 toastLabel.BackgroundColor3 = Color3.fromRGB(20, 24, 38)
 toastLabel.BackgroundTransparency = 1
 toastLabel.TextTransparency = 1
@@ -111,6 +113,65 @@ toastLabel.Text = ""
 toastLabel.ZIndex = 20
 toastLabel.Parent = screenGui
 makeCorner(toastLabel, 10)
+
+-- Dramatic Server-Wide Rare Pull / Mutation Broadcast Banner
+local broadcastFrame = Instance.new("Frame")
+broadcastFrame.AnchorPoint = Vector2.new(0.5, 0)
+broadcastFrame.Position = UDim2.new(0.5, 0, 0, 170)
+broadcastFrame.Size = UDim2.new(0, 560, 0, 68)
+broadcastFrame.BackgroundColor3 = Color3.fromRGB(24, 16, 44)
+broadcastFrame.BackgroundTransparency = 0.08
+broadcastFrame.Visible = false
+broadcastFrame.ZIndex = 25
+broadcastFrame.Parent = screenGui
+makeCorner(broadcastFrame, 14)
+local broadcastStroke = Instance.new("UIStroke")
+broadcastStroke.Color = Color3.fromRGB(255, 215, 75)
+broadcastStroke.Thickness = 3
+broadcastStroke.Parent = broadcastFrame
+
+local broadcastTitle = Instance.new("TextLabel")
+broadcastTitle.Position = UDim2.new(0, 12, 0, 6)
+broadcastTitle.Size = UDim2.new(1, -24, 0, 30)
+broadcastTitle.BackgroundTransparency = 1
+broadcastTitle.Font = Enum.Font.GothamBlack
+broadcastTitle.TextSize = 18
+broadcastTitle.TextColor3 = Color3.fromRGB(255, 230, 100)
+broadcastTitle.Text = ""
+broadcastTitle.ZIndex = 26
+broadcastTitle.Parent = broadcastFrame
+
+local broadcastSub = Instance.new("TextLabel")
+broadcastSub.Position = UDim2.new(0, 12, 0, 36)
+broadcastSub.Size = UDim2.new(1, -24, 0, 24)
+broadcastSub.BackgroundTransparency = 1
+broadcastSub.Font = Enum.Font.GothamBold
+broadcastSub.TextSize = 14
+broadcastSub.TextColor3 = Color3.fromRGB(235, 240, 255)
+broadcastSub.Text = ""
+broadcastSub.ZIndex = 26
+broadcastSub.Parent = broadcastFrame
+
+local broadcastToken = 0
+local function showBroadcast(title: string, subtitle: string, color: Color3?)
+	broadcastToken += 1
+	local myToken = broadcastToken
+	broadcastTitle.Text = title
+	broadcastSub.Text = subtitle or ""
+	local accent = color or Color3.fromRGB(255, 215, 75)
+	broadcastStroke.Color = accent
+	broadcastTitle.TextColor3 = accent
+	broadcastFrame.Size = UDim2.new(0, 480, 0, 56)
+	broadcastFrame.Visible = true
+	TweenService:Create(broadcastFrame, TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+		Size = UDim2.new(0, 560, 0, 68),
+	}):Play()
+	task.delay(5, function()
+		if broadcastToken == myToken then
+			broadcastFrame.Visible = false
+		end
+	end)
+end
 
 local function showToast(msg: string, color: Color3?)
 	toastLabel.Text = msg
@@ -127,36 +188,49 @@ local function showToast(msg: string, color: Color3?)
 	end)
 end
 
--- Top Left: Coins & Bag
+-- Top Center (Below Weather): Coins, Water Cans & Bag Pill (never obstructed by Roblox top-left CoreGui)
 local statsFrame = Instance.new("Frame")
-statsFrame.Position = UDim2.new(0, 18, 0, 18)
-statsFrame.Size = UDim2.new(0, 215, 0, 74)
+statsFrame.AnchorPoint = Vector2.new(0.5, 0)
+statsFrame.Position = UDim2.new(0.5, 0, 0, 78)
+statsFrame.Size = UDim2.new(0, 420, 0, 40)
 statsFrame.BackgroundColor3 = Color3.fromRGB(18, 22, 34)
-statsFrame.BackgroundTransparency = 0.15
+statsFrame.BackgroundTransparency = 0.12
 statsFrame.Parent = screenGui
 makeCorner(statsFrame, 12)
-makeStroke(statsFrame, Color3.fromRGB(90, 120, 190), 2)
+makeStroke(statsFrame, Color3.fromRGB(95, 130, 210), 2)
+
+local statsLayout = Instance.new("UIListLayout")
+statsLayout.FillDirection = Enum.FillDirection.Horizontal
+statsLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+statsLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+statsLayout.Padding = UDim.new(0, 14)
+statsLayout.Parent = statsFrame
 
 local coinsLabel = Instance.new("TextLabel")
-coinsLabel.Position = UDim2.new(0, 14, 0, 8)
-coinsLabel.Size = UDim2.new(1, -28, 0, 30)
+coinsLabel.Size = UDim2.new(0, 135, 1, 0)
 coinsLabel.BackgroundTransparency = 1
-coinsLabel.TextXAlignment = Enum.TextXAlignment.Left
 coinsLabel.Font = Enum.Font.GothamBlack
-coinsLabel.TextSize = 21
+coinsLabel.TextSize = 17
 coinsLabel.TextColor3 = Color3.fromRGB(255, 220, 75)
 coinsLabel.Text = "Coins: 100"
 coinsLabel.Parent = statsFrame
 
+local waterLabel = Instance.new("TextLabel")
+waterLabel.Size = UDim2.new(0, 115, 1, 0)
+waterLabel.BackgroundTransparency = 1
+waterLabel.Font = Enum.Font.GothamBlack
+waterLabel.TextSize = 16
+waterLabel.TextColor3 = Color3.fromRGB(90, 225, 255)
+waterLabel.Text = "Water: 5"
+waterLabel.Parent = statsFrame
+
 local bagLabel = Instance.new("TextLabel")
-bagLabel.Position = UDim2.new(0, 14, 0, 40)
-bagLabel.Size = UDim2.new(1, -28, 0, 24)
+bagLabel.Size = UDim2.new(0, 120, 1, 0)
 bagLabel.BackgroundTransparency = 1
-bagLabel.TextXAlignment = Enum.TextXAlignment.Left
 bagLabel.Font = Enum.Font.GothamBold
-bagLabel.TextSize = 14
-bagLabel.TextColor3 = Color3.fromRGB(185, 215, 255)
-bagLabel.Text = "Bag: 0 crystals"
+bagLabel.TextSize = 15
+bagLabel.TextColor3 = Color3.fromRGB(190, 215, 255)
+bagLabel.Text = "Bag: 0"
 bagLabel.Parent = statsFrame
 
 -- Top Center: Weather Banner & Timer
@@ -190,11 +264,11 @@ weatherTimer.TextColor3 = Color3.fromRGB(170, 185, 215)
 weatherTimer.Text = "Next storm in 10:00"
 weatherTimer.Parent = weatherFrame
 
--- Top Right: Action Buttons (Shop, Sell, Trade, Store)
+-- Top Right: Action Buttons (Trade & Store only — walk up to SeedShop & SellStand booths!)
 local actionsFrame = Instance.new("Frame")
 actionsFrame.AnchorPoint = Vector2.new(1, 0)
 actionsFrame.Position = UDim2.new(1, -18, 0, 18)
-actionsFrame.Size = UDim2.new(0, 352, 0, 44)
+actionsFrame.Size = UDim2.new(0, 180, 0, 44)
 actionsFrame.BackgroundTransparency = 1
 actionsFrame.Parent = screenGui
 
@@ -206,7 +280,7 @@ actionsLayout.Parent = actionsFrame
 
 local function makeTopBtn(text: string, color: Color3): TextButton
 	local btn = Instance.new("TextButton")
-	btn.Size = UDim2.new(0, 80, 0, 42)
+	btn.Size = UDim2.new(0, 82, 0, 42)
 	btn.BackgroundColor3 = color
 	btn.Text = text
 	btn.TextColor3 = Color3.new(1, 1, 1)
@@ -217,8 +291,6 @@ local function makeTopBtn(text: string, color: Color3): TextButton
 	return btn
 end
 
-local shopBtn = makeTopBtn("Shop", Color3.fromRGB(55, 140, 225))
-local sellBtn = makeTopBtn("Sell", Color3.fromRGB(55, 185, 105))
 local tradeBtn = makeTopBtn("Trade", Color3.fromRGB(235, 145, 45))
 local storeBtn = makeTopBtn("Store", Color3.fromRGB(155, 80, 235))
 
@@ -344,13 +416,62 @@ shopList.Position = UDim2.new(0, 14, 0, 52)
 shopList.Size = UDim2.new(1, -28, 1, -66)
 shopList.BackgroundTransparency = 1
 shopList.ScrollBarThickness = 6
-shopList.CanvasSize = UDim2.new(0, 0, 0, #SEED_ORDER * 58)
+shopList.CanvasSize = UDim2.new(0, 0, 0, (#SEED_ORDER + 1) * 58)
 shopList.ZIndex = 11
 shopList.Parent = shopPanel
 
 local shopListLayout = Instance.new("UIListLayout")
 shopListLayout.Padding = UDim.new(0, 6)
 shopListLayout.Parent = shopList
+
+-- Water Cans Pack (Buy with Coins) at top of Seed Shop
+local waterRow = Instance.new("Frame")
+waterRow.Size = UDim2.new(1, -10, 0, 52)
+waterRow.BackgroundColor3 = Color3.fromRGB(22, 46, 68)
+waterRow.ZIndex = 11
+waterRow.Parent = shopList
+makeCorner(waterRow, 8)
+makeStroke(waterRow, Color3.fromRGB(80, 220, 255), 1.5)
+
+local waterRowName = Instance.new("TextLabel")
+waterRowName.Position = UDim2.new(0, 12, 0, 4)
+waterRowName.Size = UDim2.new(0.6, 0, 0, 22)
+waterRowName.BackgroundTransparency = 1
+waterRowName.TextXAlignment = Enum.TextXAlignment.Left
+waterRowName.Font = Enum.Font.GothamBlack
+waterRowName.TextSize = 14
+waterRowName.TextColor3 = Color3.fromRGB(100, 230, 255)
+waterRowName.Text = "💧 Water Cans (x5)"
+waterRowName.ZIndex = 12
+waterRowName.Parent = waterRow
+
+local waterRowDesc = Instance.new("TextLabel")
+waterRowDesc.Position = UDim2.new(0, 12, 0, 26)
+waterRowDesc.Size = UDim2.new(0.62, 0, 0, 20)
+waterRowDesc.BackgroundTransparency = 1
+waterRowDesc.TextXAlignment = Enum.TextXAlignment.Left
+waterRowDesc.Font = Enum.Font.Gotham
+waterRowDesc.TextSize = 12
+waterRowDesc.TextColor3 = Color3.fromRGB(190, 225, 245)
+waterRowDesc.Text = "+20% growth per watering can (Always in stock)"
+waterRowDesc.ZIndex = 12
+waterRowDesc.Parent = waterRow
+
+local buyWaterBtn = Instance.new("TextButton")
+buyWaterBtn.AnchorPoint = Vector2.new(1, 0.5)
+buyWaterBtn.Position = UDim2.new(1, -10, 0.5, 0)
+buyWaterBtn.Size = UDim2.new(0, 110, 0, 34)
+buyWaterBtn.BackgroundColor3 = Color3.fromRGB(40, 165, 225)
+buyWaterBtn.Text = "Buy 75"
+buyWaterBtn.TextColor3 = Color3.new(1, 1, 1)
+buyWaterBtn.Font = Enum.Font.GothamBold
+buyWaterBtn.TextSize = 13
+buyWaterBtn.ZIndex = 12
+buyWaterBtn.Parent = waterRow
+makeCorner(buyWaterBtn, 8)
+buyWaterBtn.MouseButton1Click:Connect(function()
+	BuyWaterRE:FireServer()
+end)
 
 local stockLabels: { [string]: TextLabel } = {}
 
@@ -976,23 +1097,6 @@ local function closeAllModals()
 	storePanel.Visible = false
 end
 
-shopBtn.MouseButton1Click:Connect(function()
-	local wasOpen = shopPanel.Visible
-	closeAllModals()
-	shopPanel.Visible = not wasOpen
-	if shopPanel.Visible then RequestSyncRE:FireServer() end
-end)
-
-sellBtn.MouseButton1Click:Connect(function()
-	local wasOpen = sellPanel.Visible
-	closeAllModals()
-	sellPanel.Visible = not wasOpen
-	if sellPanel.Visible then
-		RequestSyncRE:FireServer()
-		refreshSellModal()
-	end
-end)
-
 tradeBtn.MouseButton1Click:Connect(function()
 	local wasOpen = tradePickerPanel.Visible
 	closeAllModals()
@@ -1025,10 +1129,17 @@ StateSyncRE.OnClientEvent:Connect(function(state)
 	currentSeeds = state.Seeds or {}
 	currentHarvested = state.Harvested or {}
 	coinsLabel.Text = "Coins: " .. FormatNumber(currentCoins)
-	bagLabel.Text = string.format("Bag: %d crystals", #currentHarvested)
+	waterLabel.Text = "Water: " .. tostring(state.WaterCans or 0)
+	bagLabel.Text = "Bag: " .. tostring(#currentHarvested)
 	refreshHotbar()
 	if sellPanel.Visible then refreshSellModal() end
 	if tradeWindow.Visible then renderTradeWindow() end
+end)
+
+ServerAnnouncementRE.OnClientEvent:Connect(function(payload)
+	if payload and payload.Title then
+		showBroadcast(payload.Title, payload.Subtitle or "", payload.Color)
+	end
 end)
 
 ShopUpdatedRE.OnClientEvent:Connect(function(stock, _nextRestockAt)
