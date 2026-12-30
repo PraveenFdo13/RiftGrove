@@ -1,6 +1,6 @@
 ﻿<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
-<Item class="Workspace" referent="RBX139"><Properties><string name="Name">Workspace</string></Properties>
-<Item class="Part" referent="RBX140">
+<Item class="Workspace" referent="RBX157"><Properties><string name="Name">Workspace</string></Properties>
+<Item class="Part" referent="RBX158">
   <Properties>
     <string name="Name">IslandBase</string>
     <bool name="Anchored">true</bool>
@@ -18,7 +18,7 @@
   </Properties>
   
 </Item>
-<Item class="SpawnLocation" referent="RBX138">
+<Item class="SpawnLocation" referent="RBX156">
   <Properties>
     <string name="Name">SpawnLocation</string>
     <bool name="Anchored">true</bool>
@@ -33,9 +33,9 @@
     <Vector3 name="size"><X>10</X><Y>0.5</Y><Z>10</Z></Vector3>
   </Properties>
 </Item>
-<Item class="Folder" referent="RBX143"><Properties><string name="Name">Map</string></Properties>
-<Item class="Model" referent="RBX73"><Properties><string name="Name">SeedShop</string></Properties>
-<Item class="Part" referent="RBX65">
+<Item class="Folder" referent="RBX161"><Properties><string name="Name">Map</string></Properties>
+<Item class="Model" referent="RBX86"><Properties><string name="Name">SeedShop</string></Properties>
+<Item class="Part" referent="RBX76">
   <Properties>
     <string name="Name">Counter</string>
     <bool name="Anchored">true</bool>
@@ -51,9 +51,37 @@
     </CoordinateFrame>
     <Vector3 name="size"><X>10</X><Y>3.5</Y><Z>5</Z></Vector3>
   </Properties>
-  
+  <Item class="Attachment" referent="RBX73">
+  <Properties>
+    <string name="Name">BoothPromptAttach</string>
+    <CoordinateFrame name="CFrame">
+      <X>0</X><Y>2.2</Y><Z>2.6</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+  </Properties>
+  <Item class="ProximityPrompt" referent="RBX74">
+    <Properties>
+      <string name="Name">BoothPrompt</string>
+      <string name="ActionText">Open Shop</string>
+      <string name="ObjectText">Seed Shop</string>
+      <bool name="Enabled">true</bool>
+      <bool name="RequiresLineOfSight">false</bool>
+      <float name="HoldDuration">0</float>
+      <float name="MaxActivationDistance">18</float>
+      <token name="KeyboardKeyCode">101</token>
+    </Properties>
+  </Item>
 </Item>
-<Item class="Part" referent="RBX66">
+<Item class="ClickDetector" referent="RBX75">
+  <Properties>
+    <string name="Name">BoothClick</string>
+    <float name="MaxActivationDistance">24</float>
+  </Properties>
+</Item>
+</Item>
+<Item class="Part" referent="RBX77">
   <Properties>
     <string name="Name">PillarL</string>
     <bool name="Anchored">true</bool>
@@ -71,7 +99,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX67">
+<Item class="Part" referent="RBX78">
   <Properties>
     <string name="Name">PillarR</string>
     <bool name="Anchored">true</bool>
@@ -89,7 +117,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX69">
+<Item class="Part" referent="RBX80">
   <Properties>
     <string name="Name">Awning</string>
     <bool name="Anchored">true</bool>
@@ -105,7 +133,7 @@
     </CoordinateFrame>
     <Vector3 name="size"><X>12</X><Y>1</Y><Z>7</Z></Vector3>
   </Properties>
-  <Item class="PointLight" referent="RBX68">
+  <Item class="PointLight" referent="RBX79">
   <Properties>
     <Color3 name="Color"><R>0.314</R><G>0.706</G><B>1</B></Color3>
     <float name="Range">22</float>
@@ -113,7 +141,7 @@
   </Properties>
 </Item>
 </Item>
-<Item class="Part" referent="RBX72">
+<Item class="Part" referent="RBX85">
   <Properties>
     <string name="Name">SignBoard</string>
     <bool name="Anchored">true</bool>
@@ -129,13 +157,32 @@
     </CoordinateFrame>
     <Vector3 name="size"><X>11</X><Y>2.2</Y><Z>0.6</Z></Vector3>
   </Properties>
-  <Item class="SurfaceGui" referent="RBX70">
+  <Item class="SurfaceGui" referent="RBX81">
   <Properties>
+    <string name="Name">SignFace2</string>
+    <token name="Face">2</token>
+    <bool name="LightInfluence">0</bool>
+  </Properties>
+  <Item class="TextLabel" referent="RBX82">
+    <Properties>
+      <string name="Name">Label</string>
+      <string name="Text">SEED SHOP</string>
+      <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
+      <float name="BackgroundTransparency">1</float>
+      <bool name="TextScaled">true</bool>
+      <Color3 name="TextColor3"><R>0.471</R><G>0.863</G><B>1</B></Color3>
+    </Properties>
+  </Item>
+</Item>
+<Item class="SurfaceGui" referent="RBX83">
+  <Properties>
+    <string name="Name">SignFace5</string>
     <token name="Face">5</token>
     <bool name="LightInfluence">0</bool>
   </Properties>
-  <Item class="TextLabel" referent="RBX71">
+  <Item class="TextLabel" referent="RBX84">
     <Properties>
+      <string name="Name">Label</string>
       <string name="Text">SEED SHOP</string>
       <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       <float name="BackgroundTransparency">1</float>
@@ -146,8 +193,8 @@
 </Item>
 </Item>
 </Item>
-<Item class="Model" referent="RBX84"><Properties><string name="Name">SellStand</string></Properties>
-<Item class="Part" referent="RBX74">
+<Item class="Model" referent="RBX102"><Properties><string name="Name">SellStand</string></Properties>
+<Item class="Part" referent="RBX90">
   <Properties>
     <string name="Name">Counter</string>
     <bool name="Anchored">true</bool>
@@ -163,9 +210,37 @@
     </CoordinateFrame>
     <Vector3 name="size"><X>10</X><Y>3.5</Y><Z>5</Z></Vector3>
   </Properties>
-  
+  <Item class="Attachment" referent="RBX87">
+  <Properties>
+    <string name="Name">BoothPromptAttach</string>
+    <CoordinateFrame name="CFrame">
+      <X>0</X><Y>2.2</Y><Z>2.6</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+  </Properties>
+  <Item class="ProximityPrompt" referent="RBX88">
+    <Properties>
+      <string name="Name">BoothPrompt</string>
+      <string name="ActionText">Open Sell Menu</string>
+      <string name="ObjectText">Crystal Merchant</string>
+      <bool name="Enabled">true</bool>
+      <bool name="RequiresLineOfSight">false</bool>
+      <float name="HoldDuration">0</float>
+      <float name="MaxActivationDistance">18</float>
+      <token name="KeyboardKeyCode">101</token>
+    </Properties>
+  </Item>
 </Item>
-<Item class="Part" referent="RBX76">
+<Item class="ClickDetector" referent="RBX89">
+  <Properties>
+    <string name="Name">BoothClick</string>
+    <float name="MaxActivationDistance">24</float>
+  </Properties>
+</Item>
+</Item>
+<Item class="Part" referent="RBX92">
   <Properties>
     <string name="Name">GoldCrate</string>
     <bool name="Anchored">true</bool>
@@ -181,7 +256,7 @@
     </CoordinateFrame>
     <Vector3 name="size"><X>3.2</X><Y>1.8</Y><Z>3.2</Z></Vector3>
   </Properties>
-  <Item class="PointLight" referent="RBX75">
+  <Item class="PointLight" referent="RBX91">
   <Properties>
     <Color3 name="Color"><R>1</R><G>0.843</G><B>0.314</B></Color3>
     <float name="Range">18</float>
@@ -189,7 +264,7 @@
   </Properties>
 </Item>
 </Item>
-<Item class="Part" referent="RBX77">
+<Item class="Part" referent="RBX93">
   <Properties>
     <string name="Name">PillarL</string>
     <bool name="Anchored">true</bool>
@@ -207,7 +282,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX78">
+<Item class="Part" referent="RBX94">
   <Properties>
     <string name="Name">PillarR</string>
     <bool name="Anchored">true</bool>
@@ -225,7 +300,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX80">
+<Item class="Part" referent="RBX96">
   <Properties>
     <string name="Name">Awning</string>
     <bool name="Anchored">true</bool>
@@ -241,7 +316,7 @@
     </CoordinateFrame>
     <Vector3 name="size"><X>12</X><Y>1</Y><Z>7</Z></Vector3>
   </Properties>
-  <Item class="PointLight" referent="RBX79">
+  <Item class="PointLight" referent="RBX95">
   <Properties>
     <Color3 name="Color"><R>0.314</R><G>1</G><B>0.549</B></Color3>
     <float name="Range">22</float>
@@ -249,7 +324,7 @@
   </Properties>
 </Item>
 </Item>
-<Item class="Part" referent="RBX83">
+<Item class="Part" referent="RBX101">
   <Properties>
     <string name="Name">SignBoard</string>
     <bool name="Anchored">true</bool>
@@ -265,13 +340,32 @@
     </CoordinateFrame>
     <Vector3 name="size"><X>11</X><Y>2.2</Y><Z>0.6</Z></Vector3>
   </Properties>
-  <Item class="SurfaceGui" referent="RBX81">
+  <Item class="SurfaceGui" referent="RBX97">
   <Properties>
+    <string name="Name">SignFace2</string>
+    <token name="Face">2</token>
+    <bool name="LightInfluence">0</bool>
+  </Properties>
+  <Item class="TextLabel" referent="RBX98">
+    <Properties>
+      <string name="Name">Label</string>
+      <string name="Text">SELL CRYSTALS</string>
+      <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
+      <float name="BackgroundTransparency">1</float>
+      <bool name="TextScaled">true</bool>
+      <Color3 name="TextColor3"><R>0.471</R><G>1</G><B>0.608</B></Color3>
+    </Properties>
+  </Item>
+</Item>
+<Item class="SurfaceGui" referent="RBX99">
+  <Properties>
+    <string name="Name">SignFace5</string>
     <token name="Face">5</token>
     <bool name="LightInfluence">0</bool>
   </Properties>
-  <Item class="TextLabel" referent="RBX82">
+  <Item class="TextLabel" referent="RBX100">
     <Properties>
+      <string name="Name">Label</string>
       <string name="Text">SELL CRYSTALS</string>
       <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       <float name="BackgroundTransparency">1</float>
@@ -282,8 +376,8 @@
 </Item>
 </Item>
 </Item>
-<Item class="Folder" referent="RBX141"><Properties><string name="Name">Plots</string></Properties>
-<Item class="Model" referent="RBX16"><Properties><string name="Name">Plot1</string></Properties>
+<Item class="Folder" referent="RBX159"><Properties><string name="Name">Plots</string></Properties>
+<Item class="Model" referent="RBX18"><Properties><string name="Name">Plot1</string></Properties>
 <Item class="Part" referent="RBX7">
   <Properties>
     <string name="Name">Base</string>
@@ -374,7 +468,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX14">
+<Item class="Part" referent="RBX16">
   <Properties>
     <string name="Name">OwnerSign</string>
     <bool name="Anchored">true</bool>
@@ -392,11 +486,30 @@
   </Properties>
   <Item class="SurfaceGui" referent="RBX12">
   <Properties>
-    <token name="Face">5</token>
+    <string name="Name">SignFace2</string>
+    <token name="Face">2</token>
     <bool name="LightInfluence">0</bool>
   </Properties>
   <Item class="TextLabel" referent="RBX13">
     <Properties>
+      <string name="Name">Label</string>
+      <string name="Text">Unclaimed Plot</string>
+      <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
+      <float name="BackgroundTransparency">1</float>
+      <bool name="TextScaled">true</bool>
+      <Color3 name="TextColor3"><R>1</R><G>1</G><B>1</B></Color3>
+    </Properties>
+  </Item>
+</Item>
+<Item class="SurfaceGui" referent="RBX14">
+  <Properties>
+    <string name="Name">SignFace5</string>
+    <token name="Face">5</token>
+    <bool name="LightInfluence">0</bool>
+  </Properties>
+  <Item class="TextLabel" referent="RBX15">
+    <Properties>
+      <string name="Name">Label</string>
       <string name="Text">Unclaimed Plot</string>
       <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       <float name="BackgroundTransparency">1</float>
@@ -406,7 +519,7 @@
   </Item>
 </Item>
 </Item>
-<Item class="Folder" referent="RBX15"><Properties><string name="Name">SoilSlots</string></Properties>
+<Item class="Folder" referent="RBX17"><Properties><string name="Name">SoilSlots</string></Properties>
 <Item class="Part" referent="RBX1">
   <Properties>
     <string name="Name">Slot1</string>
@@ -517,8 +630,8 @@
 </Item>
 </Item>
 </Item>
-<Item class="Model" referent="RBX32"><Properties><string name="Name">Plot2</string></Properties>
-<Item class="Part" referent="RBX23">
+<Item class="Model" referent="RBX36"><Properties><string name="Name">Plot2</string></Properties>
+<Item class="Part" referent="RBX25">
   <Properties>
     <string name="Name">Base</string>
     <bool name="Anchored">true</bool>
@@ -536,7 +649,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX24">
+<Item class="Part" referent="RBX26">
   <Properties>
     <string name="Name">BorderN</string>
     <bool name="Anchored">true</bool>
@@ -554,7 +667,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX25">
+<Item class="Part" referent="RBX27">
   <Properties>
     <string name="Name">BorderS</string>
     <bool name="Anchored">true</bool>
@@ -572,7 +685,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX26">
+<Item class="Part" referent="RBX28">
   <Properties>
     <string name="Name">BorderW</string>
     <bool name="Anchored">true</bool>
@@ -590,7 +703,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX27">
+<Item class="Part" referent="RBX29">
   <Properties>
     <string name="Name">BorderE</string>
     <bool name="Anchored">true</bool>
@@ -608,7 +721,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX30">
+<Item class="Part" referent="RBX34">
   <Properties>
     <string name="Name">OwnerSign</string>
     <bool name="Anchored">true</bool>
@@ -624,13 +737,32 @@
     </CoordinateFrame>
     <Vector3 name="size"><X>12</X><Y>3.5</Y><Z>0.8</Z></Vector3>
   </Properties>
-  <Item class="SurfaceGui" referent="RBX28">
+  <Item class="SurfaceGui" referent="RBX30">
   <Properties>
+    <string name="Name">SignFace2</string>
+    <token name="Face">2</token>
+    <bool name="LightInfluence">0</bool>
+  </Properties>
+  <Item class="TextLabel" referent="RBX31">
+    <Properties>
+      <string name="Name">Label</string>
+      <string name="Text">Unclaimed Plot</string>
+      <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
+      <float name="BackgroundTransparency">1</float>
+      <bool name="TextScaled">true</bool>
+      <Color3 name="TextColor3"><R>1</R><G>1</G><B>1</B></Color3>
+    </Properties>
+  </Item>
+</Item>
+<Item class="SurfaceGui" referent="RBX32">
+  <Properties>
+    <string name="Name">SignFace5</string>
     <token name="Face">5</token>
     <bool name="LightInfluence">0</bool>
   </Properties>
-  <Item class="TextLabel" referent="RBX29">
+  <Item class="TextLabel" referent="RBX33">
     <Properties>
+      <string name="Name">Label</string>
       <string name="Text">Unclaimed Plot</string>
       <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       <float name="BackgroundTransparency">1</float>
@@ -640,8 +772,8 @@
   </Item>
 </Item>
 </Item>
-<Item class="Folder" referent="RBX31"><Properties><string name="Name">SoilSlots</string></Properties>
-<Item class="Part" referent="RBX17">
+<Item class="Folder" referent="RBX35"><Properties><string name="Name">SoilSlots</string></Properties>
+<Item class="Part" referent="RBX19">
   <Properties>
     <string name="Name">Slot1</string>
     <bool name="Anchored">true</bool>
@@ -659,7 +791,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX18">
+<Item class="Part" referent="RBX20">
   <Properties>
     <string name="Name">Slot2</string>
     <bool name="Anchored">true</bool>
@@ -677,7 +809,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX19">
+<Item class="Part" referent="RBX21">
   <Properties>
     <string name="Name">Slot3</string>
     <bool name="Anchored">true</bool>
@@ -695,7 +827,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX20">
+<Item class="Part" referent="RBX22">
   <Properties>
     <string name="Name">Slot4</string>
     <bool name="Anchored">true</bool>
@@ -713,7 +845,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX21">
+<Item class="Part" referent="RBX23">
   <Properties>
     <string name="Name">Slot5</string>
     <bool name="Anchored">true</bool>
@@ -731,7 +863,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX22">
+<Item class="Part" referent="RBX24">
   <Properties>
     <string name="Name">Slot6</string>
     <bool name="Anchored">true</bool>
@@ -751,8 +883,8 @@
 </Item>
 </Item>
 </Item>
-<Item class="Model" referent="RBX48"><Properties><string name="Name">Plot3</string></Properties>
-<Item class="Part" referent="RBX39">
+<Item class="Model" referent="RBX54"><Properties><string name="Name">Plot3</string></Properties>
+<Item class="Part" referent="RBX43">
   <Properties>
     <string name="Name">Base</string>
     <bool name="Anchored">true</bool>
@@ -770,7 +902,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX40">
+<Item class="Part" referent="RBX44">
   <Properties>
     <string name="Name">BorderN</string>
     <bool name="Anchored">true</bool>
@@ -788,7 +920,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX41">
+<Item class="Part" referent="RBX45">
   <Properties>
     <string name="Name">BorderS</string>
     <bool name="Anchored">true</bool>
@@ -806,7 +938,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX42">
+<Item class="Part" referent="RBX46">
   <Properties>
     <string name="Name">BorderW</string>
     <bool name="Anchored">true</bool>
@@ -824,7 +956,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX43">
+<Item class="Part" referent="RBX47">
   <Properties>
     <string name="Name">BorderE</string>
     <bool name="Anchored">true</bool>
@@ -842,7 +974,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX46">
+<Item class="Part" referent="RBX52">
   <Properties>
     <string name="Name">OwnerSign</string>
     <bool name="Anchored">true</bool>
@@ -858,13 +990,32 @@
     </CoordinateFrame>
     <Vector3 name="size"><X>12</X><Y>3.5</Y><Z>0.8</Z></Vector3>
   </Properties>
-  <Item class="SurfaceGui" referent="RBX44">
+  <Item class="SurfaceGui" referent="RBX48">
   <Properties>
+    <string name="Name">SignFace2</string>
+    <token name="Face">2</token>
+    <bool name="LightInfluence">0</bool>
+  </Properties>
+  <Item class="TextLabel" referent="RBX49">
+    <Properties>
+      <string name="Name">Label</string>
+      <string name="Text">Unclaimed Plot</string>
+      <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
+      <float name="BackgroundTransparency">1</float>
+      <bool name="TextScaled">true</bool>
+      <Color3 name="TextColor3"><R>1</R><G>1</G><B>1</B></Color3>
+    </Properties>
+  </Item>
+</Item>
+<Item class="SurfaceGui" referent="RBX50">
+  <Properties>
+    <string name="Name">SignFace5</string>
     <token name="Face">5</token>
     <bool name="LightInfluence">0</bool>
   </Properties>
-  <Item class="TextLabel" referent="RBX45">
+  <Item class="TextLabel" referent="RBX51">
     <Properties>
+      <string name="Name">Label</string>
       <string name="Text">Unclaimed Plot</string>
       <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       <float name="BackgroundTransparency">1</float>
@@ -874,8 +1025,8 @@
   </Item>
 </Item>
 </Item>
-<Item class="Folder" referent="RBX47"><Properties><string name="Name">SoilSlots</string></Properties>
-<Item class="Part" referent="RBX33">
+<Item class="Folder" referent="RBX53"><Properties><string name="Name">SoilSlots</string></Properties>
+<Item class="Part" referent="RBX37">
   <Properties>
     <string name="Name">Slot1</string>
     <bool name="Anchored">true</bool>
@@ -893,7 +1044,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX34">
+<Item class="Part" referent="RBX38">
   <Properties>
     <string name="Name">Slot2</string>
     <bool name="Anchored">true</bool>
@@ -911,7 +1062,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX35">
+<Item class="Part" referent="RBX39">
   <Properties>
     <string name="Name">Slot3</string>
     <bool name="Anchored">true</bool>
@@ -929,7 +1080,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX36">
+<Item class="Part" referent="RBX40">
   <Properties>
     <string name="Name">Slot4</string>
     <bool name="Anchored">true</bool>
@@ -947,7 +1098,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX37">
+<Item class="Part" referent="RBX41">
   <Properties>
     <string name="Name">Slot5</string>
     <bool name="Anchored">true</bool>
@@ -965,7 +1116,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX38">
+<Item class="Part" referent="RBX42">
   <Properties>
     <string name="Name">Slot6</string>
     <bool name="Anchored">true</bool>
@@ -985,8 +1136,8 @@
 </Item>
 </Item>
 </Item>
-<Item class="Model" referent="RBX64"><Properties><string name="Name">Plot4</string></Properties>
-<Item class="Part" referent="RBX55">
+<Item class="Model" referent="RBX72"><Properties><string name="Name">Plot4</string></Properties>
+<Item class="Part" referent="RBX61">
   <Properties>
     <string name="Name">Base</string>
     <bool name="Anchored">true</bool>
@@ -1004,7 +1155,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX56">
+<Item class="Part" referent="RBX62">
   <Properties>
     <string name="Name">BorderN</string>
     <bool name="Anchored">true</bool>
@@ -1022,7 +1173,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX57">
+<Item class="Part" referent="RBX63">
   <Properties>
     <string name="Name">BorderS</string>
     <bool name="Anchored">true</bool>
@@ -1040,7 +1191,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX58">
+<Item class="Part" referent="RBX64">
   <Properties>
     <string name="Name">BorderW</string>
     <bool name="Anchored">true</bool>
@@ -1058,7 +1209,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX59">
+<Item class="Part" referent="RBX65">
   <Properties>
     <string name="Name">BorderE</string>
     <bool name="Anchored">true</bool>
@@ -1076,7 +1227,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX62">
+<Item class="Part" referent="RBX70">
   <Properties>
     <string name="Name">OwnerSign</string>
     <bool name="Anchored">true</bool>
@@ -1092,13 +1243,32 @@
     </CoordinateFrame>
     <Vector3 name="size"><X>12</X><Y>3.5</Y><Z>0.8</Z></Vector3>
   </Properties>
-  <Item class="SurfaceGui" referent="RBX60">
+  <Item class="SurfaceGui" referent="RBX66">
   <Properties>
+    <string name="Name">SignFace2</string>
+    <token name="Face">2</token>
+    <bool name="LightInfluence">0</bool>
+  </Properties>
+  <Item class="TextLabel" referent="RBX67">
+    <Properties>
+      <string name="Name">Label</string>
+      <string name="Text">Unclaimed Plot</string>
+      <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
+      <float name="BackgroundTransparency">1</float>
+      <bool name="TextScaled">true</bool>
+      <Color3 name="TextColor3"><R>1</R><G>1</G><B>1</B></Color3>
+    </Properties>
+  </Item>
+</Item>
+<Item class="SurfaceGui" referent="RBX68">
+  <Properties>
+    <string name="Name">SignFace5</string>
     <token name="Face">5</token>
     <bool name="LightInfluence">0</bool>
   </Properties>
-  <Item class="TextLabel" referent="RBX61">
+  <Item class="TextLabel" referent="RBX69">
     <Properties>
+      <string name="Name">Label</string>
       <string name="Text">Unclaimed Plot</string>
       <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
       <float name="BackgroundTransparency">1</float>
@@ -1108,8 +1278,8 @@
   </Item>
 </Item>
 </Item>
-<Item class="Folder" referent="RBX63"><Properties><string name="Name">SoilSlots</string></Properties>
-<Item class="Part" referent="RBX49">
+<Item class="Folder" referent="RBX71"><Properties><string name="Name">SoilSlots</string></Properties>
+<Item class="Part" referent="RBX55">
   <Properties>
     <string name="Name">Slot1</string>
     <bool name="Anchored">true</bool>
@@ -1127,7 +1297,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX50">
+<Item class="Part" referent="RBX56">
   <Properties>
     <string name="Name">Slot2</string>
     <bool name="Anchored">true</bool>
@@ -1145,7 +1315,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX51">
+<Item class="Part" referent="RBX57">
   <Properties>
     <string name="Name">Slot3</string>
     <bool name="Anchored">true</bool>
@@ -1163,7 +1333,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX52">
+<Item class="Part" referent="RBX58">
   <Properties>
     <string name="Name">Slot4</string>
     <bool name="Anchored">true</bool>
@@ -1181,7 +1351,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX53">
+<Item class="Part" referent="RBX59">
   <Properties>
     <string name="Name">Slot5</string>
     <bool name="Anchored">true</bool>
@@ -1199,7 +1369,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX54">
+<Item class="Part" referent="RBX60">
   <Properties>
     <string name="Name">Slot6</string>
     <bool name="Anchored">true</bool>
@@ -1220,8 +1390,8 @@
 </Item>
 </Item>
 </Item>
-<Item class="Folder" referent="RBX142"><Properties><string name="Name">Decor</string></Properties>
-<Item class="Part" referent="RBX86">
+<Item class="Folder" referent="RBX160"><Properties><string name="Name">Decor</string></Properties>
+<Item class="Part" referent="RBX104">
   <Properties>
     <string name="Name">CrystalSpire1</string>
     <bool name="Anchored">true</bool>
@@ -1237,7 +1407,7 @@
     </CoordinateFrame>
     <Vector3 name="size"><X>4.5</X><Y>16</Y><Z>4.5</Z></Vector3>
   </Properties>
-  <Item class="PointLight" referent="RBX85">
+  <Item class="PointLight" referent="RBX103">
   <Properties>
     <Color3 name="Color"><R>0.608</R><G>0.314</G><B>1</B></Color3>
     <float name="Range">32</float>
@@ -1245,7 +1415,7 @@
   </Properties>
 </Item>
 </Item>
-<Item class="Part" referent="RBX88">
+<Item class="Part" referent="RBX106">
   <Properties>
     <string name="Name">CrystalSpire2</string>
     <bool name="Anchored">true</bool>
@@ -1261,7 +1431,7 @@
     </CoordinateFrame>
     <Vector3 name="size"><X>4.5</X><Y>18</Y><Z>4.5</Z></Vector3>
   </Properties>
-  <Item class="PointLight" referent="RBX87">
+  <Item class="PointLight" referent="RBX105">
   <Properties>
     <Color3 name="Color"><R>0.275</R><G>0.863</G><B>1</B></Color3>
     <float name="Range">32</float>
@@ -1269,7 +1439,7 @@
   </Properties>
 </Item>
 </Item>
-<Item class="Part" referent="RBX90">
+<Item class="Part" referent="RBX108">
   <Properties>
     <string name="Name">CrystalSpire3</string>
     <bool name="Anchored">true</bool>
@@ -1285,7 +1455,7 @@
     </CoordinateFrame>
     <Vector3 name="size"><X>4.5</X><Y>14</Y><Z>4.5</Z></Vector3>
   </Properties>
-  <Item class="PointLight" referent="RBX89">
+  <Item class="PointLight" referent="RBX107">
   <Properties>
     <Color3 name="Color"><R>0.353</R><G>1</G><B>0.608</B></Color3>
     <float name="Range">32</float>
@@ -1293,7 +1463,7 @@
   </Properties>
 </Item>
 </Item>
-<Item class="Part" referent="RBX92">
+<Item class="Part" referent="RBX110">
   <Properties>
     <string name="Name">CrystalSpire4</string>
     <bool name="Anchored">true</bool>
@@ -1309,7 +1479,7 @@
     </CoordinateFrame>
     <Vector3 name="size"><X>4.5</X><Y>20</Y><Z>4.5</Z></Vector3>
   </Properties>
-  <Item class="PointLight" referent="RBX91">
+  <Item class="PointLight" referent="RBX109">
   <Properties>
     <Color3 name="Color"><R>1</R><G>0.784</G><B>0.314</B></Color3>
     <float name="Range">32</float>
@@ -1317,7 +1487,7 @@
   </Properties>
 </Item>
 </Item>
-<Item class="Part" referent="RBX93">
+<Item class="Part" referent="RBX111">
   <Properties>
     <string name="Name">PlazaFloor</string>
     <bool name="Anchored">true</bool>
@@ -1335,7 +1505,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX94">
+<Item class="Part" referent="RBX112">
   <Properties>
     <string name="Name">PathNorth</string>
     <bool name="Anchored">true</bool>
@@ -1353,7 +1523,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX95">
+<Item class="Part" referent="RBX113">
   <Properties>
     <string name="Name">PathSouth</string>
     <bool name="Anchored">true</bool>
@@ -1371,7 +1541,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX96">
+<Item class="Part" referent="RBX114">
   <Properties>
     <string name="Name">PathCross</string>
     <bool name="Anchored">true</bool>
@@ -1389,7 +1559,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX97">
+<Item class="Part" referent="RBX115">
   <Properties>
     <string name="Name">PathCrossS</string>
     <bool name="Anchored">true</bool>
@@ -1407,8 +1577,8 @@
   </Properties>
   
 </Item>
-<Item class="Model" referent="RBX101"><Properties><string name="Name">Tree1</string></Properties>
-<Item class="Part" referent="RBX98">
+<Item class="Model" referent="RBX119"><Properties><string name="Name">Tree1</string></Properties>
+<Item class="Part" referent="RBX116">
   <Properties>
     <string name="Name">Trunk</string>
     <bool name="Anchored">true</bool>
@@ -1426,7 +1596,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX99">
+<Item class="Part" referent="RBX117">
   <Properties>
     <string name="Name">Canopy</string>
     <bool name="Anchored">true</bool>
@@ -1444,7 +1614,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX100">
+<Item class="Part" referent="RBX118">
   <Properties>
     <string name="Name">CanopyTop</string>
     <bool name="Anchored">true</bool>
@@ -1463,8 +1633,8 @@
   
 </Item>
 </Item>
-<Item class="Model" referent="RBX105"><Properties><string name="Name">Tree2</string></Properties>
-<Item class="Part" referent="RBX102">
+<Item class="Model" referent="RBX123"><Properties><string name="Name">Tree2</string></Properties>
+<Item class="Part" referent="RBX120">
   <Properties>
     <string name="Name">Trunk</string>
     <bool name="Anchored">true</bool>
@@ -1482,7 +1652,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX103">
+<Item class="Part" referent="RBX121">
   <Properties>
     <string name="Name">Canopy</string>
     <bool name="Anchored">true</bool>
@@ -1500,7 +1670,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX104">
+<Item class="Part" referent="RBX122">
   <Properties>
     <string name="Name">CanopyTop</string>
     <bool name="Anchored">true</bool>
@@ -1519,8 +1689,8 @@
   
 </Item>
 </Item>
-<Item class="Model" referent="RBX109"><Properties><string name="Name">Tree3</string></Properties>
-<Item class="Part" referent="RBX106">
+<Item class="Model" referent="RBX127"><Properties><string name="Name">Tree3</string></Properties>
+<Item class="Part" referent="RBX124">
   <Properties>
     <string name="Name">Trunk</string>
     <bool name="Anchored">true</bool>
@@ -1538,7 +1708,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX107">
+<Item class="Part" referent="RBX125">
   <Properties>
     <string name="Name">Canopy</string>
     <bool name="Anchored">true</bool>
@@ -1556,7 +1726,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX108">
+<Item class="Part" referent="RBX126">
   <Properties>
     <string name="Name">CanopyTop</string>
     <bool name="Anchored">true</bool>
@@ -1575,8 +1745,8 @@
   
 </Item>
 </Item>
-<Item class="Model" referent="RBX113"><Properties><string name="Name">Tree4</string></Properties>
-<Item class="Part" referent="RBX110">
+<Item class="Model" referent="RBX131"><Properties><string name="Name">Tree4</string></Properties>
+<Item class="Part" referent="RBX128">
   <Properties>
     <string name="Name">Trunk</string>
     <bool name="Anchored">true</bool>
@@ -1594,7 +1764,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX111">
+<Item class="Part" referent="RBX129">
   <Properties>
     <string name="Name">Canopy</string>
     <bool name="Anchored">true</bool>
@@ -1612,7 +1782,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX112">
+<Item class="Part" referent="RBX130">
   <Properties>
     <string name="Name">CanopyTop</string>
     <bool name="Anchored">true</bool>
@@ -1631,8 +1801,8 @@
   
 </Item>
 </Item>
-<Item class="Model" referent="RBX117"><Properties><string name="Name">Tree5</string></Properties>
-<Item class="Part" referent="RBX114">
+<Item class="Model" referent="RBX135"><Properties><string name="Name">Tree5</string></Properties>
+<Item class="Part" referent="RBX132">
   <Properties>
     <string name="Name">Trunk</string>
     <bool name="Anchored">true</bool>
@@ -1650,7 +1820,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX115">
+<Item class="Part" referent="RBX133">
   <Properties>
     <string name="Name">Canopy</string>
     <bool name="Anchored">true</bool>
@@ -1668,7 +1838,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX116">
+<Item class="Part" referent="RBX134">
   <Properties>
     <string name="Name">CanopyTop</string>
     <bool name="Anchored">true</bool>
@@ -1687,8 +1857,8 @@
   
 </Item>
 </Item>
-<Item class="Model" referent="RBX121"><Properties><string name="Name">Tree6</string></Properties>
-<Item class="Part" referent="RBX118">
+<Item class="Model" referent="RBX139"><Properties><string name="Name">Tree6</string></Properties>
+<Item class="Part" referent="RBX136">
   <Properties>
     <string name="Name">Trunk</string>
     <bool name="Anchored">true</bool>
@@ -1706,7 +1876,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX119">
+<Item class="Part" referent="RBX137">
   <Properties>
     <string name="Name">Canopy</string>
     <bool name="Anchored">true</bool>
@@ -1724,7 +1894,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX120">
+<Item class="Part" referent="RBX138">
   <Properties>
     <string name="Name">CanopyTop</string>
     <bool name="Anchored">true</bool>
@@ -1743,8 +1913,8 @@
   
 </Item>
 </Item>
-<Item class="Model" referent="RBX125"><Properties><string name="Name">Bush1</string></Properties>
-<Item class="Part" referent="RBX122">
+<Item class="Model" referent="RBX143"><Properties><string name="Name">Bush1</string></Properties>
+<Item class="Part" referent="RBX140">
   <Properties>
     <string name="Name">Foliage</string>
     <bool name="Anchored">true</bool>
@@ -1762,7 +1932,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX123">
+<Item class="Part" referent="RBX141">
   <Properties>
     <string name="Name">Flower1</string>
     <bool name="Anchored">true</bool>
@@ -1780,7 +1950,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX124">
+<Item class="Part" referent="RBX142">
   <Properties>
     <string name="Name">Flower2</string>
     <bool name="Anchored">true</bool>
@@ -1799,8 +1969,8 @@
   
 </Item>
 </Item>
-<Item class="Model" referent="RBX129"><Properties><string name="Name">Bush2</string></Properties>
-<Item class="Part" referent="RBX126">
+<Item class="Model" referent="RBX147"><Properties><string name="Name">Bush2</string></Properties>
+<Item class="Part" referent="RBX144">
   <Properties>
     <string name="Name">Foliage</string>
     <bool name="Anchored">true</bool>
@@ -1818,7 +1988,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX127">
+<Item class="Part" referent="RBX145">
   <Properties>
     <string name="Name">Flower1</string>
     <bool name="Anchored">true</bool>
@@ -1836,7 +2006,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX128">
+<Item class="Part" referent="RBX146">
   <Properties>
     <string name="Name">Flower2</string>
     <bool name="Anchored">true</bool>
@@ -1855,8 +2025,8 @@
   
 </Item>
 </Item>
-<Item class="Model" referent="RBX133"><Properties><string name="Name">Bush3</string></Properties>
-<Item class="Part" referent="RBX130">
+<Item class="Model" referent="RBX151"><Properties><string name="Name">Bush3</string></Properties>
+<Item class="Part" referent="RBX148">
   <Properties>
     <string name="Name">Foliage</string>
     <bool name="Anchored">true</bool>
@@ -1874,7 +2044,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX131">
+<Item class="Part" referent="RBX149">
   <Properties>
     <string name="Name">Flower1</string>
     <bool name="Anchored">true</bool>
@@ -1892,7 +2062,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX132">
+<Item class="Part" referent="RBX150">
   <Properties>
     <string name="Name">Flower2</string>
     <bool name="Anchored">true</bool>
@@ -1911,8 +2081,8 @@
   
 </Item>
 </Item>
-<Item class="Model" referent="RBX137"><Properties><string name="Name">Bush4</string></Properties>
-<Item class="Part" referent="RBX134">
+<Item class="Model" referent="RBX155"><Properties><string name="Name">Bush4</string></Properties>
+<Item class="Part" referent="RBX152">
   <Properties>
     <string name="Name">Foliage</string>
     <bool name="Anchored">true</bool>
@@ -1930,7 +2100,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX135">
+<Item class="Part" referent="RBX153">
   <Properties>
     <string name="Name">Flower1</string>
     <bool name="Anchored">true</bool>
@@ -1948,7 +2118,7 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX136">
+<Item class="Part" referent="RBX154">
   <Properties>
     <string name="Name">Flower2</string>
     <bool name="Anchored">true</bool>
@@ -1969,50 +2139,51 @@
 </Item>
 </Item>
 </Item>
-<Item class="Folder" referent="RBX144"><Properties><string name="Name">ActivePlants</string></Properties>
+<Item class="Folder" referent="RBX162"><Properties><string name="Name">ActivePlants</string></Properties>
 
 </Item>
 </Item>
-<Item class="Lighting" referent="RBX145">
+<Item class="Lighting" referent="RBX163">
   <Properties>
     <string name="Name">Lighting</string>
     <float name="Brightness">2.4</float>
     <float name="ClockTime">14.2</float>
   </Properties>
-  <Item class="Atmosphere" referent="RBX146">
+  <Item class="Atmosphere" referent="RBX164">
     <Properties><float name="Density">0.26</float></Properties>
   </Item>
-  <Item class="BloomEffect" referent="RBX147">
+  <Item class="BloomEffect" referent="RBX165">
     <Properties>
       <float name="Intensity">0.65</float>
       <float name="Size">28</float>
       <float name="Threshold">0.88</float>
     </Properties>
   </Item>
-  <Item class="ColorCorrectionEffect" referent="RBX148">
+  <Item class="ColorCorrectionEffect" referent="RBX166">
     <Properties>
       <float name="Saturation">0.18</float>
       <float name="Contrast">0.08</float>
     </Properties>
   </Item>
-  <Item class="SunRaysEffect" referent="RBX149">
+  <Item class="SunRaysEffect" referent="RBX167">
     <Properties>
       <float name="Intensity">0.18</float>
       <float name="Spread">0.65</float>
     </Properties>
   </Item>
 </Item>
-<Item class="ProximityPromptService" referent="RBX150">
+<Item class="ProximityPromptService" referent="RBX168">
   <Properties>
     <string name="Name">ProximityPromptService</string>
     <bool name="Enabled">true</bool>
   </Properties>
 </Item>
-<Item class="ReplicatedStorage" referent="RBX151"><Properties><string name="Name">ReplicatedStorage</string></Properties>
-<Item class="Folder" referent="RBX155"><Properties><string name="Name">Modules</string></Properties>
-<Item class="ModuleScript" referent="RBX152">
+<Item class="ReplicatedStorage" referent="RBX169"><Properties><string name="Name">ReplicatedStorage</string></Properties>
+<Item class="Folder" referent="RBX173"><Properties><string name="Name">Modules</string></Properties>
+<Item class="ModuleScript" referent="RBX170">
   <Properties>
     <string name="Name">SeedData</string>
+    <string name="ScriptGuid">{06909883-4769-40D7-86EF-871D78795386}</string>
     <ProtectedString name="Source"><![CDATA[-- SeedData.luau
 -- Placed in ReplicatedStorage.Modules.SeedData
 
@@ -2128,9 +2299,10 @@ return SeedData
 ]]></ProtectedString>
   </Properties>
 </Item>
-<Item class="ModuleScript" referent="RBX153">
+<Item class="ModuleScript" referent="RBX171">
   <Properties>
     <string name="Name">MutationData</string>
+    <string name="ScriptGuid">{F1A30A2D-887E-498A-8E86-52F1CA769122}</string>
     <ProtectedString name="Source"><![CDATA[-- MutationData.luau
 -- Placed in ReplicatedStorage.Modules.MutationData
 
@@ -2271,9 +2443,10 @@ return MutationData
 ]]></ProtectedString>
   </Properties>
 </Item>
-<Item class="ModuleScript" referent="RBX154">
+<Item class="ModuleScript" referent="RBX172">
   <Properties>
     <string name="Name">FormatNumber</string>
+    <string name="ScriptGuid">{06688676-01F3-4A6E-BA23-0DD753C5664D}</string>
     <ProtectedString name="Source"><![CDATA[-- FormatNumber.luau
 -- Placed in ReplicatedStorage.Modules.FormatNumber
 
@@ -2307,20 +2480,23 @@ return FormatNumber
   </Properties>
 </Item>
 </Item>
-<Item class="Folder" referent="RBX156"><Properties><string name="Name">Remotes</string></Properties>
+<Item class="Folder" referent="RBX174"><Properties><string name="Name">Remotes</string></Properties>
 
 </Item>
-<Item class="Folder" referent="RBX158"><Properties><string name="Name">Assets</string></Properties>
-<Item class="Folder" referent="RBX157"><Properties><string name="Name">PlantModels</string></Properties>
+<Item class="Folder" referent="RBX176"><Properties><string name="Name">Assets</string></Properties>
+<Item class="Folder" referent="RBX175"><Properties><string name="Name">PlantModels</string></Properties>
 
 </Item>
 </Item>
 </Item>
-<Item class="ServerScriptService" referent="RBX159"><Properties><string name="Name">ServerScriptService</string></Properties>
-<Item class="Folder" referent="RBX165"><Properties><string name="Name">Core</string></Properties>
-<Item class="Script" referent="RBX160">
+<Item class="ServerScriptService" referent="RBX177"><Properties><string name="Name">ServerScriptService</string></Properties>
+<Item class="Folder" referent="RBX183"><Properties><string name="Name">Core</string></Properties>
+<Item class="Script" referent="RBX178">
   <Properties>
     <string name="Name">DataManager</string>
+    <bool name="Disabled">false</bool>
+    <token name="RunContext">0</token>
+    <string name="ScriptGuid">{5773C56A-85BA-4A90-A789-573CF16FB3B8}</string>
     <ProtectedString name="Source"><![CDATA[-- DataManager.server.luau
 -- Placed in ServerScriptService.Core.DataManager
 -- Manages player data, DataStoreService persistence, and leaderstats (online-only growth).
@@ -2463,9 +2639,12 @@ _G.RiftGrove.Data = DataManager
 ]]></ProtectedString>
   </Properties>
 </Item>
-<Item class="Script" referent="RBX161">
+<Item class="Script" referent="RBX179">
   <Properties>
     <string name="Name">PlotManager</string>
+    <bool name="Disabled">false</bool>
+    <token name="RunContext">0</token>
+    <string name="ScriptGuid">{B7E31C5A-6742-4FA1-B0AE-6EADFE478C41}</string>
     <ProtectedString name="Source"><![CDATA[-- PlotManager.server.luau
 -- Placed in ServerScriptService.Core.PlotManager
 -- Assigns floating plots under Workspace.Map.Plots to joining players.
@@ -2572,9 +2751,12 @@ _G.RiftGrove.Plots = PlotManager
 ]]></ProtectedString>
   </Properties>
 </Item>
-<Item class="Script" referent="RBX162">
+<Item class="Script" referent="RBX180">
   <Properties>
     <string name="Name">FarmServer</string>
+    <bool name="Disabled">false</bool>
+    <token name="RunContext">0</token>
+    <string name="ScriptGuid">{78199A0E-8A6D-4903-8313-78EB70A89ADC}</string>
     <ProtectedString name="Source"><![CDATA[-- FarmServer.server.luau
 -- Placed in ServerScriptService.Core.FarmServer
 -- Handles Remotes, rotating Seed Shop, planting, watering, locking, procedural multi-crystal trees,
@@ -3178,20 +3360,20 @@ local function wireBooth(booth: Instance, actionText: string, objectText: string
 	local counter = booth:FindFirstChild("Counter") or booth:FindFirstChildWhichIsA("BasePart", true)
 	if not counter or not counter:IsA("BasePart") then return end
 
-	-- Remove any old prompts on counter so we have one clean elevated prompt
-	for _, old in ipairs(counter:GetDescendants()) do
-		if old:IsA("ProximityPrompt") or old:IsA("ClickDetector") then
-			old:Destroy()
+	local prompt = counter:FindFirstChildWhichIsA("ProximityPrompt", true)
+	if not prompt then
+		local attach = counter:FindFirstChild("BoothPromptAttach")
+		if not attach then
+			attach = Instance.new("Attachment")
+			attach.Name = "BoothPromptAttach"
+			attach.Position = Vector3.new(0, 2.2, 2.6)
+			attach.Parent = counter
 		end
+		prompt = Instance.new("ProximityPrompt")
+		prompt.Name = "BoothPrompt"
+		prompt.Parent = attach
 	end
 
-	local attach = Instance.new("Attachment")
-	attach.Name = "BoothPromptAttach"
-	attach.Position = Vector3.new(0, 2.2, 2.6)
-	attach.Parent = counter
-
-	local prompt = Instance.new("ProximityPrompt")
-	prompt.Name = "BoothPrompt"
 	prompt.ActionText = actionText
 	prompt.ObjectText = objectText
 	prompt.KeyboardKeyCode = Enum.KeyCode.E
@@ -3199,12 +3381,14 @@ local function wireBooth(booth: Instance, actionText: string, objectText: string
 	prompt.MaxActivationDistance = 18
 	prompt.RequiresLineOfSight = false
 	prompt.Enabled = true
-	prompt.Parent = attach
 	prompt.Triggered:Connect(onInteract)
 
-	local click = Instance.new("ClickDetector")
+	local click = counter:FindFirstChildOfClass("ClickDetector")
+	if not click then
+		click = Instance.new("ClickDetector")
+		click.Parent = counter
+	end
 	click.MaxActivationDistance = 24
-	click.Parent = counter
 	click.MouseClick:Connect(onInteract)
 end
 
@@ -3286,9 +3470,12 @@ _G.RiftGrove.Farm = Farm
 ]]></ProtectedString>
   </Properties>
 </Item>
-<Item class="Script" referent="RBX163">
+<Item class="Script" referent="RBX181">
   <Properties>
     <string name="Name">WeatherManager</string>
+    <bool name="Disabled">false</bool>
+    <token name="RunContext">0</token>
+    <string name="ScriptGuid">{522D6E8E-6B2D-4EF8-8AB6-CC48F78DD241}</string>
     <ProtectedString name="Source"><![CDATA[-- WeatherManager.server.luau
 -- Placed in ServerScriptService.Core.WeatherManager
 -- Runs the 10-minute server-wide Weather Event loop and applies multiplicative mutations to grown plants.
@@ -3382,9 +3569,12 @@ _G.RiftGrove.Weather = WeatherManager
 ]]></ProtectedString>
   </Properties>
 </Item>
-<Item class="Script" referent="RBX164">
+<Item class="Script" referent="RBX182">
   <Properties>
     <string name="Name">TradeManager</string>
+    <bool name="Disabled">false</bool>
+    <token name="RunContext">0</token>
+    <string name="ScriptGuid">{497772A5-756B-4E45-8635-8488682DBDFD}</string>
     <ProtectedString name="Source"><![CDATA[-- TradeManager.server.luau
 -- Placed in ServerScriptService.Core.TradeManager
 -- Handles player-to-player trade requests, live dual-pane offers (Seeds, Harvested Crystals, Coins),
@@ -3744,10 +3934,13 @@ end)
   </Properties>
 </Item>
 </Item>
-<Item class="Folder" referent="RBX167"><Properties><string name="Name">Monetization</string></Properties>
-<Item class="Script" referent="RBX166">
+<Item class="Folder" referent="RBX185"><Properties><string name="Name">Monetization</string></Properties>
+<Item class="Script" referent="RBX184">
   <Properties>
     <string name="Name">StoreHandler</string>
+    <bool name="Disabled">false</bool>
+    <token name="RunContext">0</token>
+    <string name="ScriptGuid">{3F6F38AA-22FB-487E-9594-2CE3C1D52DCA}</string>
     <ProtectedString name="Source"><![CDATA[-- StoreHandler.server.luau
 -- Placed in ServerScriptService.Monetization.StoreHandler
 -- Handles Game Passes & Developer Products (replace placeholder IDs with your published IDs).
@@ -3833,11 +4026,13 @@ end
 </Item>
 </Item>
 </Item>
-<Item class="StarterPlayer" referent="RBX168"><Properties><string name="Name">StarterPlayer</string></Properties>
-<Item class="StarterPlayerScripts" referent="RBX169"><Properties><string name="Name">StarterPlayerScripts</string></Properties>
-<Item class="LocalScript" referent="RBX170">
+<Item class="StarterPlayer" referent="RBX186"><Properties><string name="Name">StarterPlayer</string></Properties>
+<Item class="StarterPlayerScripts" referent="RBX187"><Properties><string name="Name">StarterPlayerScripts</string></Properties>
+<Item class="LocalScript" referent="RBX188">
   <Properties>
     <string name="Name">FarmClient</string>
+    <bool name="Disabled">false</bool>
+    <string name="ScriptGuid">{EA70CD59-02E9-4691-A937-25135F1A5669}</string>
     <ProtectedString name="Source"><![CDATA[-- FarmClient.client.luau
 -- Placed in StarterPlayer.StarterPlayerScripts.FarmClient
 -- Handles clicking soil slots to plant the currently selected seed from the hotbar.
@@ -3868,9 +4063,11 @@ end)
 ]]></ProtectedString>
   </Properties>
 </Item>
-<Item class="LocalScript" referent="RBX171">
+<Item class="LocalScript" referent="RBX189">
   <Properties>
     <string name="Name">WeatherEffects</string>
+    <bool name="Disabled">false</bool>
+    <string name="ScriptGuid">{46F0DC62-1144-4658-8FA6-AA9B2712F916}</string>
     <ProtectedString name="Source"><![CDATA[-- WeatherEffects.client.luau
 -- Placed in StarterPlayer.StarterPlayerScripts.WeatherEffects
 -- Smoothly tweens Lighting & Atmosphere when a server-wide Weather Event starts or ends.
@@ -3918,9 +4115,11 @@ end)
 ]]></ProtectedString>
   </Properties>
 </Item>
-<Item class="LocalScript" referent="RBX172">
+<Item class="LocalScript" referent="RBX190">
   <Properties>
     <string name="Name">UIController</string>
+    <bool name="Disabled">false</bool>
+    <string name="ScriptGuid">{1201576C-78BC-4280-8AB7-48E336282867}</string>
     <ProtectedString name="Source"><![CDATA[-- UIController.client.luau
 -- Placed in StarterPlayer.StarterPlayerScripts.UIController
 -- Builds and drives MainHUD, SeedShopUI, SellUI, TradeUI (Picker + Incoming + Dual-Pane), StoreUI, Hotbar, and Toasts.
