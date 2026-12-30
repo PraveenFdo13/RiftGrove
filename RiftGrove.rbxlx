@@ -1,31 +1,48 @@
 ﻿<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
-<Item class="Workspace" referent="RBX75"><Properties><string name="Name">Workspace</string></Properties>
-<Item class="Part" referent="RBX76">
+<Item class="Workspace" referent="RBX139"><Properties><string name="Name">Workspace</string></Properties>
+<Item class="Part" referent="RBX140">
   <Properties>
     <string name="Name">IslandBase</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-11182224</Color3uint8>
-    <token name="Material">816</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4283324006</Color3uint8>
+    <token name="Material">800</token>
     <CoordinateFrame name="CFrame">
       <X>0</X><Y>-3</Y><Z>0</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
       <R10>0</R10><R11>1</R11><R12>0</R12>
       <R20>0</R20><R21>0</R21><R22>1</R22>
     </CoordinateFrame>
-    <Vector3 name="size"><X>175</X><Y>4</Y><Z>145</Z></Vector3>
+    <Vector3 name="size"><X>180</X><Y>4.5</Y><Z>150</Z></Vector3>
   </Properties>
   
 </Item>
-<Item class="Folder" referent="RBX79"><Properties><string name="Name">Map</string></Properties>
-<Item class="Model" referent="RBX62"><Properties><string name="Name">SeedShop</string></Properties>
-<Item class="Part" referent="RBX58">
+<Item class="SpawnLocation" referent="RBX138">
+  <Properties>
+    <string name="Name">SpawnLocation</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="Material">784</token>
+    <CoordinateFrame name="CFrame">
+      <X>0</X><Y>0.3</Y><Z>12</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>10</X><Y>0.5</Y><Z>10</Z></Vector3>
+  </Properties>
+</Item>
+<Item class="Folder" referent="RBX143"><Properties><string name="Name">Map</string></Properties>
+<Item class="Model" referent="RBX73"><Properties><string name="Name">SeedShop</string></Properties>
+<Item class="Part" referent="RBX65">
   <Properties>
     <string name="Name">Counter</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-9549008</Color3uint8>
-    <token name="Material">512</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4286075442</Color3uint8>
+    <token name="Material">528</token>
     <CoordinateFrame name="CFrame">
       <X>-16</X><Y>2</Y><Z>0</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -34,21 +51,15 @@
     </CoordinateFrame>
     <Vector3 name="size"><X>10</X><Y>3.5</Y><Z>5</Z></Vector3>
   </Properties>
-  <Item class="ProximityPrompt" referent="RBX57">
-  <Properties>
-    <string name="ActionText">Open Shop</string>
-    <string name="ObjectText">Seed Shop</string>
-    <float name="HoldDuration">0</float>
-    <float name="MaxActivationDistance">14</float>
-  </Properties>
+  
 </Item>
-</Item>
-<Item class="Part" referent="RBX59">
+<Item class="Part" referent="RBX66">
   <Properties>
     <string name="Name">PillarL</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10863578</Color3uint8>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284234788</Color3uint8>
     <token name="Material">512</token>
     <CoordinateFrame name="CFrame">
       <X>-20.5</X><Y>5</Y><Z>-2</Z>
@@ -56,16 +67,17 @@
       <R10>0</R10><R11>1</R11><R12>0</R12>
       <R20>0</R20><R21>0</R21><R22>1</R22>
     </CoordinateFrame>
-    <Vector3 name="size"><X>0.8</X><Y>9</Y><Z>0.8</Z></Vector3>
+    <Vector3 name="size"><X>0.9</X><Y>9</Y><Z>0.9</Z></Vector3>
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX60">
+<Item class="Part" referent="RBX67">
   <Properties>
     <string name="Name">PillarR</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10863578</Color3uint8>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284234788</Color3uint8>
     <token name="Material">512</token>
     <CoordinateFrame name="CFrame">
       <X>-11.5</X><Y>5</Y><Z>-2</Z>
@@ -73,16 +85,17 @@
       <R10>0</R10><R11>1</R11><R12>0</R12>
       <R20>0</R20><R21>0</R21><R22>1</R22>
     </CoordinateFrame>
-    <Vector3 name="size"><X>0.8</X><Y>9</Y><Z>0.8</Z></Vector3>
+    <Vector3 name="size"><X>0.9</X><Y>9</Y><Z>0.9</Z></Vector3>
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX61">
+<Item class="Part" referent="RBX69">
   <Properties>
     <string name="Name">Awning</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-13135371</Color3uint8>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4281834495</Color3uint8>
     <token name="Material">288</token>
     <CoordinateFrame name="CFrame">
       <X>-16</X><Y>9.5</Y><Z>0</Z>
@@ -92,17 +105,56 @@
     </CoordinateFrame>
     <Vector3 name="size"><X>12</X><Y>1</Y><Z>7</Z></Vector3>
   </Properties>
-  
+  <Item class="PointLight" referent="RBX68">
+  <Properties>
+    <Color3 name="Color"><R>0.314</R><G>0.706</G><B>1</B></Color3>
+    <float name="Range">22</float>
+    <float name="Brightness">1.8</float>
+  </Properties>
 </Item>
 </Item>
-<Item class="Model" referent="RBX69"><Properties><string name="Name">SellStand</string></Properties>
-<Item class="Part" referent="RBX64">
+<Item class="Part" referent="RBX72">
+  <Properties>
+    <string name="Name">SignBoard</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4279770672</Color3uint8>
+    <token name="Material">800</token>
+    <CoordinateFrame name="CFrame">
+      <X>-16</X><Y>11.4</Y><Z>-0.5</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>11</X><Y>2.2</Y><Z>0.6</Z></Vector3>
+  </Properties>
+  <Item class="SurfaceGui" referent="RBX70">
+  <Properties>
+    <token name="Face">5</token>
+    <bool name="LightInfluence">0</bool>
+  </Properties>
+  <Item class="TextLabel" referent="RBX71">
+    <Properties>
+      <string name="Text">SEED SHOP</string>
+      <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
+      <float name="BackgroundTransparency">1</float>
+      <bool name="TextScaled">true</bool>
+      <Color3 name="TextColor3"><R>0.471</R><G>0.863</G><B>1</B></Color3>
+    </Properties>
+  </Item>
+</Item>
+</Item>
+</Item>
+<Item class="Model" referent="RBX84"><Properties><string name="Name">SellStand</string></Properties>
+<Item class="Part" referent="RBX74">
   <Properties>
     <string name="Name">Counter</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-9549008</Color3uint8>
-    <token name="Material">512</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4286075442</Color3uint8>
+    <token name="Material">528</token>
     <CoordinateFrame name="CFrame">
       <X>16</X><Y>2</Y><Z>0</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -111,21 +163,15 @@
     </CoordinateFrame>
     <Vector3 name="size"><X>10</X><Y>3.5</Y><Z>5</Z></Vector3>
   </Properties>
-  <Item class="ProximityPrompt" referent="RBX63">
-  <Properties>
-    <string name="ActionText">Sell All</string>
-    <string name="ObjectText">Crystal Merchant</string>
-    <float name="HoldDuration">0</float>
-    <float name="MaxActivationDistance">14</float>
-  </Properties>
+  
 </Item>
-</Item>
-<Item class="Part" referent="RBX65">
+<Item class="Part" referent="RBX76">
   <Properties>
     <string name="Name">GoldCrate</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-12996</Color3uint8>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4294954300</Color3uint8>
     <token name="Material">288</token>
     <CoordinateFrame name="CFrame">
       <X>16</X><Y>4.4</Y><Z>0</Z>
@@ -135,14 +181,21 @@
     </CoordinateFrame>
     <Vector3 name="size"><X>3.2</X><Y>1.8</Y><Z>3.2</Z></Vector3>
   </Properties>
-  
+  <Item class="PointLight" referent="RBX75">
+  <Properties>
+    <Color3 name="Color"><R>1</R><G>0.843</G><B>0.314</B></Color3>
+    <float name="Range">18</float>
+    <float name="Brightness">1.5</float>
+  </Properties>
 </Item>
-<Item class="Part" referent="RBX66">
+</Item>
+<Item class="Part" referent="RBX77">
   <Properties>
     <string name="Name">PillarL</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10863578</Color3uint8>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284234788</Color3uint8>
     <token name="Material">512</token>
     <CoordinateFrame name="CFrame">
       <X>11.5</X><Y>5</Y><Z>-2</Z>
@@ -150,16 +203,17 @@
       <R10>0</R10><R11>1</R11><R12>0</R12>
       <R20>0</R20><R21>0</R21><R22>1</R22>
     </CoordinateFrame>
-    <Vector3 name="size"><X>0.8</X><Y>9</Y><Z>0.8</Z></Vector3>
+    <Vector3 name="size"><X>0.9</X><Y>9</Y><Z>0.9</Z></Vector3>
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX67">
+<Item class="Part" referent="RBX78">
   <Properties>
     <string name="Name">PillarR</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10863578</Color3uint8>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284234788</Color3uint8>
     <token name="Material">512</token>
     <CoordinateFrame name="CFrame">
       <X>20.5</X><Y>5</Y><Z>-2</Z>
@@ -167,16 +221,17 @@
       <R10>0</R10><R11>1</R11><R12>0</R12>
       <R20>0</R20><R21>0</R21><R22>1</R22>
     </CoordinateFrame>
-    <Vector3 name="size"><X>0.8</X><Y>9</Y><Z>0.8</Z></Vector3>
+    <Vector3 name="size"><X>0.9</X><Y>9</Y><Z>0.9</Z></Vector3>
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX68">
+<Item class="Part" referent="RBX80">
   <Properties>
     <string name="Name">Awning</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-12789901</Color3uint8>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4282178680</Color3uint8>
     <token name="Material">288</token>
     <CoordinateFrame name="CFrame">
       <X>16</X><Y>9.5</Y><Z>0</Z>
@@ -186,17 +241,56 @@
     </CoordinateFrame>
     <Vector3 name="size"><X>12</X><Y>1</Y><Z>7</Z></Vector3>
   </Properties>
-  
+  <Item class="PointLight" referent="RBX79">
+  <Properties>
+    <Color3 name="Color"><R>0.314</R><G>1</G><B>0.549</B></Color3>
+    <float name="Range">22</float>
+    <float name="Brightness">1.8</float>
+  </Properties>
 </Item>
 </Item>
-<Item class="Folder" referent="RBX77"><Properties><string name="Name">Plots</string></Properties>
-<Item class="Model" referent="RBX14"><Properties><string name="Name">Plot1</string></Properties>
+<Item class="Part" referent="RBX83">
+  <Properties>
+    <string name="Name">SignBoard</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4279770672</Color3uint8>
+    <token name="Material">800</token>
+    <CoordinateFrame name="CFrame">
+      <X>16</X><Y>11.4</Y><Z>-0.5</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>11</X><Y>2.2</Y><Z>0.6</Z></Vector3>
+  </Properties>
+  <Item class="SurfaceGui" referent="RBX81">
+  <Properties>
+    <token name="Face">5</token>
+    <bool name="LightInfluence">0</bool>
+  </Properties>
+  <Item class="TextLabel" referent="RBX82">
+    <Properties>
+      <string name="Text">SELL CRYSTALS</string>
+      <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
+      <float name="BackgroundTransparency">1</float>
+      <bool name="TextScaled">true</bool>
+      <Color3 name="TextColor3"><R>0.471</R><G>1</G><B>0.608</B></Color3>
+    </Properties>
+  </Item>
+</Item>
+</Item>
+</Item>
+<Item class="Folder" referent="RBX141"><Properties><string name="Name">Plots</string></Properties>
+<Item class="Model" referent="RBX16"><Properties><string name="Name">Plot1</string></Properties>
 <Item class="Part" referent="RBX7">
   <Properties>
     <string name="Name">Base</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-12153776</Color3uint8>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4282946642</Color3uint8>
     <token name="Material">1280</token>
     <CoordinateFrame name="CFrame">
       <X>-46</X><Y>0</Y><Z>-32</Z>
@@ -213,15 +307,16 @@
     <string name="Name">BorderN</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-9220046</Color3uint8>
-    <token name="Material">512</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4286207540</Color3uint8>
+    <token name="Material">528</token>
     <CoordinateFrame name="CFrame">
-      <X>-46</X><Y>0.4</Y><Z>-46.5</Z>
+      <X>-46</X><Y>0.6</Y><Z>-46.5</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
       <R10>0</R10><R11>1</R11><R12>0</R12>
       <R20>0</R20><R21>0</R21><R22>1</R22>
     </CoordinateFrame>
-    <Vector3 name="size"><X>37</X><Y>1.2</Y><Z>1</Z></Vector3>
+    <Vector3 name="size"><X>37</X><Y>1.4</Y><Z>1</Z></Vector3>
   </Properties>
   
 </Item>
@@ -230,15 +325,16 @@
     <string name="Name">BorderS</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-9220046</Color3uint8>
-    <token name="Material">512</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4286207540</Color3uint8>
+    <token name="Material">528</token>
     <CoordinateFrame name="CFrame">
-      <X>-46</X><Y>0.4</Y><Z>-3214.5</Z>
+      <X>-46</X><Y>0.6</Y><Z>-3214.5</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
       <R10>0</R10><R11>1</R11><R12>0</R12>
       <R20>0</R20><R21>0</R21><R22>1</R22>
     </CoordinateFrame>
-    <Vector3 name="size"><X>37</X><Y>1.2</Y><Z>1</Z></Vector3>
+    <Vector3 name="size"><X>37</X><Y>1.4</Y><Z>1</Z></Vector3>
   </Properties>
   
 </Item>
@@ -247,15 +343,16 @@
     <string name="Name">BorderW</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-9220046</Color3uint8>
-    <token name="Material">512</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4286207540</Color3uint8>
+    <token name="Material">528</token>
     <CoordinateFrame name="CFrame">
-      <X>-64.5</X><Y>0.4</Y><Z>-32</Z>
+      <X>-64.5</X><Y>0.6</Y><Z>-32</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
       <R10>0</R10><R11>1</R11><R12>0</R12>
       <R20>0</R20><R21>0</R21><R22>1</R22>
     </CoordinateFrame>
-    <Vector3 name="size"><X>1</X><Y>1.2</Y><Z>30</Z></Vector3>
+    <Vector3 name="size"><X>1</X><Y>1.4</Y><Z>30</Z></Vector3>
   </Properties>
   
 </Item>
@@ -264,25 +361,27 @@
     <string name="Name">BorderE</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-9220046</Color3uint8>
-    <token name="Material">512</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4286207540</Color3uint8>
+    <token name="Material">528</token>
     <CoordinateFrame name="CFrame">
-      <X>-4618.5</X><Y>0.4</Y><Z>-32</Z>
+      <X>-4618.5</X><Y>0.6</Y><Z>-32</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
       <R10>0</R10><R11>1</R11><R12>0</R12>
       <R20>0</R20><R21>0</R21><R22>1</R22>
     </CoordinateFrame>
-    <Vector3 name="size"><X>1</X><Y>1.2</Y><Z>30</Z></Vector3>
+    <Vector3 name="size"><X>1</X><Y>1.4</Y><Z>30</Z></Vector3>
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX12">
+<Item class="Part" referent="RBX14">
   <Properties>
     <string name="Name">OwnerSign</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-14670796</Color3uint8>
-    <token name="Material">256</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4280428088</Color3uint8>
+    <token name="Material">800</token>
     <CoordinateFrame name="CFrame">
       <X>-46</X><Y>4.5</Y><Z>-45.5</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -291,16 +390,31 @@
     </CoordinateFrame>
     <Vector3 name="size"><X>12</X><Y>3.5</Y><Z>0.8</Z></Vector3>
   </Properties>
-  
+  <Item class="SurfaceGui" referent="RBX12">
+  <Properties>
+    <token name="Face">5</token>
+    <bool name="LightInfluence">0</bool>
+  </Properties>
+  <Item class="TextLabel" referent="RBX13">
+    <Properties>
+      <string name="Text">Unclaimed Plot</string>
+      <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
+      <float name="BackgroundTransparency">1</float>
+      <bool name="TextScaled">true</bool>
+      <Color3 name="TextColor3"><R>1</R><G>1</G><B>1</B></Color3>
+    </Properties>
+  </Item>
 </Item>
-<Item class="Folder" referent="RBX13"><Properties><string name="Name">SoilSlots</string></Properties>
+</Item>
+<Item class="Folder" referent="RBX15"><Properties><string name="Name">SoilSlots</string></Properties>
 <Item class="Part" referent="RBX1">
   <Properties>
     <string name="Name">Slot1</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10534614</Color3uint8>
-    <token name="Material">1280</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284235302</Color3uint8>
+    <token name="Material">1360</token>
     <CoordinateFrame name="CFrame">
       <X>-46-10</X><Y>0.5</Y><Z>-32-5</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -316,8 +430,9 @@
     <string name="Name">Slot2</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10534614</Color3uint8>
-    <token name="Material">1280</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284235302</Color3uint8>
+    <token name="Material">1360</token>
     <CoordinateFrame name="CFrame">
       <X>-460</X><Y>0.5</Y><Z>-32-5</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -333,8 +448,9 @@
     <string name="Name">Slot3</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10534614</Color3uint8>
-    <token name="Material">1280</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284235302</Color3uint8>
+    <token name="Material">1360</token>
     <CoordinateFrame name="CFrame">
       <X>-4610</X><Y>0.5</Y><Z>-32-5</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -350,8 +466,9 @@
     <string name="Name">Slot4</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10534614</Color3uint8>
-    <token name="Material">1280</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284235302</Color3uint8>
+    <token name="Material">1360</token>
     <CoordinateFrame name="CFrame">
       <X>-46-10</X><Y>0.5</Y><Z>-325</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -367,8 +484,9 @@
     <string name="Name">Slot5</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10534614</Color3uint8>
-    <token name="Material">1280</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284235302</Color3uint8>
+    <token name="Material">1360</token>
     <CoordinateFrame name="CFrame">
       <X>-460</X><Y>0.5</Y><Z>-325</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -384,8 +502,9 @@
     <string name="Name">Slot6</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10534614</Color3uint8>
-    <token name="Material">1280</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284235302</Color3uint8>
+    <token name="Material">1360</token>
     <CoordinateFrame name="CFrame">
       <X>-4610</X><Y>0.5</Y><Z>-325</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -398,13 +517,14 @@
 </Item>
 </Item>
 </Item>
-<Item class="Model" referent="RBX28"><Properties><string name="Name">Plot2</string></Properties>
-<Item class="Part" referent="RBX21">
+<Item class="Model" referent="RBX32"><Properties><string name="Name">Plot2</string></Properties>
+<Item class="Part" referent="RBX23">
   <Properties>
     <string name="Name">Base</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-12153776</Color3uint8>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4282946642</Color3uint8>
     <token name="Material">1280</token>
     <CoordinateFrame name="CFrame">
       <X>46</X><Y>0</Y><Z>-32</Z>
@@ -416,81 +536,86 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX22">
+<Item class="Part" referent="RBX24">
   <Properties>
     <string name="Name">BorderN</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-9220046</Color3uint8>
-    <token name="Material">512</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4286207540</Color3uint8>
+    <token name="Material">528</token>
     <CoordinateFrame name="CFrame">
-      <X>46</X><Y>0.4</Y><Z>-46.5</Z>
+      <X>46</X><Y>0.6</Y><Z>-46.5</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
       <R10>0</R10><R11>1</R11><R12>0</R12>
       <R20>0</R20><R21>0</R21><R22>1</R22>
     </CoordinateFrame>
-    <Vector3 name="size"><X>37</X><Y>1.2</Y><Z>1</Z></Vector3>
-  </Properties>
-  
-</Item>
-<Item class="Part" referent="RBX23">
-  <Properties>
-    <string name="Name">BorderS</string>
-    <bool name="Anchored">true</bool>
-    <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-9220046</Color3uint8>
-    <token name="Material">512</token>
-    <CoordinateFrame name="CFrame">
-      <X>46</X><Y>0.4</Y><Z>-3214.5</Z>
-      <R00>1</R00><R01>0</R01><R02>0</R02>
-      <R10>0</R10><R11>1</R11><R12>0</R12>
-      <R20>0</R20><R21>0</R21><R22>1</R22>
-    </CoordinateFrame>
-    <Vector3 name="size"><X>37</X><Y>1.2</Y><Z>1</Z></Vector3>
-  </Properties>
-  
-</Item>
-<Item class="Part" referent="RBX24">
-  <Properties>
-    <string name="Name">BorderW</string>
-    <bool name="Anchored">true</bool>
-    <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-9220046</Color3uint8>
-    <token name="Material">512</token>
-    <CoordinateFrame name="CFrame">
-      <X>27.5</X><Y>0.4</Y><Z>-32</Z>
-      <R00>1</R00><R01>0</R01><R02>0</R02>
-      <R10>0</R10><R11>1</R11><R12>0</R12>
-      <R20>0</R20><R21>0</R21><R22>1</R22>
-    </CoordinateFrame>
-    <Vector3 name="size"><X>1</X><Y>1.2</Y><Z>30</Z></Vector3>
+    <Vector3 name="size"><X>37</X><Y>1.4</Y><Z>1</Z></Vector3>
   </Properties>
   
 </Item>
 <Item class="Part" referent="RBX25">
   <Properties>
-    <string name="Name">BorderE</string>
+    <string name="Name">BorderS</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-9220046</Color3uint8>
-    <token name="Material">512</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4286207540</Color3uint8>
+    <token name="Material">528</token>
     <CoordinateFrame name="CFrame">
-      <X>64.5</X><Y>0.4</Y><Z>-32</Z>
+      <X>46</X><Y>0.6</Y><Z>-3214.5</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
       <R10>0</R10><R11>1</R11><R12>0</R12>
       <R20>0</R20><R21>0</R21><R22>1</R22>
     </CoordinateFrame>
-    <Vector3 name="size"><X>1</X><Y>1.2</Y><Z>30</Z></Vector3>
+    <Vector3 name="size"><X>37</X><Y>1.4</Y><Z>1</Z></Vector3>
   </Properties>
   
 </Item>
 <Item class="Part" referent="RBX26">
   <Properties>
+    <string name="Name">BorderW</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4286207540</Color3uint8>
+    <token name="Material">528</token>
+    <CoordinateFrame name="CFrame">
+      <X>27.5</X><Y>0.6</Y><Z>-32</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>1</X><Y>1.4</Y><Z>30</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX27">
+  <Properties>
+    <string name="Name">BorderE</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4286207540</Color3uint8>
+    <token name="Material">528</token>
+    <CoordinateFrame name="CFrame">
+      <X>64.5</X><Y>0.6</Y><Z>-32</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>1</X><Y>1.4</Y><Z>30</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX30">
+  <Properties>
     <string name="Name">OwnerSign</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-14670796</Color3uint8>
-    <token name="Material">256</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4280428088</Color3uint8>
+    <token name="Material">800</token>
     <CoordinateFrame name="CFrame">
       <X>46</X><Y>4.5</Y><Z>-45.5</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -499,16 +624,31 @@
     </CoordinateFrame>
     <Vector3 name="size"><X>12</X><Y>3.5</Y><Z>0.8</Z></Vector3>
   </Properties>
-  
+  <Item class="SurfaceGui" referent="RBX28">
+  <Properties>
+    <token name="Face">5</token>
+    <bool name="LightInfluence">0</bool>
+  </Properties>
+  <Item class="TextLabel" referent="RBX29">
+    <Properties>
+      <string name="Text">Unclaimed Plot</string>
+      <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
+      <float name="BackgroundTransparency">1</float>
+      <bool name="TextScaled">true</bool>
+      <Color3 name="TextColor3"><R>1</R><G>1</G><B>1</B></Color3>
+    </Properties>
+  </Item>
 </Item>
-<Item class="Folder" referent="RBX27"><Properties><string name="Name">SoilSlots</string></Properties>
-<Item class="Part" referent="RBX15">
+</Item>
+<Item class="Folder" referent="RBX31"><Properties><string name="Name">SoilSlots</string></Properties>
+<Item class="Part" referent="RBX17">
   <Properties>
     <string name="Name">Slot1</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10534614</Color3uint8>
-    <token name="Material">1280</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284235302</Color3uint8>
+    <token name="Material">1360</token>
     <CoordinateFrame name="CFrame">
       <X>36</X><Y>0.5</Y><Z>-32-5</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -519,13 +659,14 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX16">
+<Item class="Part" referent="RBX18">
   <Properties>
     <string name="Name">Slot2</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10534614</Color3uint8>
-    <token name="Material">1280</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284235302</Color3uint8>
+    <token name="Material">1360</token>
     <CoordinateFrame name="CFrame">
       <X>46</X><Y>0.5</Y><Z>-32-5</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -536,13 +677,14 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX17">
+<Item class="Part" referent="RBX19">
   <Properties>
     <string name="Name">Slot3</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10534614</Color3uint8>
-    <token name="Material">1280</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284235302</Color3uint8>
+    <token name="Material">1360</token>
     <CoordinateFrame name="CFrame">
       <X>56</X><Y>0.5</Y><Z>-32-5</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -553,13 +695,14 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX18">
+<Item class="Part" referent="RBX20">
   <Properties>
     <string name="Name">Slot4</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10534614</Color3uint8>
-    <token name="Material">1280</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284235302</Color3uint8>
+    <token name="Material">1360</token>
     <CoordinateFrame name="CFrame">
       <X>36</X><Y>0.5</Y><Z>-325</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -570,13 +713,14 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX19">
+<Item class="Part" referent="RBX21">
   <Properties>
     <string name="Name">Slot5</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10534614</Color3uint8>
-    <token name="Material">1280</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284235302</Color3uint8>
+    <token name="Material">1360</token>
     <CoordinateFrame name="CFrame">
       <X>46</X><Y>0.5</Y><Z>-325</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -587,13 +731,14 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX20">
+<Item class="Part" referent="RBX22">
   <Properties>
     <string name="Name">Slot6</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10534614</Color3uint8>
-    <token name="Material">1280</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284235302</Color3uint8>
+    <token name="Material">1360</token>
     <CoordinateFrame name="CFrame">
       <X>56</X><Y>0.5</Y><Z>-325</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -606,13 +751,14 @@
 </Item>
 </Item>
 </Item>
-<Item class="Model" referent="RBX42"><Properties><string name="Name">Plot3</string></Properties>
-<Item class="Part" referent="RBX35">
+<Item class="Model" referent="RBX48"><Properties><string name="Name">Plot3</string></Properties>
+<Item class="Part" referent="RBX39">
   <Properties>
     <string name="Name">Base</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-12153776</Color3uint8>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4282946642</Color3uint8>
     <token name="Material">1280</token>
     <CoordinateFrame name="CFrame">
       <X>-46</X><Y>0</Y><Z>32</Z>
@@ -624,81 +770,86 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX36">
+<Item class="Part" referent="RBX40">
   <Properties>
     <string name="Name">BorderN</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-9220046</Color3uint8>
-    <token name="Material">512</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4286207540</Color3uint8>
+    <token name="Material">528</token>
     <CoordinateFrame name="CFrame">
-      <X>-46</X><Y>0.4</Y><Z>17.5</Z>
+      <X>-46</X><Y>0.6</Y><Z>17.5</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
       <R10>0</R10><R11>1</R11><R12>0</R12>
       <R20>0</R20><R21>0</R21><R22>1</R22>
     </CoordinateFrame>
-    <Vector3 name="size"><X>37</X><Y>1.2</Y><Z>1</Z></Vector3>
+    <Vector3 name="size"><X>37</X><Y>1.4</Y><Z>1</Z></Vector3>
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX37">
+<Item class="Part" referent="RBX41">
   <Properties>
     <string name="Name">BorderS</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-9220046</Color3uint8>
-    <token name="Material">512</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4286207540</Color3uint8>
+    <token name="Material">528</token>
     <CoordinateFrame name="CFrame">
-      <X>-46</X><Y>0.4</Y><Z>46.5</Z>
+      <X>-46</X><Y>0.6</Y><Z>46.5</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
       <R10>0</R10><R11>1</R11><R12>0</R12>
       <R20>0</R20><R21>0</R21><R22>1</R22>
     </CoordinateFrame>
-    <Vector3 name="size"><X>37</X><Y>1.2</Y><Z>1</Z></Vector3>
+    <Vector3 name="size"><X>37</X><Y>1.4</Y><Z>1</Z></Vector3>
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX38">
+<Item class="Part" referent="RBX42">
   <Properties>
     <string name="Name">BorderW</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-9220046</Color3uint8>
-    <token name="Material">512</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4286207540</Color3uint8>
+    <token name="Material">528</token>
     <CoordinateFrame name="CFrame">
-      <X>-64.5</X><Y>0.4</Y><Z>32</Z>
+      <X>-64.5</X><Y>0.6</Y><Z>32</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
       <R10>0</R10><R11>1</R11><R12>0</R12>
       <R20>0</R20><R21>0</R21><R22>1</R22>
     </CoordinateFrame>
-    <Vector3 name="size"><X>1</X><Y>1.2</Y><Z>30</Z></Vector3>
+    <Vector3 name="size"><X>1</X><Y>1.4</Y><Z>30</Z></Vector3>
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX39">
+<Item class="Part" referent="RBX43">
   <Properties>
     <string name="Name">BorderE</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-9220046</Color3uint8>
-    <token name="Material">512</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4286207540</Color3uint8>
+    <token name="Material">528</token>
     <CoordinateFrame name="CFrame">
-      <X>-4618.5</X><Y>0.4</Y><Z>32</Z>
+      <X>-4618.5</X><Y>0.6</Y><Z>32</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
       <R10>0</R10><R11>1</R11><R12>0</R12>
       <R20>0</R20><R21>0</R21><R22>1</R22>
     </CoordinateFrame>
-    <Vector3 name="size"><X>1</X><Y>1.2</Y><Z>30</Z></Vector3>
+    <Vector3 name="size"><X>1</X><Y>1.4</Y><Z>30</Z></Vector3>
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX40">
+<Item class="Part" referent="RBX46">
   <Properties>
     <string name="Name">OwnerSign</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-14670796</Color3uint8>
-    <token name="Material">256</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4280428088</Color3uint8>
+    <token name="Material">800</token>
     <CoordinateFrame name="CFrame">
       <X>-46</X><Y>4.5</Y><Z>18.5</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -707,16 +858,31 @@
     </CoordinateFrame>
     <Vector3 name="size"><X>12</X><Y>3.5</Y><Z>0.8</Z></Vector3>
   </Properties>
-  
+  <Item class="SurfaceGui" referent="RBX44">
+  <Properties>
+    <token name="Face">5</token>
+    <bool name="LightInfluence">0</bool>
+  </Properties>
+  <Item class="TextLabel" referent="RBX45">
+    <Properties>
+      <string name="Text">Unclaimed Plot</string>
+      <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
+      <float name="BackgroundTransparency">1</float>
+      <bool name="TextScaled">true</bool>
+      <Color3 name="TextColor3"><R>1</R><G>1</G><B>1</B></Color3>
+    </Properties>
+  </Item>
 </Item>
-<Item class="Folder" referent="RBX41"><Properties><string name="Name">SoilSlots</string></Properties>
-<Item class="Part" referent="RBX29">
+</Item>
+<Item class="Folder" referent="RBX47"><Properties><string name="Name">SoilSlots</string></Properties>
+<Item class="Part" referent="RBX33">
   <Properties>
     <string name="Name">Slot1</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10534614</Color3uint8>
-    <token name="Material">1280</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284235302</Color3uint8>
+    <token name="Material">1360</token>
     <CoordinateFrame name="CFrame">
       <X>-46-10</X><Y>0.5</Y><Z>27</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -727,13 +893,14 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX30">
+<Item class="Part" referent="RBX34">
   <Properties>
     <string name="Name">Slot2</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10534614</Color3uint8>
-    <token name="Material">1280</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284235302</Color3uint8>
+    <token name="Material">1360</token>
     <CoordinateFrame name="CFrame">
       <X>-460</X><Y>0.5</Y><Z>27</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -744,13 +911,14 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX31">
+<Item class="Part" referent="RBX35">
   <Properties>
     <string name="Name">Slot3</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10534614</Color3uint8>
-    <token name="Material">1280</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284235302</Color3uint8>
+    <token name="Material">1360</token>
     <CoordinateFrame name="CFrame">
       <X>-4610</X><Y>0.5</Y><Z>27</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -761,13 +929,14 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX32">
+<Item class="Part" referent="RBX36">
   <Properties>
     <string name="Name">Slot4</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10534614</Color3uint8>
-    <token name="Material">1280</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284235302</Color3uint8>
+    <token name="Material">1360</token>
     <CoordinateFrame name="CFrame">
       <X>-46-10</X><Y>0.5</Y><Z>37</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -778,13 +947,14 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX33">
+<Item class="Part" referent="RBX37">
   <Properties>
     <string name="Name">Slot5</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10534614</Color3uint8>
-    <token name="Material">1280</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284235302</Color3uint8>
+    <token name="Material">1360</token>
     <CoordinateFrame name="CFrame">
       <X>-460</X><Y>0.5</Y><Z>37</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -795,13 +965,14 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX34">
+<Item class="Part" referent="RBX38">
   <Properties>
     <string name="Name">Slot6</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10534614</Color3uint8>
-    <token name="Material">1280</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284235302</Color3uint8>
+    <token name="Material">1360</token>
     <CoordinateFrame name="CFrame">
       <X>-4610</X><Y>0.5</Y><Z>37</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -814,13 +985,14 @@
 </Item>
 </Item>
 </Item>
-<Item class="Model" referent="RBX56"><Properties><string name="Name">Plot4</string></Properties>
-<Item class="Part" referent="RBX49">
+<Item class="Model" referent="RBX64"><Properties><string name="Name">Plot4</string></Properties>
+<Item class="Part" referent="RBX55">
   <Properties>
     <string name="Name">Base</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-12153776</Color3uint8>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4282946642</Color3uint8>
     <token name="Material">1280</token>
     <CoordinateFrame name="CFrame">
       <X>46</X><Y>0</Y><Z>32</Z>
@@ -832,81 +1004,86 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX50">
+<Item class="Part" referent="RBX56">
   <Properties>
     <string name="Name">BorderN</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-9220046</Color3uint8>
-    <token name="Material">512</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4286207540</Color3uint8>
+    <token name="Material">528</token>
     <CoordinateFrame name="CFrame">
-      <X>46</X><Y>0.4</Y><Z>17.5</Z>
+      <X>46</X><Y>0.6</Y><Z>17.5</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
       <R10>0</R10><R11>1</R11><R12>0</R12>
       <R20>0</R20><R21>0</R21><R22>1</R22>
     </CoordinateFrame>
-    <Vector3 name="size"><X>37</X><Y>1.2</Y><Z>1</Z></Vector3>
+    <Vector3 name="size"><X>37</X><Y>1.4</Y><Z>1</Z></Vector3>
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX51">
+<Item class="Part" referent="RBX57">
   <Properties>
     <string name="Name">BorderS</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-9220046</Color3uint8>
-    <token name="Material">512</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4286207540</Color3uint8>
+    <token name="Material">528</token>
     <CoordinateFrame name="CFrame">
-      <X>46</X><Y>0.4</Y><Z>46.5</Z>
+      <X>46</X><Y>0.6</Y><Z>46.5</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
       <R10>0</R10><R11>1</R11><R12>0</R12>
       <R20>0</R20><R21>0</R21><R22>1</R22>
     </CoordinateFrame>
-    <Vector3 name="size"><X>37</X><Y>1.2</Y><Z>1</Z></Vector3>
+    <Vector3 name="size"><X>37</X><Y>1.4</Y><Z>1</Z></Vector3>
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX52">
+<Item class="Part" referent="RBX58">
   <Properties>
     <string name="Name">BorderW</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-9220046</Color3uint8>
-    <token name="Material">512</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4286207540</Color3uint8>
+    <token name="Material">528</token>
     <CoordinateFrame name="CFrame">
-      <X>27.5</X><Y>0.4</Y><Z>32</Z>
+      <X>27.5</X><Y>0.6</Y><Z>32</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
       <R10>0</R10><R11>1</R11><R12>0</R12>
       <R20>0</R20><R21>0</R21><R22>1</R22>
     </CoordinateFrame>
-    <Vector3 name="size"><X>1</X><Y>1.2</Y><Z>30</Z></Vector3>
+    <Vector3 name="size"><X>1</X><Y>1.4</Y><Z>30</Z></Vector3>
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX53">
+<Item class="Part" referent="RBX59">
   <Properties>
     <string name="Name">BorderE</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-9220046</Color3uint8>
-    <token name="Material">512</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4286207540</Color3uint8>
+    <token name="Material">528</token>
     <CoordinateFrame name="CFrame">
-      <X>64.5</X><Y>0.4</Y><Z>32</Z>
+      <X>64.5</X><Y>0.6</Y><Z>32</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
       <R10>0</R10><R11>1</R11><R12>0</R12>
       <R20>0</R20><R21>0</R21><R22>1</R22>
     </CoordinateFrame>
-    <Vector3 name="size"><X>1</X><Y>1.2</Y><Z>30</Z></Vector3>
+    <Vector3 name="size"><X>1</X><Y>1.4</Y><Z>30</Z></Vector3>
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX54">
+<Item class="Part" referent="RBX62">
   <Properties>
     <string name="Name">OwnerSign</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-14670796</Color3uint8>
-    <token name="Material">256</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4280428088</Color3uint8>
+    <token name="Material">800</token>
     <CoordinateFrame name="CFrame">
       <X>46</X><Y>4.5</Y><Z>18.5</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -915,16 +1092,31 @@
     </CoordinateFrame>
     <Vector3 name="size"><X>12</X><Y>3.5</Y><Z>0.8</Z></Vector3>
   </Properties>
-  
+  <Item class="SurfaceGui" referent="RBX60">
+  <Properties>
+    <token name="Face">5</token>
+    <bool name="LightInfluence">0</bool>
+  </Properties>
+  <Item class="TextLabel" referent="RBX61">
+    <Properties>
+      <string name="Text">Unclaimed Plot</string>
+      <UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2>
+      <float name="BackgroundTransparency">1</float>
+      <bool name="TextScaled">true</bool>
+      <Color3 name="TextColor3"><R>1</R><G>1</G><B>1</B></Color3>
+    </Properties>
+  </Item>
 </Item>
-<Item class="Folder" referent="RBX55"><Properties><string name="Name">SoilSlots</string></Properties>
-<Item class="Part" referent="RBX43">
+</Item>
+<Item class="Folder" referent="RBX63"><Properties><string name="Name">SoilSlots</string></Properties>
+<Item class="Part" referent="RBX49">
   <Properties>
     <string name="Name">Slot1</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10534614</Color3uint8>
-    <token name="Material">1280</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284235302</Color3uint8>
+    <token name="Material">1360</token>
     <CoordinateFrame name="CFrame">
       <X>36</X><Y>0.5</Y><Z>27</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -935,13 +1127,14 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX44">
+<Item class="Part" referent="RBX50">
   <Properties>
     <string name="Name">Slot2</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10534614</Color3uint8>
-    <token name="Material">1280</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284235302</Color3uint8>
+    <token name="Material">1360</token>
     <CoordinateFrame name="CFrame">
       <X>46</X><Y>0.5</Y><Z>27</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -952,13 +1145,14 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX45">
+<Item class="Part" referent="RBX51">
   <Properties>
     <string name="Name">Slot3</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10534614</Color3uint8>
-    <token name="Material">1280</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284235302</Color3uint8>
+    <token name="Material">1360</token>
     <CoordinateFrame name="CFrame">
       <X>56</X><Y>0.5</Y><Z>27</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -969,13 +1163,14 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX46">
+<Item class="Part" referent="RBX52">
   <Properties>
     <string name="Name">Slot4</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10534614</Color3uint8>
-    <token name="Material">1280</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284235302</Color3uint8>
+    <token name="Material">1360</token>
     <CoordinateFrame name="CFrame">
       <X>36</X><Y>0.5</Y><Z>37</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -986,13 +1181,14 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX47">
+<Item class="Part" referent="RBX53">
   <Properties>
     <string name="Name">Slot5</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10534614</Color3uint8>
-    <token name="Material">1280</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284235302</Color3uint8>
+    <token name="Material">1360</token>
     <CoordinateFrame name="CFrame">
       <X>46</X><Y>0.5</Y><Z>37</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -1003,13 +1199,14 @@
   </Properties>
   
 </Item>
-<Item class="Part" referent="RBX48">
+<Item class="Part" referent="RBX54">
   <Properties>
     <string name="Name">Slot6</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-10534614</Color3uint8>
-    <token name="Material">1280</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4284235302</Color3uint8>
+    <token name="Material">1360</token>
     <CoordinateFrame name="CFrame">
       <X>56</X><Y>0.5</Y><Z>37</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
@@ -1023,13 +1220,14 @@
 </Item>
 </Item>
 </Item>
-<Item class="Folder" referent="RBX78"><Properties><string name="Name">Decor</string></Properties>
-<Item class="Part" referent="RBX70">
+<Item class="Folder" referent="RBX142"><Properties><string name="Name">Decor</string></Properties>
+<Item class="Part" referent="RBX86">
   <Properties>
     <string name="Name">CrystalSpire1</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-7911681</Color3uint8>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4287055615</Color3uint8>
     <token name="Material">288</token>
     <CoordinateFrame name="CFrame">
       <X>-75</X><Y>8</Y><Z>-60</Z>
@@ -1037,16 +1235,23 @@
       <R10>0</R10><R11>1</R11><R12>0</R12>
       <R20>0</R20><R21>0</R21><R22>1</R22>
     </CoordinateFrame>
-    <Vector3 name="size"><X>4</X><Y>16</Y><Z>4</Z></Vector3>
+    <Vector3 name="size"><X>4.5</X><Y>16</Y><Z>4.5</Z></Vector3>
   </Properties>
-  
+  <Item class="PointLight" referent="RBX85">
+  <Properties>
+    <Color3 name="Color"><R>0.608</R><G>0.314</G><B>1</B></Color3>
+    <float name="Range">32</float>
+    <float name="Brightness">2.4</float>
+  </Properties>
 </Item>
-<Item class="Part" referent="RBX71">
+</Item>
+<Item class="Part" referent="RBX88">
   <Properties>
     <string name="Name">CrystalSpire2</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-12462081</Color3uint8>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4282505215</Color3uint8>
     <token name="Material">288</token>
     <CoordinateFrame name="CFrame">
       <X>75</X><Y>9</Y><Z>-60</Z>
@@ -1054,16 +1259,23 @@
       <R10>0</R10><R11>1</R11><R12>0</R12>
       <R20>0</R20><R21>0</R21><R22>1</R22>
     </CoordinateFrame>
-    <Vector3 name="size"><X>4</X><Y>18</Y><Z>4</Z></Vector3>
+    <Vector3 name="size"><X>4.5</X><Y>18</Y><Z>4.5</Z></Vector3>
   </Properties>
-  
+  <Item class="PointLight" referent="RBX87">
+  <Properties>
+    <Color3 name="Color"><R>0.275</R><G>0.863</G><B>1</B></Color3>
+    <float name="Range">32</float>
+    <float name="Brightness">2.4</float>
+  </Properties>
 </Item>
-<Item class="Part" referent="RBX72">
+</Item>
+<Item class="Part" referent="RBX90">
   <Properties>
     <string name="Name">CrystalSpire3</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-11143791</Color3uint8>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4283823505</Color3uint8>
     <token name="Material">288</token>
     <CoordinateFrame name="CFrame">
       <X>-75</X><Y>7</Y><Z>60</Z>
@@ -1071,16 +1283,23 @@
       <R10>0</R10><R11>1</R11><R12>0</R12>
       <R20>0</R20><R21>0</R21><R22>1</R22>
     </CoordinateFrame>
-    <Vector3 name="size"><X>4</X><Y>14</Y><Z>4</Z></Vector3>
+    <Vector3 name="size"><X>4.5</X><Y>14</Y><Z>4.5</Z></Vector3>
   </Properties>
-  
+  <Item class="PointLight" referent="RBX89">
+  <Properties>
+    <Color3 name="Color"><R>0.353</R><G>1</G><B>0.608</B></Color3>
+    <float name="Range">32</float>
+    <float name="Brightness">2.4</float>
+  </Properties>
 </Item>
-<Item class="Part" referent="RBX73">
+</Item>
+<Item class="Part" referent="RBX92">
   <Properties>
     <string name="Name">CrystalSpire4</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-16826</Color3uint8>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4294950470</Color3uint8>
     <token name="Material">288</token>
     <CoordinateFrame name="CFrame">
       <X>75</X><Y>10</Y><Z>60</Z>
@@ -1088,55 +1307,710 @@
       <R10>0</R10><R11>1</R11><R12>0</R12>
       <R20>0</R20><R21>0</R21><R22>1</R22>
     </CoordinateFrame>
-    <Vector3 name="size"><X>4</X><Y>20</Y><Z>4</Z></Vector3>
+    <Vector3 name="size"><X>4.5</X><Y>20</Y><Z>4.5</Z></Vector3>
   </Properties>
-  
+  <Item class="PointLight" referent="RBX91">
+  <Properties>
+    <Color3 name="Color"><R>1</R><G>0.784</G><B>0.314</B></Color3>
+    <float name="Range">32</float>
+    <float name="Brightness">2.4</float>
+  </Properties>
 </Item>
-<Item class="Part" referent="RBX74">
+</Item>
+<Item class="Part" referent="RBX93">
   <Properties>
     <string name="Name">PlazaFloor</string>
     <bool name="Anchored">true</bool>
     <bool name="CanCollide">true</bool>
-    <Color3uint8 name="Color3uint8">-3946798</Color3uint8>
-    <token name="Material">816</token>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4290560204</Color3uint8>
+    <token name="Material">864</token>
     <CoordinateFrame name="CFrame">
       <X>0</X><Y>-0.2</Y><Z>0</Z>
       <R00>1</R00><R01>0</R01><R02>0</R02>
       <R10>0</R10><R11>1</R11><R12>0</R12>
       <R20>0</R20><R21>0</R21><R22>1</R22>
     </CoordinateFrame>
-    <Vector3 name="size"><X>48</X><Y>0.5</Y><Z>34</Z></Vector3>
+    <Vector3 name="size"><X>50</X><Y>0.6</Y><Z>36</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX94">
+  <Properties>
+    <string name="Name">PathNorth</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4292138977</Color3uint8>
+    <token name="Material">784</token>
+    <CoordinateFrame name="CFrame">
+      <X>0</X><Y>-0.25</Y><Z>-26</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>8</X><Y>0.5</Y><Z>20</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX95">
+  <Properties>
+    <string name="Name">PathSouth</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4292138977</Color3uint8>
+    <token name="Material">784</token>
+    <CoordinateFrame name="CFrame">
+      <X>0</X><Y>-0.25</Y><Z>26</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>8</X><Y>0.5</Y><Z>20</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX96">
+  <Properties>
+    <string name="Name">PathCross</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4292138977</Color3uint8>
+    <token name="Material">784</token>
+    <CoordinateFrame name="CFrame">
+      <X>0</X><Y>-0.25</Y><Z>-32</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>60</X><Y>0.5</Y><Z>6</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX97">
+  <Properties>
+    <string name="Name">PathCrossS</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4292138977</Color3uint8>
+    <token name="Material">784</token>
+    <CoordinateFrame name="CFrame">
+      <X>0</X><Y>-0.25</Y><Z>32</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>60</X><Y>0.5</Y><Z>6</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Model" referent="RBX101"><Properties><string name="Name">Tree1</string></Properties>
+<Item class="Part" referent="RBX98">
+  <Properties>
+    <string name="Name">Trunk</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4285089322</Color3uint8>
+    <token name="Material">512</token>
+    <CoordinateFrame name="CFrame">
+      <X>-22</X><Y>3.85</Y><Z>-24</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>1.54</X><Y>7.7</Y><Z>1.54</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX99">
+  <Properties>
+    <string name="Name">Canopy</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">0</token>
+    <Color3uint8 name="Color3uint8">4282954332</Color3uint8>
+    <token name="Material">1280</token>
+    <CoordinateFrame name="CFrame">
+      <X>-22</X><Y>9.35</Y><Z>-24</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>7.15</X><Y>7.15</Y><Z>7.15</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX100">
+  <Properties>
+    <string name="Name">CanopyTop</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">0</token>
+    <Color3uint8 name="Color3uint8">4284599147</Color3uint8>
+    <token name="Material">1280</token>
+    <CoordinateFrame name="CFrame">
+      <X>-221.32</X><Y>11.22</Y><Z>-240.88</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>4.862</X><Y>4.862</Y><Z>4.862</Z></Vector3>
+  </Properties>
+  
+</Item>
+</Item>
+<Item class="Model" referent="RBX105"><Properties><string name="Name">Tree2</string></Properties>
+<Item class="Part" referent="RBX102">
+  <Properties>
+    <string name="Name">Trunk</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4285089322</Color3uint8>
+    <token name="Material">512</token>
+    <CoordinateFrame name="CFrame">
+      <X>22</X><Y>3.5</Y><Z>-24</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>1.4</X><Y>7</Y><Z>1.4</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX103">
+  <Properties>
+    <string name="Name">Canopy</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">0</token>
+    <Color3uint8 name="Color3uint8">4284137065</Color3uint8>
+    <token name="Material">1280</token>
+    <CoordinateFrame name="CFrame">
+      <X>22</X><Y>8.5</Y><Z>-24</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>6.5</X><Y>6.5</Y><Z>6.5</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX104">
+  <Properties>
+    <string name="Name">CanopyTop</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">0</token>
+    <Color3uint8 name="Color3uint8">4285781880</Color3uint8>
+    <token name="Material">1280</token>
+    <CoordinateFrame name="CFrame">
+      <X>23.2</X><Y>10.2</Y><Z>-240.8</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>4.42</X><Y>4.42</Y><Z>4.42</Z></Vector3>
+  </Properties>
+  
+</Item>
+</Item>
+<Item class="Model" referent="RBX109"><Properties><string name="Name">Tree3</string></Properties>
+<Item class="Part" referent="RBX106">
+  <Properties>
+    <string name="Name">Trunk</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4285089322</Color3uint8>
+    <token name="Material">512</token>
+    <CoordinateFrame name="CFrame">
+      <X>-22</X><Y>4.2</Y><Z>24</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>1.68</X><Y>8.4</Y><Z>1.68</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX107">
+  <Properties>
+    <string name="Name">Canopy</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">0</token>
+    <Color3uint8 name="Color3uint8">4286736875</Color3uint8>
+    <token name="Material">1280</token>
+    <CoordinateFrame name="CFrame">
+      <X>-22</X><Y>10.2</Y><Z>24</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>7.8</X><Y>7.8</Y><Z>7.8</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX108">
+  <Properties>
+    <string name="Name">CanopyTop</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">0</token>
+    <Color3uint8 name="Color3uint8">4288381690</Color3uint8>
+    <token name="Material">1280</token>
+    <CoordinateFrame name="CFrame">
+      <X>-221.44</X><Y>12.24</Y><Z>24.96</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>5.304</X><Y>5.304</Y><Z>5.304</Z></Vector3>
+  </Properties>
+  
+</Item>
+</Item>
+<Item class="Model" referent="RBX113"><Properties><string name="Name">Tree4</string></Properties>
+<Item class="Part" referent="RBX110">
+  <Properties>
+    <string name="Name">Trunk</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4285089322</Color3uint8>
+    <token name="Material">512</token>
+    <CoordinateFrame name="CFrame">
+      <X>22</X><Y>3.325</Y><Z>24</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>1.33</X><Y>6.65</Y><Z>1.33</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX111">
+  <Properties>
+    <string name="Name">Canopy</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">0</token>
+    <Color3uint8 name="Color3uint8">4282954332</Color3uint8>
+    <token name="Material">1280</token>
+    <CoordinateFrame name="CFrame">
+      <X>22</X><Y>8.075</Y><Z>24</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>6.175</X><Y>6.175</Y><Z>6.175</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX112">
+  <Properties>
+    <string name="Name">CanopyTop</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">0</token>
+    <Color3uint8 name="Color3uint8">4284599147</Color3uint8>
+    <token name="Material">1280</token>
+    <CoordinateFrame name="CFrame">
+      <X>23.14</X><Y>9.69</Y><Z>24.76</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>4.199</X><Y>4.199</Y><Z>4.199</Z></Vector3>
+  </Properties>
+  
+</Item>
+</Item>
+<Item class="Model" referent="RBX117"><Properties><string name="Name">Tree5</string></Properties>
+<Item class="Part" referent="RBX114">
+  <Properties>
+    <string name="Name">Trunk</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4285089322</Color3uint8>
+    <token name="Material">512</token>
+    <CoordinateFrame name="CFrame">
+      <X>-74</X><Y>4.55</Y><Z>0</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>1.82</X><Y>9.1</Y><Z>1.82</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX115">
+  <Properties>
+    <string name="Name">Canopy</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">0</token>
+    <Color3uint8 name="Color3uint8">4283813265</Color3uint8>
+    <token name="Material">1280</token>
+    <CoordinateFrame name="CFrame">
+      <X>-74</X><Y>11.05</Y><Z>0</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>8.45</X><Y>8.45</Y><Z>8.45</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX116">
+  <Properties>
+    <string name="Name">CanopyTop</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">0</token>
+    <Color3uint8 name="Color3uint8">4285458080</Color3uint8>
+    <token name="Material">1280</token>
+    <CoordinateFrame name="CFrame">
+      <X>-741.56</X><Y>13.26</Y><Z>1.04</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>5.746</X><Y>5.746</Y><Z>5.746</Z></Vector3>
+  </Properties>
+  
+</Item>
+</Item>
+<Item class="Model" referent="RBX121"><Properties><string name="Name">Tree6</string></Properties>
+<Item class="Part" referent="RBX118">
+  <Properties>
+    <string name="Name">Trunk</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">1</token>
+    <Color3uint8 name="Color3uint8">4285089322</Color3uint8>
+    <token name="Material">512</token>
+    <CoordinateFrame name="CFrame">
+      <X>74</X><Y>4.375</Y><Z>0</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>1.75</X><Y>8.75</Y><Z>1.75</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX119">
+  <Properties>
+    <string name="Name">Canopy</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">0</token>
+    <Color3uint8 name="Color3uint8">4287721205</Color3uint8>
+    <token name="Material">1280</token>
+    <CoordinateFrame name="CFrame">
+      <X>74</X><Y>10.625</Y><Z>0</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>8.125</X><Y>8.125</Y><Z>8.125</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX120">
+  <Properties>
+    <string name="Name">CanopyTop</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">0</token>
+    <Color3uint8 name="Color3uint8">4289366015</Color3uint8>
+    <token name="Material">1280</token>
+    <CoordinateFrame name="CFrame">
+      <X>75.5</X><Y>12.75</Y><Z>1</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>5.525</X><Y>5.525</Y><Z>5.525</Z></Vector3>
+  </Properties>
+  
+</Item>
+</Item>
+<Item class="Model" referent="RBX125"><Properties><string name="Name">Bush1</string></Properties>
+<Item class="Part" referent="RBX122">
+  <Properties>
+    <string name="Name">Foliage</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">0</token>
+    <Color3uint8 name="Color3uint8">4281833028</Color3uint8>
+    <token name="Material">1280</token>
+    <CoordinateFrame name="CFrame">
+      <X>-10</X><Y>1</Y><Z>-14</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>3.2</X><Y>2.2</Y><Z>3.2</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX123">
+  <Properties>
+    <string name="Name">Flower1</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">0</token>
+    <Color3uint8 name="Color3uint8">4294928820</Color3uint8>
+    <token name="Material">288</token>
+    <CoordinateFrame name="CFrame">
+      <X>-10.7</X><Y>2.1</Y><Z>-140.4</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>0.7</X><Y>0.7</Y><Z>0.7</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX124">
+  <Properties>
+    <string name="Name">Flower2</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">0</token>
+    <Color3uint8 name="Color3uint8">4294959450</Color3uint8>
+    <token name="Material">288</token>
+    <CoordinateFrame name="CFrame">
+      <X>-100.6</X><Y>2</Y><Z>-14.5</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>0.6</X><Y>0.6</Y><Z>0.6</Z></Vector3>
+  </Properties>
+  
+</Item>
+</Item>
+<Item class="Model" referent="RBX129"><Properties><string name="Name">Bush2</string></Properties>
+<Item class="Part" referent="RBX126">
+  <Properties>
+    <string name="Name">Foliage</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">0</token>
+    <Color3uint8 name="Color3uint8">4281833028</Color3uint8>
+    <token name="Material">1280</token>
+    <CoordinateFrame name="CFrame">
+      <X>10</X><Y>1</Y><Z>-14</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>3.2</X><Y>2.2</Y><Z>3.2</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX127">
+  <Properties>
+    <string name="Name">Flower1</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">0</token>
+    <Color3uint8 name="Color3uint8">4285454335</Color3uint8>
+    <token name="Material">288</token>
+    <CoordinateFrame name="CFrame">
+      <X>9.3</X><Y>2.1</Y><Z>-140.4</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>0.7</X><Y>0.7</Y><Z>0.7</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX128">
+  <Properties>
+    <string name="Name">Flower2</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">0</token>
+    <Color3uint8 name="Color3uint8">4294959450</Color3uint8>
+    <token name="Material">288</token>
+    <CoordinateFrame name="CFrame">
+      <X>10.6</X><Y>2</Y><Z>-14.5</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>0.6</X><Y>0.6</Y><Z>0.6</Z></Vector3>
+  </Properties>
+  
+</Item>
+</Item>
+<Item class="Model" referent="RBX133"><Properties><string name="Name">Bush3</string></Properties>
+<Item class="Part" referent="RBX130">
+  <Properties>
+    <string name="Name">Foliage</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">0</token>
+    <Color3uint8 name="Color3uint8">4281833028</Color3uint8>
+    <token name="Material">1280</token>
+    <CoordinateFrame name="CFrame">
+      <X>-10</X><Y>1</Y><Z>14</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>3.2</X><Y>2.2</Y><Z>3.2</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX131">
+  <Properties>
+    <string name="Name">Flower1</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">0</token>
+    <Color3uint8 name="Color3uint8">4294956880</Color3uint8>
+    <token name="Material">288</token>
+    <CoordinateFrame name="CFrame">
+      <X>-10.7</X><Y>2.1</Y><Z>14.4</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>0.7</X><Y>0.7</Y><Z>0.7</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX132">
+  <Properties>
+    <string name="Name">Flower2</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">0</token>
+    <Color3uint8 name="Color3uint8">4294959450</Color3uint8>
+    <token name="Material">288</token>
+    <CoordinateFrame name="CFrame">
+      <X>-100.6</X><Y>2</Y><Z>13.5</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>0.6</X><Y>0.6</Y><Z>0.6</Z></Vector3>
+  </Properties>
+  
+</Item>
+</Item>
+<Item class="Model" referent="RBX137"><Properties><string name="Name">Bush4</string></Properties>
+<Item class="Part" referent="RBX134">
+  <Properties>
+    <string name="Name">Foliage</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">0</token>
+    <Color3uint8 name="Color3uint8">4281833028</Color3uint8>
+    <token name="Material">1280</token>
+    <CoordinateFrame name="CFrame">
+      <X>10</X><Y>1</Y><Z>14</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>3.2</X><Y>2.2</Y><Z>3.2</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX135">
+  <Properties>
+    <string name="Name">Flower1</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">0</token>
+    <Color3uint8 name="Color3uint8">4290342655</Color3uint8>
+    <token name="Material">288</token>
+    <CoordinateFrame name="CFrame">
+      <X>9.3</X><Y>2.1</Y><Z>14.4</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>0.7</X><Y>0.7</Y><Z>0.7</Z></Vector3>
+  </Properties>
+  
+</Item>
+<Item class="Part" referent="RBX136">
+  <Properties>
+    <string name="Name">Flower2</string>
+    <bool name="Anchored">true</bool>
+    <bool name="CanCollide">true</bool>
+    <token name="shape">0</token>
+    <Color3uint8 name="Color3uint8">4294959450</Color3uint8>
+    <token name="Material">288</token>
+    <CoordinateFrame name="CFrame">
+      <X>10.6</X><Y>2</Y><Z>13.5</Z>
+      <R00>1</R00><R01>0</R01><R02>0</R02>
+      <R10>0</R10><R11>1</R11><R12>0</R12>
+      <R20>0</R20><R21>0</R21><R22>1</R22>
+    </CoordinateFrame>
+    <Vector3 name="size"><X>0.6</X><Y>0.6</Y><Z>0.6</Z></Vector3>
   </Properties>
   
 </Item>
 </Item>
 </Item>
-<Item class="Folder" referent="RBX80"><Properties><string name="Name">ActivePlants</string></Properties>
+</Item>
+<Item class="Folder" referent="RBX144"><Properties><string name="Name">ActivePlants</string></Properties>
 
 </Item>
 </Item>
-<Item class="Lighting" referent="RBX81">
+<Item class="Lighting" referent="RBX145">
   <Properties>
     <string name="Name">Lighting</string>
-    <float name="Brightness">2.2</float>
-    <float name="ClockTime">14.5</float>
+    <float name="Brightness">2.4</float>
+    <float name="ClockTime">14.2</float>
   </Properties>
-  <Item class="Atmosphere" referent="RBX82">
+  <Item class="Atmosphere" referent="RBX146">
+    <Properties><float name="Density">0.26</float></Properties>
+  </Item>
+  <Item class="BloomEffect" referent="RBX147">
     <Properties>
-      <float name="Density">0.28</float>
+      <float name="Intensity">0.65</float>
+      <float name="Size">28</float>
+      <float name="Threshold">0.88</float>
     </Properties>
   </Item>
-  <Item class="BloomEffect" referent="RBX83">
+  <Item class="ColorCorrectionEffect" referent="RBX148">
     <Properties>
-      <float name="Intensity">0.55</float>
-      <float name="Size">24</float>
-      <float name="Threshold">0.9</float>
+      <float name="Saturation">0.18</float>
+      <float name="Contrast">0.08</float>
+    </Properties>
+  </Item>
+  <Item class="SunRaysEffect" referent="RBX149">
+    <Properties>
+      <float name="Intensity">0.18</float>
+      <float name="Spread">0.65</float>
     </Properties>
   </Item>
 </Item>
-<Item class="ReplicatedStorage" referent="RBX84"><Properties><string name="Name">ReplicatedStorage</string></Properties>
-<Item class="Folder" referent="RBX88"><Properties><string name="Name">Modules</string></Properties>
-<Item class="ModuleScript" referent="RBX85">
+<Item class="ProximityPromptService" referent="RBX150">
+  <Properties>
+    <string name="Name">ProximityPromptService</string>
+    <bool name="Enabled">true</bool>
+  </Properties>
+</Item>
+<Item class="ReplicatedStorage" referent="RBX151"><Properties><string name="Name">ReplicatedStorage</string></Properties>
+<Item class="Folder" referent="RBX155"><Properties><string name="Name">Modules</string></Properties>
+<Item class="ModuleScript" referent="RBX152">
   <Properties>
     <string name="Name">SeedData</string>
     <ProtectedString name="Source"><![CDATA[-- SeedData.luau
@@ -1254,7 +2128,7 @@ return SeedData
 ]]></ProtectedString>
   </Properties>
 </Item>
-<Item class="ModuleScript" referent="RBX86">
+<Item class="ModuleScript" referent="RBX153">
   <Properties>
     <string name="Name">MutationData</string>
     <ProtectedString name="Source"><![CDATA[-- MutationData.luau
@@ -1397,7 +2271,7 @@ return MutationData
 ]]></ProtectedString>
   </Properties>
 </Item>
-<Item class="ModuleScript" referent="RBX87">
+<Item class="ModuleScript" referent="RBX154">
   <Properties>
     <string name="Name">FormatNumber</string>
     <ProtectedString name="Source"><![CDATA[-- FormatNumber.luau
@@ -1433,18 +2307,18 @@ return FormatNumber
   </Properties>
 </Item>
 </Item>
-<Item class="Folder" referent="RBX89"><Properties><string name="Name">Remotes</string></Properties>
+<Item class="Folder" referent="RBX156"><Properties><string name="Name">Remotes</string></Properties>
 
 </Item>
-<Item class="Folder" referent="RBX91"><Properties><string name="Name">Assets</string></Properties>
-<Item class="Folder" referent="RBX90"><Properties><string name="Name">PlantModels</string></Properties>
+<Item class="Folder" referent="RBX158"><Properties><string name="Name">Assets</string></Properties>
+<Item class="Folder" referent="RBX157"><Properties><string name="Name">PlantModels</string></Properties>
 
 </Item>
 </Item>
 </Item>
-<Item class="ServerScriptService" referent="RBX92"><Properties><string name="Name">ServerScriptService</string></Properties>
-<Item class="Folder" referent="RBX97"><Properties><string name="Name">Core</string></Properties>
-<Item class="Script" referent="RBX93">
+<Item class="ServerScriptService" referent="RBX159"><Properties><string name="Name">ServerScriptService</string></Properties>
+<Item class="Folder" referent="RBX165"><Properties><string name="Name">Core</string></Properties>
+<Item class="Script" referent="RBX160">
   <Properties>
     <string name="Name">DataManager</string>
     <ProtectedString name="Source"><![CDATA[-- DataManager.server.luau
@@ -1589,7 +2463,7 @@ _G.RiftGrove.Data = DataManager
 ]]></ProtectedString>
   </Properties>
 </Item>
-<Item class="Script" referent="RBX94">
+<Item class="Script" referent="RBX161">
   <Properties>
     <string name="Name">PlotManager</string>
     <ProtectedString name="Source"><![CDATA[-- PlotManager.server.luau
@@ -1698,12 +2572,13 @@ _G.RiftGrove.Plots = PlotManager
 ]]></ProtectedString>
   </Properties>
 </Item>
-<Item class="Script" referent="RBX95">
+<Item class="Script" referent="RBX162">
   <Properties>
     <string name="Name">FarmServer</string>
     <ProtectedString name="Source"><![CDATA[-- FarmServer.server.luau
 -- Placed in ServerScriptService.Core.FarmServer
--- Handles Remotes, rotating Seed Shop, planting, procedural crystal tree growth, harvesting, and selling.
+-- Handles Remotes, rotating Seed Shop, planting, watering, locking, procedural multi-crystal trees,
+-- live overhead BillboardGuis, harvesting, and individual / bulk selling.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -1712,8 +2587,9 @@ local Workspace = game:GetService("Workspace")
 local Modules = ReplicatedStorage:WaitForChild("Modules")
 local SeedData = require(Modules:WaitForChild("SeedData"))
 local MutationData = require(Modules:WaitForChild("MutationData"))
+local FormatNumber = require(Modules:WaitForChild("FormatNumber"))
 
--- Ensure Remotes folder and events exist
+-- Ensure Remotes folder and all events exist immediately
 local Remotes = ReplicatedStorage:FindFirstChild("Remotes")
 if not Remotes then
 	Remotes = Instance.new("Folder")
@@ -1735,21 +2611,16 @@ local PlantSeedRE = ensureRemote("PlantSeed")
 local HarvestPlantRE = ensureRemote("HarvestPlant")
 local BuySeedRE = ensureRemote("BuySeed")
 local SellAllRE = ensureRemote("SellAll")
+local SellItemRE = ensureRemote("SellItem")
+local WaterPlantRE = ensureRemote("WaterPlant")
+local ToggleLockRE = ensureRemote("ToggleLock")
 local ShopUpdatedRE = ensureRemote("ShopUpdated")
 local StateSyncRE = ensureRemote("StateSync")
+local RequestSyncRE = ensureRemote("RequestSync")
 local NotifyRE = ensureRemote("Notify")
 local OpenShopRE = ensureRemote("OpenShop")
+local OpenSellRE = ensureRemote("OpenSell")
 ensureRemote("WeatherChanged")
-
-local function syncPlayerState(player: Player)
-	local data = _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
-	if not data then return end
-	StateSyncRE:FireClient(player, {
-		Coins = data.Coins,
-		Seeds = data.Seeds,
-		HarvestedCount = #data.Harvested,
-	})
-end
 
 local ActivePlants = Workspace:FindFirstChild("ActivePlants")
 if not ActivePlants then
@@ -1761,6 +2632,7 @@ end
 -- Rotating 5-minute Seed Shop
 local SHOP_RESTOCK_INTERVAL = 300
 local CurrentShopStock: { [string]: number } = {}
+local NextRestockAt = os.time() + SHOP_RESTOCK_INTERVAL
 
 local function restockShop()
 	CurrentShopStock = {}
@@ -1769,14 +2641,45 @@ local function restockShop()
 			CurrentShopStock[seedId] = math.random(1, cfg.MaxStock)
 		end
 	end
-	-- Always guarantee QuartzSprout is in stock
-	if not CurrentShopStock.QuartzSprout then
-		CurrentShopStock.QuartzSprout = 5
-	end
-	ShopUpdatedRE:FireAllClients(CurrentShopStock, os.time() + SHOP_RESTOCK_INTERVAL)
+	-- Always guarantee starter seeds are in stock
+	CurrentShopStock.QuartzSprout = math.max(CurrentShopStock.QuartzSprout or 0, 6)
+	CurrentShopStock.AmberFern = math.max(CurrentShopStock.AmberFern or 0, 3)
+	NextRestockAt = os.time() + SHOP_RESTOCK_INTERVAL
+	ShopUpdatedRE:FireAllClients(CurrentShopStock, NextRestockAt)
 end
 
--- Procedural crystal tree model builder (no Blender required)
+-- Generate unique IDs for harvested crystals (used for individual selling & trading)
+local nextItemUid = 1
+local function makeItemUid(): string
+	nextItemUid += 1
+	return tostring(os.time()) .. "_" .. tostring(nextItemUid)
+end
+
+local function ensureHarvestedUids(data: any)
+	for _, item in ipairs(data.Harvested) do
+		if not item.Uid then
+			item.Uid = makeItemUid()
+		end
+	end
+end
+
+local function syncPlayerState(player: Player)
+	local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
+	if not data then return end
+	ensureHarvestedUids(data)
+	StateSyncRE:FireClient(player, {
+		Coins = data.Coins,
+		Seeds = data.Seeds,
+		Harvested = data.Harvested,
+		HarvestedCount = #data.Harvested,
+	})
+end
+
+-- Watering cooldowns: [userId .. "_" .. slotName] = lastWaterTime
+local WaterCooldowns: { [string]: number } = {}
+local WATER_COOLDOWN = 5
+
+-- Procedural multi-crystal tree builder with BillboardGui + Water/Harvest ProximityPrompt
 local function buildCrystalTree(seedCfg: any, slotPart: BasePart, ownerUserId: number, slotName: string): Model
 	local model = Instance.new("Model")
 	model.Name = "Plant_" .. ownerUserId .. "_" .. slotName
@@ -1784,12 +2687,13 @@ local function buildCrystalTree(seedCfg: any, slotPart: BasePart, ownerUserId: n
 	model:SetAttribute("SlotName", slotName)
 	model:SetAttribute("SeedId", seedCfg.Id)
 	model:SetAttribute("Grown", false)
+	model:SetAttribute("Locked", false)
 
 	local trunk = Instance.new("Part")
 	trunk.Name = "Trunk"
 	trunk.Anchored = true
 	trunk.CanCollide = false
-	trunk.Material = Enum.Material.Slate
+	trunk.Material = Enum.Material.Wood
 	trunk.Color = seedCfg.TrunkColor
 	trunk.Size = Vector3.new(0.8, 1.5, 0.8)
 	trunk.CFrame = slotPart.CFrame * CFrame.new(0, 1.25, 0)
@@ -1806,27 +2710,116 @@ local function buildCrystalTree(seedCfg: any, slotPart: BasePart, ownerUserId: n
 	crystal.CFrame = trunk.CFrame * CFrame.new(0, 1.2, 0)
 	crystal.Parent = model
 
+	-- Side crystal shards for richer silhouette
+	for i = 1, 3 do
+		local shard = Instance.new("Part")
+		shard.Name = "Shard" .. i
+		shard.Anchored = true
+		shard.CanCollide = false
+		shard.Material = Enum.Material.Neon
+		shard.Color = seedCfg.CrystalColor
+		shard.Size = Vector3.new(0.5, 1.2, 0.5)
+		shard.Parent = model
+	end
+
+	local light = Instance.new("PointLight")
+	light.Name = "CrystalLight"
+	light.Color = seedCfg.CrystalColor
+	light.Range = 12
+	light.Brightness = 1.4
+	light.Parent = crystal
+
 	local particles = Instance.new("ParticleEmitter")
 	particles.Name = "MutationParticles"
-	particles.Rate = 0
+	particles.Rate = 2
 	particles.Lifetime = NumberRange.new(0.8, 1.6)
-	particles.Speed = NumberRange.new(1, 3)
-	particles.Size = NumberSequence.new(0.35, 0)
+	particles.Speed = NumberRange.new(1, 2.5)
+	particles.Size = NumberSequence.new(0.3, 0)
 	particles.Color = ColorSequence.new(seedCfg.CrystalColor)
 	particles.Parent = crystal
 
-	local prompt = Instance.new("ProximityPrompt")
-	prompt.ActionText = "Harvest"
-	prompt.ObjectText = seedCfg.DisplayName
-	prompt.HoldDuration = 0.25
-	prompt.MaxActivationDistance = 12
-	prompt.Enabled = false
-	prompt.Parent = crystal
+	-- Overhead BillboardGui showing name, growth %, mutations, and value
+	local billboard = Instance.new("BillboardGui")
+	billboard.Name = "StatusGui"
+	billboard.Size = UDim2.new(0, 190, 0, 58)
+	billboard.StudsOffset = Vector3.new(0, 3.8, 0)
+	billboard.AlwaysOnTop = false
+	billboard.MaxDistance = 45
+	billboard.Parent = crystal
 
-	prompt.Triggered:Connect(function(triggerPlayer)
+	local bg = Instance.new("Frame")
+	bg.Size = UDim2.fromScale(1, 1)
+	bg.BackgroundColor3 = Color3.fromRGB(16, 20, 32)
+	bg.BackgroundTransparency = 0.25
+	bg.Parent = billboard
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 8)
+	corner.Parent = bg
+
+	local titleLbl = Instance.new("TextLabel")
+	titleLbl.Name = "Title"
+	titleLbl.Size = UDim2.new(1, -8, 0, 22)
+	titleLbl.Position = UDim2.new(0, 4, 0, 3)
+	titleLbl.BackgroundTransparency = 1
+	titleLbl.Font = Enum.Font.GothamBold
+	titleLbl.TextSize = 13
+	titleLbl.TextColor3 = seedCfg.CrystalColor
+	titleLbl.Text = seedCfg.DisplayName
+	titleLbl.Parent = bg
+
+	local subLbl = Instance.new("TextLabel")
+	subLbl.Name = "Sub"
+	subLbl.Size = UDim2.new(1, -8, 0, 28)
+	subLbl.Position = UDim2.new(0, 4, 0, 25)
+	subLbl.BackgroundTransparency = 1
+	subLbl.Font = Enum.Font.GothamMedium
+	subLbl.TextSize = 11
+	subLbl.TextWrapped = true
+	subLbl.TextColor3 = Color3.fromRGB(220, 230, 245)
+	subLbl.Text = "Growing: 10%"
+	subLbl.Parent = bg
+
+	-- Primary prompt: Water while growing, Harvest when grown
+	local promptAttach = Instance.new("Attachment")
+	promptAttach.Name = "PromptAttach"
+	promptAttach.Position = Vector3.new(0, 1.5, 0)
+	promptAttach.Parent = trunk
+
+	local mainPrompt = Instance.new("ProximityPrompt")
+	mainPrompt.Name = "MainPrompt"
+	mainPrompt.ActionText = "Water (+15%)"
+	mainPrompt.ObjectText = seedCfg.DisplayName
+	mainPrompt.KeyboardKeyCode = Enum.KeyCode.E
+	mainPrompt.HoldDuration = 0
+	mainPrompt.MaxActivationDistance = 14
+	mainPrompt.RequiresLineOfSight = false
+	mainPrompt.Enabled = true
+	mainPrompt.Parent = promptAttach
+
+	mainPrompt.Triggered:Connect(function(triggerPlayer)
 		if triggerPlayer.UserId ~= ownerUserId then return end
-		HarvestPlantRE:FireClient(triggerPlayer, slotName)
-		_G.RiftGrove.Farm.HarvestSlot(triggerPlayer, slotName)
+		if model:GetAttribute("Grown") then
+			_G.RiftGrove.Farm.HarvestSlot(triggerPlayer, slotName)
+		else
+			_G.RiftGrove.Farm.WaterSlot(triggerPlayer, slotName)
+		end
+	end)
+
+	-- Secondary prompt (F key): Lock/Unlock grown trophy plant
+	local lockPrompt = Instance.new("ProximityPrompt")
+	lockPrompt.Name = "LockPrompt"
+	lockPrompt.ActionText = "Lock Trophy"
+	lockPrompt.ObjectText = seedCfg.DisplayName
+	lockPrompt.KeyboardKeyCode = Enum.KeyCode.F
+	lockPrompt.HoldDuration = 0
+	lockPrompt.MaxActivationDistance = 14
+	lockPrompt.RequiresLineOfSight = false
+	lockPrompt.Enabled = false
+	lockPrompt.Parent = promptAttach
+
+	lockPrompt.Triggered:Connect(function(triggerPlayer)
+		if triggerPlayer.UserId ~= ownerUserId then return end
+		_G.RiftGrove.Farm.ToggleLock(triggerPlayer, slotName)
 	end)
 
 	model.PrimaryPart = trunk
@@ -1834,7 +2827,7 @@ local function buildCrystalTree(seedCfg: any, slotPart: BasePart, ownerUserId: n
 	return model
 end
 
-local function updatePlantVisual(model: Model, seedCfg: any, progress: number, mutations: { string })
+local function updatePlantVisual(model: Model, seedCfg: any, progress: number, mutations: { string }, locked: boolean?)
 	local trunk = model:FindFirstChild("Trunk") :: BasePart?
 	local crystal = model:FindFirstChild("CrystalCrown") :: BasePart?
 	if not trunk or not crystal then return end
@@ -1846,12 +2839,11 @@ local function updatePlantVisual(model: Model, seedCfg: any, progress: number, m
 		math.max(1, targetScale.Y * 0.65 * clamped),
 		math.max(0.5, targetScale.Z * 0.28 * clamped)
 	)
-	local basePos = trunk.Position - Vector3.new(0, trunk.Size.Y * 0.5, 0)
-	-- Keep anchored above slot when scaling up
+
 	local slotName = model:GetAttribute("SlotName")
 	local ownerId = model:GetAttribute("OwnerUserId")
 	local owner = ownerId and Players:GetPlayerByUserId(ownerId)
-	local plot = owner and _G.RiftGrove.Plots and _G.RiftGrove.Plots.GetPlot(owner)
+	local plot = owner and _G.RiftGrove and _G.RiftGrove.Plots and _G.RiftGrove.Plots.GetPlot(owner)
 	local slotsFolder = plot and plot:FindFirstChild("SoilSlots")
 	local slotPart = slotsFolder and slotsFolder:FindFirstChild(slotName) :: BasePart?
 	if slotPart then
@@ -1865,28 +2857,92 @@ local function updatePlantVisual(model: Model, seedCfg: any, progress: number, m
 	)
 	crystal.CFrame = trunk.CFrame * CFrame.new(0, trunk.Size.Y * 0.5 + crystal.Size.Y * 0.25, 0)
 
-	local isGrown = clamped >= 1
-	model:SetAttribute("Grown", isGrown)
-	local prompt = crystal:FindFirstChildOfClass("ProximityPrompt")
-	if prompt then
-		prompt.Enabled = isGrown
-	end
-
+	-- Position side shards around crystal crown
+	local activeColor = seedCfg.CrystalColor
 	if #mutations > 0 then
 		local lastMut = mutations[#mutations]
 		local mutCfg = MutationData.ByMutationId[lastMut]
 		if mutCfg then
-			crystal.Color = mutCfg.Color
-			local emitter = crystal:FindFirstChild("MutationParticles") :: ParticleEmitter?
-			if emitter then
-				emitter.Color = ColorSequence.new(mutCfg.Color)
-				emitter.Rate = 12
+			activeColor = mutCfg.Color
+		end
+	end
+
+	crystal.Color = activeColor
+	local light = crystal:FindFirstChild("CrystalLight") :: PointLight?
+	if light then
+		light.Color = activeColor
+	end
+
+	for i = 1, 3 do
+		local shard = model:FindFirstChild("Shard" .. i) :: BasePart?
+		if shard then
+			local angle = math.rad(i * 120)
+			local offset = Vector3.new(math.cos(angle) * crystal.Size.X * 0.45, -crystal.Size.Y * 0.1, math.sin(angle) * crystal.Size.Z * 0.45)
+			shard.Size = Vector3.new(
+				math.max(0.3, targetScale.X * 0.22 * clamped),
+				math.max(0.8, targetScale.Y * 0.38 * clamped),
+				math.max(0.3, targetScale.Z * 0.22 * clamped)
+			)
+			shard.Color = activeColor
+			shard.CFrame = (crystal.CFrame + offset) * CFrame.Angles(math.rad(22), angle, math.rad(18))
+		end
+	end
+
+	local isGrown = clamped >= 1
+	local isLocked = locked == true
+	model:SetAttribute("Grown", isGrown)
+	model:SetAttribute("Locked", isLocked)
+
+	local promptAttach = trunk:FindFirstChild("PromptAttach")
+	if promptAttach then
+		local mainPrompt = promptAttach:FindFirstChild("MainPrompt") :: ProximityPrompt?
+		local lockPrompt = promptAttach:FindFirstChild("LockPrompt") :: ProximityPrompt?
+		if mainPrompt then
+			if isGrown then
+				mainPrompt.ActionText = isLocked and "Locked (Press F)" or "Harvest"
+				mainPrompt.Enabled = not isLocked
+			else
+				mainPrompt.ActionText = "Water (+15%)"
+				mainPrompt.Enabled = true
 			end
 		end
+		if lockPrompt then
+			lockPrompt.Enabled = isGrown
+			lockPrompt.ActionText = isLocked and "Unlock Trophy" or "Lock Trophy"
+		end
+	end
+
+	-- Update BillboardGui text
+	local billboard = crystal:FindFirstChild("StatusGui")
+	local bg = billboard and billboard:FindFirstChildOfClass("Frame")
+	local subLbl = bg and bg:FindFirstChild("Sub") :: TextLabel?
+	if subLbl then
+		local mult = MutationData.CalculateMultiplier(mutations)
+		local val = math.floor(seedCfg.BaseValue * mult)
+		if isGrown then
+			local lockTag = isLocked and " [LOCKED]" or ""
+			if #mutations > 0 then
+				subLbl.Text = string.format("%s (%dx) | %s Coins%s", table.concat(mutations, "+"), mult, FormatNumber(val), lockTag)
+			else
+				subLbl.Text = string.format("READY | %s Coins%s", FormatNumber(val), lockTag)
+			end
+		else
+			subLbl.Text = string.format("Growing: %d%% (Press E to Water)", math.floor(clamped * 100))
+		end
+	end
+
+	local emitter = crystal:FindFirstChild("MutationParticles") :: ParticleEmitter?
+	if emitter then
+		emitter.Color = ColorSequence.new(activeColor)
+		emitter.Rate = (#mutations > 0) and 14 or (isGrown and 4 or 1)
 	end
 end
 
 local Farm = {}
+
+function Farm.SyncPlayer(player: Player)
+	syncPlayerState(player)
+end
 
 function Farm.RestockShop()
 	restockShop()
@@ -1900,32 +2956,77 @@ function Farm.InstantGrowAll(player: Player)
 	end
 end
 
+function Farm.WaterSlot(player: Player, slotName: string)
+	local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
+	if not data then return end
+	local record = data.Plots[slotName]
+	if not record then return end
+	if (record.Elapsed or 0) >= record.GrowTime then return end
+
+	local key = tostring(player.UserId) .. "_" .. slotName
+	local now = os.clock()
+	if WaterCooldowns[key] and (now - WaterCooldowns[key]) < WATER_COOLDOWN then
+		NotifyRE:FireClient(player, "Plant was just watered! Wait a few seconds.")
+		return
+	end
+	WaterCooldowns[key] = now
+
+	local boost = math.max(3, math.floor(record.GrowTime * 0.15))
+	record.Elapsed = math.min(record.GrowTime, (record.Elapsed or 0) + boost)
+	local model = ActivePlants:FindFirstChild("Plant_" .. player.UserId .. "_" .. slotName)
+	local cfg = SeedData[record.SeedId]
+	if model and cfg then
+		updatePlantVisual(model, cfg, record.Elapsed / math.max(1, record.GrowTime), record.Mutations, record.Locked)
+	end
+	NotifyRE:FireClient(player, string.format("Watered %s (+%ds growth)!", cfg and cfg.DisplayName or slotName, boost))
+end
+
+function Farm.ToggleLock(player: Player, slotName: string)
+	local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
+	if not data then return end
+	local record = data.Plots[slotName]
+	if not record then return end
+	record.Locked = not (record.Locked == true)
+	local model = ActivePlants:FindFirstChild("Plant_" .. player.UserId .. "_" .. slotName)
+	local cfg = SeedData[record.SeedId]
+	if model and cfg then
+		updatePlantVisual(model, cfg, (record.Elapsed or 0) / math.max(1, record.GrowTime), record.Mutations, record.Locked)
+	end
+	NotifyRE:FireClient(player, record.Locked and "Locked crystal as trophy!" or "Unlocked crystal for harvest.")
+end
+
 function Farm.SpawnPlayerPlants(player: Player)
-	local data = _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
-	local plot = _G.RiftGrove.Plots and _G.RiftGrove.Plots.GetPlot(player)
+	local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
+	local plot = _G.RiftGrove and _G.RiftGrove.Plots and _G.RiftGrove.Plots.GetPlot(player)
 	if not data or not plot then return end
 
 	local slotsFolder = plot:FindFirstChild("SoilSlots")
 	if not slotsFolder then return end
 
 	for slotName, record in pairs(data.Plots) do
-		local slotPart = slotsFolder:FindFirstChild(slotName) :: BasePart?
-		local seedCfg = SeedData[record.SeedId]
-		if slotPart and seedCfg then
-			record.Elapsed = record.Elapsed or 0
-			local model = buildCrystalTree(seedCfg, slotPart, player.UserId, slotName)
-			local progress = record.Elapsed / math.max(1, record.GrowTime)
-			updatePlantVisual(model, seedCfg, progress, record.Mutations)
+		local existing = ActivePlants:FindFirstChild("Plant_" .. player.UserId .. "_" .. slotName)
+		if not existing then
+			local slotPart = slotsFolder:FindFirstChild(slotName) :: BasePart?
+			local seedCfg = SeedData[record.SeedId]
+			if slotPart and seedCfg then
+				record.Elapsed = record.Elapsed or 0
+				local model = buildCrystalTree(seedCfg, slotPart, player.UserId, slotName)
+				local progress = record.Elapsed / math.max(1, record.GrowTime)
+				updatePlantVisual(model, seedCfg, progress, record.Mutations, record.Locked)
+			end
 		end
 	end
 end
 
 function Farm.HarvestSlot(player: Player, slotName: string)
-	local data = _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
+	local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
 	if not data then return end
 	local record = data.Plots[slotName]
 	if not record then return end
-
+	if record.Locked then
+		NotifyRE:FireClient(player, "This plant is locked! Press F to unlock it first.")
+		return
+	end
 	if (record.Elapsed or 0) < record.GrowTime then return end
 
 	local seedCfg = SeedData[record.SeedId]
@@ -1935,8 +3036,11 @@ function Farm.HarvestSlot(player: Player, slotName: string)
 	local value = math.floor(seedCfg.BaseValue * mult)
 
 	table.insert(data.Harvested, {
+		Uid = makeItemUid(),
 		SeedId = record.SeedId,
+		DisplayName = seedCfg.DisplayName,
 		Value = value,
+		Multiplier = mult,
 		Mutations = record.Mutations,
 	})
 	data.Plots[slotName] = nil
@@ -1947,11 +3051,46 @@ function Farm.HarvestSlot(player: Player, slotName: string)
 		model:Destroy()
 	end
 	syncPlayerState(player)
-	NotifyRE:FireClient(player, string.format("Harvested %s (Worth %d)!", seedCfg.DisplayName, value))
+	NotifyRE:FireClient(player, string.format("Harvested %s (%s Coins)!", seedCfg.DisplayName, FormatNumber(value)))
+end
+
+function Farm.SellAll(player: Player)
+	local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
+	if not data or #data.Harvested == 0 then
+		NotifyRE:FireClient(player, "Your bag is empty — harvest a crystal first!")
+		return
+	end
+
+	local count = #data.Harvested
+	local total = 0
+	for _, item in ipairs(data.Harvested) do
+		total += item.Value
+	end
+	data.Harvested = {}
+	_G.RiftGrove.Data.AddCoins(player, total)
+	syncPlayerState(player)
+	NotifyRE:FireClient(player, string.format("Sold %d crystals for %s Coins!", count, FormatNumber(total)))
+end
+
+function Farm.SellSingle(player: Player, uid: string)
+	local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
+	if not data then return end
+	ensureHarvestedUids(data)
+	for i, item in ipairs(data.Harvested) do
+		if item.Uid == uid then
+			local value = item.Value or 0
+			local name = item.DisplayName or item.SeedId
+			table.remove(data.Harvested, i)
+			_G.RiftGrove.Data.AddCoins(player, value)
+			syncPlayerState(player)
+			NotifyRE:FireClient(player, string.format("Sold %s for %s Coins!", name, FormatNumber(value)))
+			return
+		end
+	end
 end
 
 BuySeedRE.OnServerEvent:Connect(function(player, seedId: string)
-	local data = _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
+	local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
 	local cfg = SeedData[seedId]
 	if not data or not cfg then return end
 
@@ -1968,19 +3107,25 @@ BuySeedRE.OnServerEvent:Connect(function(player, seedId: string)
 	_G.RiftGrove.Data.AddCoins(player, -cfg.Cost)
 	CurrentShopStock[seedId] = stock - 1
 	data.Seeds[seedId] = (data.Seeds[seedId] or 0) + 1
-	ShopUpdatedRE:FireAllClients(CurrentShopStock, os.time() + SHOP_RESTOCK_INTERVAL)
+	ShopUpdatedRE:FireAllClients(CurrentShopStock, NextRestockAt)
 	syncPlayerState(player)
 	NotifyRE:FireClient(player, "Bought 1x " .. cfg.DisplayName .. "!")
 end)
 
 PlantSeedRE.OnServerEvent:Connect(function(player, slotName: string, seedId: string)
-	local data = _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
-	local plot = _G.RiftGrove.Plots and _G.RiftGrove.Plots.GetPlot(player)
+	local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
+	local plot = _G.RiftGrove and _G.RiftGrove.Plots and _G.RiftGrove.Plots.GetPlot(player)
 	local cfg = SeedData[seedId]
 	if not data or not plot or not cfg then return end
 
-	if data.Plots[slotName] then return end
-	if (data.Seeds[seedId] or 0) <= 0 then return end
+	if data.Plots[slotName] then
+		NotifyRE:FireClient(player, "This soil slot already has a plant!")
+		return
+	end
+	if (data.Seeds[seedId] or 0) <= 0 then
+		NotifyRE:FireClient(player, "No " .. cfg.DisplayName .. " seeds left — buy more at the Seed Shop!")
+		return
+	end
 
 	local slotsFolder = plot:FindFirstChild("SoilSlots")
 	local slotPart = slotsFolder and slotsFolder:FindFirstChild(slotName) :: BasePart?
@@ -1998,66 +3143,92 @@ PlantSeedRE.OnServerEvent:Connect(function(player, slotName: string, seedId: str
 	data.Plots[slotName] = record
 
 	local model = buildCrystalTree(cfg, slotPart, player.UserId, slotName)
-	updatePlantVisual(model, cfg, 0.1, record.Mutations)
+	updatePlantVisual(model, cfg, 0.1, record.Mutations, record.Locked)
 	syncPlayerState(player)
+	NotifyRE:FireClient(player, "Planted " .. cfg.DisplayName .. "!")
 end)
 
 HarvestPlantRE.OnServerEvent:Connect(function(player, slotName: string)
 	Farm.HarvestSlot(player, slotName)
 end)
 
-SellAllRE.OnServerEvent:Connect(function(player)
-	local data = _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
-	if not data or #data.Harvested == 0 then
-		NotifyRE:FireClient(player, "Nothing to sell yet!")
-		return
-	end
-
-	local count = #data.Harvested
-	local total = 0
-	for _, item in ipairs(data.Harvested) do
-		total += item.Value
-	end
-	data.Harvested = {}
-	_G.RiftGrove.Data.AddCoins(player, total)
-	syncPlayerState(player)
-	NotifyRE:FireClient(player, string.format("Sold %d crystals for %d Coins!", count, total))
+WaterPlantRE.OnServerEvent:Connect(function(player, slotName: string)
+	Farm.WaterSlot(player, slotName)
 end)
 
--- Wire SeedShop & SellStand ProximityPrompts if present in Workspace.Map
-task.spawn(function()
-	local map = Workspace:FindFirstChild("Map")
-	if not map then return end
-	local seedShop = map:FindFirstChild("SeedShop")
-	if seedShop then
-		local prompt = seedShop:FindFirstChildWhichIsA("ProximityPrompt", true)
-		if prompt then
-			prompt.Triggered:Connect(function(p)
-				OpenShopRE:FireClient(p)
-			end)
+ToggleLockRE.OnServerEvent:Connect(function(player, slotName: string)
+	Farm.ToggleLock(player, slotName)
+end)
+
+SellAllRE.OnServerEvent:Connect(function(player)
+	Farm.SellAll(player)
+end)
+
+SellItemRE.OnServerEvent:Connect(function(player, uid: string)
+	Farm.SellSingle(player, uid)
+end)
+
+RequestSyncRE.OnServerEvent:Connect(function(player)
+	syncPlayerState(player)
+	ShopUpdatedRE:FireClient(player, CurrentShopStock, NextRestockAt)
+end)
+
+-- Wire SeedShop & SellStand with BOTH ProximityPrompt (on elevated Attachment) AND ClickDetector
+local function wireBooth(booth: Instance, actionText: string, objectText: string, onInteract: (Player) -> ())
+	local counter = booth:FindFirstChild("Counter") or booth:FindFirstChildWhichIsA("BasePart", true)
+	if not counter or not counter:IsA("BasePart") then return end
+
+	-- Remove any old prompts on counter so we have one clean elevated prompt
+	for _, old in ipairs(counter:GetDescendants()) do
+		if old:IsA("ProximityPrompt") or old:IsA("ClickDetector") then
+			old:Destroy()
 		end
 	end
+
+	local attach = Instance.new("Attachment")
+	attach.Name = "BoothPromptAttach"
+	attach.Position = Vector3.new(0, 2.2, 2.6)
+	attach.Parent = counter
+
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name = "BoothPrompt"
+	prompt.ActionText = actionText
+	prompt.ObjectText = objectText
+	prompt.KeyboardKeyCode = Enum.KeyCode.E
+	prompt.HoldDuration = 0
+	prompt.MaxActivationDistance = 18
+	prompt.RequiresLineOfSight = false
+	prompt.Enabled = true
+	prompt.Parent = attach
+	prompt.Triggered:Connect(onInteract)
+
+	local click = Instance.new("ClickDetector")
+	click.MaxActivationDistance = 24
+	click.Parent = counter
+	click.MouseClick:Connect(onInteract)
+end
+
+task.spawn(function()
+	local map = Workspace:WaitForChild("Map", 10)
+	if not map then return end
+
+	local seedShop = map:FindFirstChild("SeedShop")
+	if seedShop then
+		wireBooth(seedShop, "Open Shop", "Seed Shop", function(p)
+			ShopUpdatedRE:FireClient(p, CurrentShopStock, NextRestockAt)
+			syncPlayerState(p)
+			OpenShopRE:FireClient(p)
+		end)
+		print("[FarmServer] SeedShop prompt & click wired!")
+	end
+
 	local sellStand = map:FindFirstChild("SellStand")
 	if sellStand then
-		local prompt = sellStand:FindFirstChildWhichIsA("ProximityPrompt", true)
-		if prompt then
-			prompt.Triggered:Connect(function(p)
-				local data = _G.RiftGrove.Data and _G.RiftGrove.Data.Get(p)
-				if not data or #data.Harvested == 0 then
-					NotifyRE:FireClient(p, "Nothing to sell yet!")
-					return
-				end
-				local count = #data.Harvested
-				local total = 0
-				for _, item in ipairs(data.Harvested) do
-					total += item.Value
-				end
-				data.Harvested = {}
-				_G.RiftGrove.Data.AddCoins(p, total)
-				syncPlayerState(p)
-				NotifyRE:FireClient(p, string.format("Sold %d crystals for %d Coins!", count, total))
-			end)
-		end
+		wireBooth(sellStand, "Open Sell Menu", "Crystal Merchant", function(p)
+			syncPlayerState(p)
+			OpenSellRE:FireClient(p)
+		end)
+		print("[FarmServer] SellStand prompt & click wired!")
 	end
 end)
 
@@ -2066,7 +3237,7 @@ task.spawn(function()
 	while true do
 		task.wait(1)
 		for _, player in ipairs(Players:GetPlayers()) do
-			local data = _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
+			local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
 			if data then
 				for slotName, record in pairs(data.Plots) do
 					record.Elapsed = math.min(record.GrowTime, (record.Elapsed or 0) + 1)
@@ -2074,7 +3245,7 @@ task.spawn(function()
 					local cfg = SeedData[record.SeedId]
 					if model and cfg then
 						local progress = record.Elapsed / math.max(1, record.GrowTime)
-						updatePlantVisual(model, cfg, progress, record.Mutations)
+						updatePlantVisual(model, cfg, progress, record.Mutations, record.Locked)
 					end
 				end
 			end
@@ -2091,20 +3262,31 @@ task.spawn(function()
 	end
 end)
 
--- Restore saved plants and sync initial UI when players join (online-only progress)
-Players.PlayerAdded:Connect(function(player)
-	task.wait(2)
-	Farm.SpawnPlayerPlants(player)
-	syncPlayerState(player)
-	ShopUpdatedRE:FireClient(player, CurrentShopStock, os.time() + SHOP_RESTOCK_INTERVAL)
-end)
+-- Handle both joining players AND already-connected players in Studio playtest
+local function initPlayer(player: Player)
+	task.spawn(function()
+		local tries = 0
+		while tries < 20 and (not _G.RiftGrove or not _G.RiftGrove.Data or not _G.RiftGrove.Data.Get(player)) do
+			tries += 1
+			task.wait(0.25)
+		end
+		Farm.SpawnPlayerPlants(player)
+		syncPlayerState(player)
+		ShopUpdatedRE:FireClient(player, CurrentShopStock, NextRestockAt)
+	end)
+end
+
+Players.PlayerAdded:Connect(initPlayer)
+for _, p in ipairs(Players:GetPlayers()) do
+	initPlayer(p)
+end
 
 _G.RiftGrove = _G.RiftGrove or {}
 _G.RiftGrove.Farm = Farm
 ]]></ProtectedString>
   </Properties>
 </Item>
-<Item class="Script" referent="RBX96">
+<Item class="Script" referent="RBX163">
   <Properties>
     <string name="Name">WeatherManager</string>
     <ProtectedString name="Source"><![CDATA[-- WeatherManager.server.luau
@@ -2200,9 +3382,370 @@ _G.RiftGrove.Weather = WeatherManager
 ]]></ProtectedString>
   </Properties>
 </Item>
+<Item class="Script" referent="RBX164">
+  <Properties>
+    <string name="Name">TradeManager</string>
+    <ProtectedString name="Source"><![CDATA[-- TradeManager.server.luau
+-- Placed in ServerScriptService.Core.TradeManager
+-- Handles player-to-player trade requests, live dual-pane offers (Seeds, Harvested Crystals, Coins),
+-- two-step Ready confirmation with anti-scam reset, and atomic server-verified swaps.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Remotes = ReplicatedStorage:FindFirstChild("Remotes")
+if not Remotes then
+	Remotes = Instance.new("Folder")
+	Remotes.Name = "Remotes"
+	Remotes.Parent = ReplicatedStorage
+end
+
+local function ensureRemote(name: string): RemoteEvent
+	local ev = Remotes:FindFirstChild(name)
+	if not ev then
+		ev = Instance.new("RemoteEvent")
+		ev.Name = name
+		ev.Parent = Remotes
+	end
+	return ev :: RemoteEvent
+end
+
+local TradeRequestRE = ensureRemote("TradeRequest")
+local TradeResponseRE = ensureRemote("TradeResponse")
+local TradeUpdateOfferRE = ensureRemote("TradeUpdateOffer")
+local TradeReadyRE = ensureRemote("TradeReady")
+local TradeCancelRE = ensureRemote("TradeCancel")
+local TradeStateRE = ensureRemote("TradeState")
+local NotifyRE = ensureRemote("Notify")
+
+type TradeOffer = {
+	Coins: number,
+	Seeds: { [string]: number }, -- seedId -> count
+	Crystals: { string }, -- list of harvested item Uids
+	Ready: boolean,
+}
+
+type TradeSession = {
+	PlayerA: Player,
+	PlayerB: Player,
+	OfferA: TradeOffer,
+	OfferB: TradeOffer,
+}
+
+local ActiveTrades: { [number]: TradeSession } = {} -- userId -> TradeSession
+local PendingRequests: { [number]: number } = {} -- targetUserId -> senderUserId
+
+local function newOffer(): TradeOffer
+	return {
+		Coins = 0,
+		Seeds = {},
+		Crystals = {},
+		Ready = false,
+	}
+end
+
+local function resolveCrystalList(player: Player, uids: { string }): { any }
+	local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
+	if not data then return {} end
+	local result = {}
+	for _, uid in ipairs(uids) do
+		for _, item in ipairs(data.Harvested) do
+			if item.Uid == uid then
+				table.insert(result, item)
+				break
+			end
+		end
+	end
+	return result
+end
+
+local function broadcastTradeState(session: TradeSession)
+	local crystalsA = resolveCrystalList(session.PlayerA, session.OfferA.Crystals)
+	local crystalsB = resolveCrystalList(session.PlayerB, session.OfferB.Crystals)
+
+	TradeStateRE:FireClient(session.PlayerA, {
+		Active = true,
+		PartnerName = session.PlayerB.DisplayName,
+		MyOffer = {
+			Coins = session.OfferA.Coins,
+			Seeds = session.OfferA.Seeds,
+			Crystals = crystalsA,
+			Ready = session.OfferA.Ready,
+		},
+		TheirOffer = {
+			Coins = session.OfferB.Coins,
+			Seeds = session.OfferB.Seeds,
+			Crystals = crystalsB,
+			Ready = session.OfferB.Ready,
+		},
+	})
+
+	TradeStateRE:FireClient(session.PlayerB, {
+		Active = true,
+		PartnerName = session.PlayerA.DisplayName,
+		MyOffer = {
+			Coins = session.OfferB.Coins,
+			Seeds = session.OfferB.Seeds,
+			Crystals = crystalsB,
+			Ready = session.OfferB.Ready,
+		},
+		TheirOffer = {
+			Coins = session.OfferA.Coins,
+			Seeds = session.OfferA.Seeds,
+			Crystals = crystalsA,
+			Ready = session.OfferA.Ready,
+		},
+	})
+end
+
+local function closeTrade(session: TradeSession, reason: string?)
+	ActiveTrades[session.PlayerA.UserId] = nil
+	ActiveTrades[session.PlayerB.UserId] = nil
+	if session.PlayerA.Parent then
+		TradeStateRE:FireClient(session.PlayerA, { Active = false, Reason = reason })
+	end
+	if session.PlayerB.Parent then
+		TradeStateRE:FireClient(session.PlayerB, { Active = false, Reason = reason })
+	end
+end
+
+local function verifyOfferOwnership(player: Player, offer: TradeOffer): boolean
+	local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
+	if not data then return false end
+
+	if offer.Coins < 0 or offer.Coins > data.Coins then
+		return false
+	end
+
+	for seedId, qty in pairs(offer.Seeds) do
+		if qty < 0 or (data.Seeds[seedId] or 0) < qty then
+			return false
+		end
+	end
+
+	local seen: { [string]: boolean } = {}
+	for _, uid in ipairs(offer.Crystals) do
+		if seen[uid] then return false end
+		seen[uid] = true
+		local found = false
+		for _, item in ipairs(data.Harvested) do
+			if item.Uid == uid then
+				found = true
+				break
+			end
+		end
+		if not found then return false end
+	end
+
+	return true
+end
+
+local function executeSwap(session: TradeSession)
+	local pA, pB = session.PlayerA, session.PlayerB
+	if not verifyOfferOwnership(pA, session.OfferA) or not verifyOfferOwnership(pB, session.OfferB) then
+		closeTrade(session, "Trade cancelled: offer items no longer valid.")
+		NotifyRE:FireClient(pA, "Trade failed validation and was cancelled.")
+		NotifyRE:FireClient(pB, "Trade failed validation and was cancelled.")
+		return
+	end
+
+	local dataA = _G.RiftGrove.Data.Get(pA)
+	local dataB = _G.RiftGrove.Data.Get(pB)
+	if not dataA or not dataB then
+		closeTrade(session, "Player data unavailable.")
+		return
+	end
+
+	-- 1. Swap Coins
+	local netCoinsA = session.OfferB.Coins - session.OfferA.Coins
+	local netCoinsB = session.OfferA.Coins - session.OfferB.Coins
+	if netCoinsA ~= 0 then _G.RiftGrove.Data.AddCoins(pA, netCoinsA) end
+	if netCoinsB ~= 0 then _G.RiftGrove.Data.AddCoins(pB, netCoinsB) end
+
+	-- 2. Swap Seeds
+	for seedId, qty in pairs(session.OfferA.Seeds) do
+		if qty > 0 then
+			dataA.Seeds[seedId] = (dataA.Seeds[seedId] or 0) - qty
+			dataB.Seeds[seedId] = (dataB.Seeds[seedId] or 0) + qty
+		end
+	end
+	for seedId, qty in pairs(session.OfferB.Seeds) do
+		if qty > 0 then
+			dataB.Seeds[seedId] = (dataB.Seeds[seedId] or 0) - qty
+			dataA.Seeds[seedId] = (dataA.Seeds[seedId] or 0) + qty
+		end
+	end
+
+	-- 3. Swap Harvested Crystals
+	local function extractCrystals(data: any, uids: { string }): { any }
+		local moved = {}
+		for _, uid in ipairs(uids) do
+			for i = #data.Harvested, 1, -1 do
+				if data.Harvested[i].Uid == uid then
+					table.insert(moved, table.remove(data.Harvested, i))
+					break
+				end
+			end
+		end
+		return moved
+	end
+
+	local fromA = extractCrystals(dataA, session.OfferA.Crystals)
+	local fromB = extractCrystals(dataB, session.OfferB.Crystals)
+	for _, item in ipairs(fromA) do table.insert(dataB.Harvested, item) end
+	for _, item in ipairs(fromB) do table.insert(dataA.Harvested, item) end
+
+	closeTrade(session, "Trade completed!")
+	if _G.RiftGrove.Farm and _G.RiftGrove.Farm.SyncPlayer then
+		_G.RiftGrove.Farm.SyncPlayer(pA)
+		_G.RiftGrove.Farm.SyncPlayer(pB)
+	end
+	NotifyRE:FireClient(pA, "Trade with " .. pB.DisplayName .. " completed!")
+	NotifyRE:FireClient(pB, "Trade with " .. pA.DisplayName .. " completed!")
+end
+
+TradeRequestRE.OnServerEvent:Connect(function(sender, targetUserId: number)
+	if type(targetUserId) ~= "number" or targetUserId == sender.UserId then return end
+	if ActiveTrades[sender.UserId] then
+		NotifyRE:FireClient(sender, "You are already in a trade!")
+		return
+	end
+	local target = Players:GetPlayerByUserId(targetUserId)
+	if not target then
+		NotifyRE:FireClient(sender, "Player is no longer in the server.")
+		return
+	end
+	if ActiveTrades[target.UserId] then
+		NotifyRE:FireClient(sender, target.DisplayName .. " is already in a trade.")
+		return
+	end
+
+	PendingRequests[target.UserId] = sender.UserId
+	TradeRequestRE:FireClient(target, {
+		FromUserId = sender.UserId,
+		FromName = sender.DisplayName,
+	})
+	NotifyRE:FireClient(sender, "Trade request sent to " .. target.DisplayName .. "!")
+end)
+
+TradeResponseRE.OnServerEvent:Connect(function(target, fromUserId: number, accepted: boolean)
+	if PendingRequests[target.UserId] ~= fromUserId then return end
+	PendingRequests[target.UserId] = nil
+
+	local sender = Players:GetPlayerByUserId(fromUserId)
+	if not sender then return end
+
+	if not accepted then
+		NotifyRE:FireClient(sender, target.DisplayName .. " declined your trade request.")
+		return
+	end
+
+	if ActiveTrades[sender.UserId] or ActiveTrades[target.UserId] then
+		NotifyRE:FireClient(target, "One of the players is already in a trade.")
+		return
+	end
+
+	local session: TradeSession = {
+		PlayerA = sender,
+		PlayerB = target,
+		OfferA = newOffer(),
+		OfferB = newOffer(),
+	}
+	ActiveTrades[sender.UserId] = session
+	ActiveTrades[target.UserId] = session
+	broadcastTradeState(session)
+end)
+
+TradeUpdateOfferRE.OnServerEvent:Connect(function(player, payload: any)
+	if type(payload) ~= "table" then return end
+	local session = ActiveTrades[player.UserId]
+	if not session then return end
+
+	local data = _G.RiftGrove and _G.RiftGrove.Data and _G.RiftGrove.Data.Get(player)
+	if not data then return end
+
+	local myOffer = (session.PlayerA == player) and session.OfferA or session.OfferB
+	local action = payload.Action
+
+	if action == "AddSeed" and type(payload.Id) == "string" then
+		local owned = data.Seeds[payload.Id] or 0
+		local current = myOffer.Seeds[payload.Id] or 0
+		if current < owned then
+			myOffer.Seeds[payload.Id] = current + 1
+		end
+	elseif action == "RemoveSeed" and type(payload.Id) == "string" then
+		local current = myOffer.Seeds[payload.Id] or 0
+		if current > 1 then
+			myOffer.Seeds[payload.Id] = current - 1
+		else
+			myOffer.Seeds[payload.Id] = nil
+		end
+	elseif action == "AddCrystal" and type(payload.Id) == "string" then
+		if not table.find(myOffer.Crystals, payload.Id) then
+			for _, item in ipairs(data.Harvested) do
+				if item.Uid == payload.Id then
+					table.insert(myOffer.Crystals, payload.Id)
+					break
+				end
+			end
+		end
+	elseif action == "RemoveCrystal" and type(payload.Id) == "string" then
+		local idx = table.find(myOffer.Crystals, payload.Id)
+		if idx then
+			table.remove(myOffer.Crystals, idx)
+		end
+	elseif action == "SetCoins" and type(payload.Amount) == "number" then
+		local amt = math.floor(math.clamp(payload.Amount, 0, data.Coins))
+		myOffer.Coins = amt
+	end
+
+	-- Anti-scam: any offer change resets Ready on both sides
+	session.OfferA.Ready = false
+	session.OfferB.Ready = false
+	broadcastTradeState(session)
+end)
+
+TradeReadyRE.OnServerEvent:Connect(function(player)
+	local session = ActiveTrades[player.UserId]
+	if not session then return end
+
+	local myOffer = (session.PlayerA == player) and session.OfferA or session.OfferB
+	myOffer.Ready = not myOffer.Ready
+
+	if session.OfferA.Ready and session.OfferB.Ready then
+		executeSwap(session)
+	else
+		broadcastTradeState(session)
+	end
+end)
+
+TradeCancelRE.OnServerEvent:Connect(function(player)
+	local session = ActiveTrades[player.UserId]
+	if not session then return end
+	local other = (session.PlayerA == player) and session.PlayerB or session.PlayerA
+	closeTrade(session, player.DisplayName .. " cancelled the trade.")
+	if other.Parent then
+		NotifyRE:FireClient(other, player.DisplayName .. " cancelled the trade.")
+	end
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+	PendingRequests[player.UserId] = nil
+	local session = ActiveTrades[player.UserId]
+	if session then
+		local other = (session.PlayerA == player) and session.PlayerB or session.PlayerA
+		closeTrade(session, player.DisplayName .. " left the server.")
+		if other.Parent then
+			NotifyRE:FireClient(other, "Trade cancelled (" .. player.DisplayName .. " left).")
+		end
+	end
+end)
+]]></ProtectedString>
+  </Properties>
 </Item>
-<Item class="Folder" referent="RBX99"><Properties><string name="Name">Monetization</string></Properties>
-<Item class="Script" referent="RBX98">
+</Item>
+<Item class="Folder" referent="RBX167"><Properties><string name="Name">Monetization</string></Properties>
+<Item class="Script" referent="RBX166">
   <Properties>
     <string name="Name">StoreHandler</string>
     <ProtectedString name="Source"><![CDATA[-- StoreHandler.server.luau
@@ -2290,9 +3833,9 @@ end
 </Item>
 </Item>
 </Item>
-<Item class="StarterPlayer" referent="RBX100"><Properties><string name="Name">StarterPlayer</string></Properties>
-<Item class="StarterPlayerScripts" referent="RBX101"><Properties><string name="Name">StarterPlayerScripts</string></Properties>
-<Item class="LocalScript" referent="RBX102">
+<Item class="StarterPlayer" referent="RBX168"><Properties><string name="Name">StarterPlayer</string></Properties>
+<Item class="StarterPlayerScripts" referent="RBX169"><Properties><string name="Name">StarterPlayerScripts</string></Properties>
+<Item class="LocalScript" referent="RBX170">
   <Properties>
     <string name="Name">FarmClient</string>
     <ProtectedString name="Source"><![CDATA[-- FarmClient.client.luau
@@ -2325,7 +3868,7 @@ end)
 ]]></ProtectedString>
   </Properties>
 </Item>
-<Item class="LocalScript" referent="RBX103">
+<Item class="LocalScript" referent="RBX171">
   <Properties>
     <string name="Name">WeatherEffects</string>
     <ProtectedString name="Source"><![CDATA[-- WeatherEffects.client.luau
@@ -2375,17 +3918,16 @@ end)
 ]]></ProtectedString>
   </Properties>
 </Item>
-<Item class="LocalScript" referent="RBX104">
+<Item class="LocalScript" referent="RBX172">
   <Properties>
     <string name="Name">UIController</string>
     <ProtectedString name="Source"><![CDATA[-- UIController.client.luau
 -- Placed in StarterPlayer.StarterPlayerScripts.UIController
--- Builds and drives MainHUD, SeedShopUI, StoreUI, Seed Hotbar, and Toast Notifications procedurally.
+-- Builds and drives MainHUD, SeedShopUI, SellUI, TradeUI (Picker + Incoming + Dual-Pane), StoreUI, Hotbar, and Toasts.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
-local MarketplaceService = game:GetService("MarketplaceService")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -2398,13 +3940,23 @@ local FormatNumber = require(Modules:WaitForChild("FormatNumber"))
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local BuySeedRE = Remotes:WaitForChild("BuySeed") :: RemoteEvent
 local SellAllRE = Remotes:WaitForChild("SellAll") :: RemoteEvent
+local SellItemRE = Remotes:WaitForChild("SellItem") :: RemoteEvent
 local ShopUpdatedRE = Remotes:WaitForChild("ShopUpdated") :: RemoteEvent
 local WeatherChangedRE = Remotes:WaitForChild("WeatherChanged") :: RemoteEvent
 local StateSyncRE = Remotes:WaitForChild("StateSync") :: RemoteEvent
+local RequestSyncRE = Remotes:WaitForChild("RequestSync") :: RemoteEvent
 local NotifyRE = Remotes:WaitForChild("Notify") :: RemoteEvent
 local OpenShopRE = Remotes:WaitForChild("OpenShop") :: RemoteEvent
+local OpenSellRE = Remotes:WaitForChild("OpenSell") :: RemoteEvent
 
--- Shared client selection exposed via _G for FarmClient
+-- Trade Remotes
+local TradeRequestRE = Remotes:WaitForChild("TradeRequest") :: RemoteEvent
+local TradeResponseRE = Remotes:WaitForChild("TradeResponse") :: RemoteEvent
+local TradeUpdateOfferRE = Remotes:WaitForChild("TradeUpdateOffer") :: RemoteEvent
+local TradeReadyRE = Remotes:WaitForChild("TradeReady") :: RemoteEvent
+local TradeCancelRE = Remotes:WaitForChild("TradeCancel") :: RemoteEvent
+local TradeStateRE = Remotes:WaitForChild("TradeState") :: RemoteEvent
+
 _G.RiftGroveSelectedSeed = "QuartzSprout"
 
 local RARITY_COLORS = {
@@ -2426,6 +3978,11 @@ local SEED_ORDER = {
 	"VoidRiftTree",
 }
 
+local currentCoins = 100
+local currentSeeds: { [string]: number } = {}
+local currentHarvested: { any } = {}
+local currentTradeState: any = nil
+
 local function makeCorner(parent: Instance, radius: number)
 	local c = Instance.new("UICorner")
 	c.CornerRadius = UDim.new(0, radius)
@@ -2440,6 +3997,14 @@ local function makeStroke(parent: Instance, color: Color3, thickness: number)
 	s.Parent = parent
 end
 
+local function clearChildren(container: Instance)
+	for _, child in ipairs(container:GetChildren()) do
+		if not child:IsA("UIListLayout") and not child:IsA("UIGridLayout") and not child:IsA("UIPadding") then
+			child:Destroy()
+		end
+	end
+end
+
 -- Root ScreenGui
 local screenGui = Instance.new("ScreenGui")
 screenGui.Name = "RiftGroveHUD"
@@ -2447,26 +4012,27 @@ screenGui.ResetOnSpawn = false
 screenGui.IgnoreGuiInset = true
 screenGui.Parent = playerGui
 
--- Toast Notification Banner
+-- Toast Banner
 local toastLabel = Instance.new("TextLabel")
 toastLabel.Name = "Toast"
 toastLabel.AnchorPoint = Vector2.new(0.5, 0)
-toastLabel.Position = UDim2.new(0.5, 0, 0, 88)
-toastLabel.Size = UDim2.new(0, 420, 0, 38)
-toastLabel.BackgroundColor3 = Color3.fromRGB(22, 24, 38)
+toastLabel.Position = UDim2.new(0.5, 0, 0, 86)
+toastLabel.Size = UDim2.new(0, 440, 0, 38)
+toastLabel.BackgroundColor3 = Color3.fromRGB(20, 24, 38)
 toastLabel.BackgroundTransparency = 1
 toastLabel.TextTransparency = 1
 toastLabel.TextColor3 = Color3.fromRGB(255, 245, 200)
 toastLabel.Font = Enum.Font.GothamBold
-toastLabel.TextSize = 16
+toastLabel.TextSize = 15
 toastLabel.Text = ""
+toastLabel.ZIndex = 20
 toastLabel.Parent = screenGui
 makeCorner(toastLabel, 10)
 
 local function showToast(msg: string, color: Color3?)
 	toastLabel.Text = msg
 	toastLabel.TextColor3 = color or Color3.fromRGB(255, 245, 200)
-	toastLabel.BackgroundTransparency = 0.15
+	toastLabel.BackgroundTransparency = 0.12
 	toastLabel.TextTransparency = 0
 	task.delay(3, function()
 		if toastLabel.Text == msg then
@@ -2481,7 +4047,7 @@ end
 -- Top Left: Coins & Bag
 local statsFrame = Instance.new("Frame")
 statsFrame.Position = UDim2.new(0, 18, 0, 18)
-statsFrame.Size = UDim2.new(0, 210, 0, 74)
+statsFrame.Size = UDim2.new(0, 215, 0, 74)
 statsFrame.BackgroundColor3 = Color3.fromRGB(18, 22, 34)
 statsFrame.BackgroundTransparency = 0.15
 statsFrame.Parent = screenGui
@@ -2494,7 +4060,7 @@ coinsLabel.Size = UDim2.new(1, -28, 0, 30)
 coinsLabel.BackgroundTransparency = 1
 coinsLabel.TextXAlignment = Enum.TextXAlignment.Left
 coinsLabel.Font = Enum.Font.GothamBlack
-coinsLabel.TextSize = 22
+coinsLabel.TextSize = 21
 coinsLabel.TextColor3 = Color3.fromRGB(255, 220, 75)
 coinsLabel.Text = "Coins: 100"
 coinsLabel.Parent = statsFrame
@@ -2507,7 +4073,7 @@ bagLabel.TextXAlignment = Enum.TextXAlignment.Left
 bagLabel.Font = Enum.Font.GothamBold
 bagLabel.TextSize = 14
 bagLabel.TextColor3 = Color3.fromRGB(185, 215, 255)
-bagLabel.Text = "Bag: 0 harvested"
+bagLabel.Text = "Bag: 0 crystals"
 bagLabel.Parent = statsFrame
 
 -- Top Center: Weather Banner & Timer
@@ -2541,11 +4107,11 @@ weatherTimer.TextColor3 = Color3.fromRGB(170, 185, 215)
 weatherTimer.Text = "Next storm in 10:00"
 weatherTimer.Parent = weatherFrame
 
--- Top Right: Action Buttons
+-- Top Right: Action Buttons (Shop, Sell, Trade, Store)
 local actionsFrame = Instance.new("Frame")
 actionsFrame.AnchorPoint = Vector2.new(1, 0)
 actionsFrame.Position = UDim2.new(1, -18, 0, 18)
-actionsFrame.Size = UDim2.new(0, 270, 0, 44)
+actionsFrame.Size = UDim2.new(0, 352, 0, 44)
 actionsFrame.BackgroundTransparency = 1
 actionsFrame.Parent = screenGui
 
@@ -2557,7 +4123,7 @@ actionsLayout.Parent = actionsFrame
 
 local function makeTopBtn(text: string, color: Color3): TextButton
 	local btn = Instance.new("TextButton")
-	btn.Size = UDim2.new(0, 82, 0, 42)
+	btn.Size = UDim2.new(0, 80, 0, 42)
 	btn.BackgroundColor3 = color
 	btn.Text = text
 	btn.TextColor3 = Color3.new(1, 1, 1)
@@ -2569,8 +4135,9 @@ local function makeTopBtn(text: string, color: Color3): TextButton
 end
 
 local shopBtn = makeTopBtn("Shop", Color3.fromRGB(55, 140, 225))
-local sellBtn = makeTopBtn("Sell", Color3.fromRGB(60, 185, 105))
-local storeBtn = makeTopBtn("Store", Color3.fromRGB(165, 85, 235))
+local sellBtn = makeTopBtn("Sell", Color3.fromRGB(55, 185, 105))
+local tradeBtn = makeTopBtn("Trade", Color3.fromRGB(235, 145, 45))
+local storeBtn = makeTopBtn("Store", Color3.fromRGB(155, 80, 235))
 
 -- Bottom Seed Hotbar
 local hotbar = Instance.new("Frame")
@@ -2591,7 +4158,6 @@ hotbarLayout.Padding = UDim.new(0, 6)
 hotbarLayout.Parent = hotbar
 
 local seedButtons: { [string]: TextButton } = {}
-local currentSeeds: { [string]: number } = {}
 
 local function refreshHotbar()
 	for _, seedId in ipairs(SEED_ORDER) do
@@ -2631,47 +4197,57 @@ for _, seedId in ipairs(SEED_ORDER) do
 	seedButtons[seedId] = btn
 end
 
--- Seed Shop Modal
-local shopPanel = Instance.new("Frame")
-shopPanel.AnchorPoint = Vector2.new(0.5, 0.5)
-shopPanel.Position = UDim2.new(0.5, 0, 0.5, 0)
-shopPanel.Size = UDim2.new(0, 480, 0, 410)
-shopPanel.BackgroundColor3 = Color3.fromRGB(20, 24, 38)
-shopPanel.Visible = false
-shopPanel.Parent = screenGui
-makeCorner(shopPanel, 14)
-makeStroke(shopPanel, Color3.fromRGB(80, 150, 245), 2)
+-- Helper to create a clean modal frame
+local function makeModal(title: string, width: number, height: number, borderColor: Color3): (Frame, TextLabel)
+	local panel = Instance.new("Frame")
+	panel.AnchorPoint = Vector2.new(0.5, 0.5)
+	panel.Position = UDim2.new(0.5, 0, 0.5, 0)
+	panel.Size = UDim2.new(0, width, 0, height)
+	panel.BackgroundColor3 = Color3.fromRGB(20, 24, 38)
+	panel.Visible = false
+	panel.ZIndex = 10
+	panel.Parent = screenGui
+	makeCorner(panel, 14)
+	makeStroke(panel, borderColor, 2)
 
-local shopHeader = Instance.new("TextLabel")
-shopHeader.Position = UDim2.new(0, 16, 0, 10)
-shopHeader.Size = UDim2.new(1, -80, 0, 32)
-shopHeader.BackgroundTransparency = 1
-shopHeader.TextXAlignment = Enum.TextXAlignment.Left
-shopHeader.Font = Enum.Font.GothamBlack
-shopHeader.TextSize = 20
-shopHeader.TextColor3 = Color3.new(1, 1, 1)
-shopHeader.Text = "Seed Shop"
-shopHeader.Parent = shopPanel
+	local header = Instance.new("TextLabel")
+	header.Position = UDim2.new(0, 16, 0, 10)
+	header.Size = UDim2.new(1, -70, 0, 32)
+	header.BackgroundTransparency = 1
+	header.TextXAlignment = Enum.TextXAlignment.Left
+	header.Font = Enum.Font.GothamBlack
+	header.TextSize = 20
+	header.TextColor3 = Color3.new(1, 1, 1)
+	header.Text = title
+	header.ZIndex = 11
+	header.Parent = panel
 
-local shopClose = Instance.new("TextButton")
-shopClose.AnchorPoint = Vector2.new(1, 0)
-shopClose.Position = UDim2.new(1, -12, 0, 10)
-shopClose.Size = UDim2.new(0, 34, 0, 32)
-shopClose.BackgroundColor3 = Color3.fromRGB(200, 65, 75)
-shopClose.Text = "X"
-shopClose.TextColor3 = Color3.new(1, 1, 1)
-shopClose.Font = Enum.Font.GothamBold
-shopClose.TextSize = 15
-shopClose.Parent = shopPanel
-makeCorner(shopClose, 8)
-shopClose.MouseButton1Click:Connect(function() shopPanel.Visible = false end)
+	local closeBtn = Instance.new("TextButton")
+	closeBtn.AnchorPoint = Vector2.new(1, 0)
+	closeBtn.Position = UDim2.new(1, -12, 0, 10)
+	closeBtn.Size = UDim2.new(0, 34, 0, 32)
+	closeBtn.BackgroundColor3 = Color3.fromRGB(200, 65, 75)
+	closeBtn.Text = "X"
+	closeBtn.TextColor3 = Color3.new(1, 1, 1)
+	closeBtn.Font = Enum.Font.GothamBold
+	closeBtn.TextSize = 15
+	closeBtn.ZIndex = 11
+	closeBtn.Parent = panel
+	makeCorner(closeBtn, 8)
+	closeBtn.MouseButton1Click:Connect(function() panel.Visible = false end)
 
+	return panel, header
+end
+
+-- 1. SEED SHOP MODAL
+local shopPanel = makeModal("Seed Shop", 490, 420, Color3.fromRGB(80, 150, 245))
 local shopList = Instance.new("ScrollingFrame")
 shopList.Position = UDim2.new(0, 14, 0, 52)
 shopList.Size = UDim2.new(1, -28, 1, -66)
 shopList.BackgroundTransparency = 1
 shopList.ScrollBarThickness = 6
 shopList.CanvasSize = UDim2.new(0, 0, 0, #SEED_ORDER * 58)
+shopList.ZIndex = 11
 shopList.Parent = shopPanel
 
 local shopListLayout = Instance.new("UIListLayout")
@@ -2685,42 +4261,46 @@ for _, seedId in ipairs(SEED_ORDER) do
 	local row = Instance.new("Frame")
 	row.Size = UDim2.new(1, -10, 0, 52)
 	row.BackgroundColor3 = Color3.fromRGB(30, 35, 54)
+	row.ZIndex = 11
 	row.Parent = shopList
 	makeCorner(row, 8)
 	makeStroke(row, RARITY_COLORS[cfg.Rarity], 1.2)
 
 	local nameLbl = Instance.new("TextLabel")
 	nameLbl.Position = UDim2.new(0, 12, 0, 4)
-	nameLbl.Size = UDim2.new(0.55, 0, 0, 22)
+	nameLbl.Size = UDim2.new(0.6, 0, 0, 22)
 	nameLbl.BackgroundTransparency = 1
 	nameLbl.TextXAlignment = Enum.TextXAlignment.Left
 	nameLbl.Font = Enum.Font.GothamBold
 	nameLbl.TextSize = 14
 	nameLbl.TextColor3 = RARITY_COLORS[cfg.Rarity]
 	nameLbl.Text = string.format("%s (%s)", cfg.DisplayName, cfg.Rarity)
+	nameLbl.ZIndex = 12
 	nameLbl.Parent = row
 
 	local infoLbl = Instance.new("TextLabel")
 	infoLbl.Position = UDim2.new(0, 12, 0, 26)
-	infoLbl.Size = UDim2.new(0.6, 0, 0, 20)
+	infoLbl.Size = UDim2.new(0.65, 0, 0, 20)
 	infoLbl.BackgroundTransparency = 1
 	infoLbl.TextXAlignment = Enum.TextXAlignment.Left
 	infoLbl.Font = Enum.Font.Gotham
 	infoLbl.TextSize = 12
 	infoLbl.TextColor3 = Color3.fromRGB(190, 205, 225)
-	infoLbl.Text = string.format("Grow: %ds | Base: %s | Stock: 0", cfg.GrowTime, FormatNumber(cfg.BaseValue))
+	infoLbl.Text = string.format("Grow: %ds | Base: %s | Stock: ...", cfg.GrowTime, FormatNumber(cfg.BaseValue))
+	infoLbl.ZIndex = 12
 	infoLbl.Parent = row
 	stockLabels[seedId] = infoLbl
 
 	local buyBtn = Instance.new("TextButton")
 	buyBtn.AnchorPoint = Vector2.new(1, 0.5)
 	buyBtn.Position = UDim2.new(1, -10, 0.5, 0)
-	buyBtn.Size = UDim2.new(0, 108, 0, 34)
+	buyBtn.Size = UDim2.new(0, 110, 0, 34)
 	buyBtn.BackgroundColor3 = Color3.fromRGB(55, 175, 100)
 	buyBtn.Text = "Buy " .. FormatNumber(cfg.Cost)
 	buyBtn.TextColor3 = Color3.new(1, 1, 1)
 	buyBtn.Font = Enum.Font.GothamBold
 	buyBtn.TextSize = 13
+	buyBtn.ZIndex = 12
 	buyBtn.Parent = row
 	makeCorner(buyBtn, 8)
 	buyBtn.MouseButton1Click:Connect(function()
@@ -2728,44 +4308,410 @@ for _, seedId in ipairs(SEED_ORDER) do
 	end)
 end
 
--- Store Modal (Robux passes & dev products placeholder)
-local storePanel = Instance.new("Frame")
-storePanel.AnchorPoint = Vector2.new(0.5, 0.5)
-storePanel.Position = UDim2.new(0.5, 0, 0.5, 0)
-storePanel.Size = UDim2.new(0, 420, 0, 310)
-storePanel.BackgroundColor3 = Color3.fromRGB(24, 18, 38)
-storePanel.Visible = false
-storePanel.Parent = screenGui
-makeCorner(storePanel, 14)
-makeStroke(storePanel, Color3.fromRGB(175, 95, 255), 2)
+-- 2. SELL MODAL (Individual + Sell All)
+local sellPanel = makeModal("Crystal Merchant — Sell", 490, 410, Color3.fromRGB(65, 210, 120))
+local sellAllBtn = Instance.new("TextButton")
+sellAllBtn.Position = UDim2.new(0, 14, 0, 50)
+sellAllBtn.Size = UDim2.new(1, -28, 0, 40)
+sellAllBtn.BackgroundColor3 = Color3.fromRGB(50, 185, 100)
+sellAllBtn.TextColor3 = Color3.new(1, 1, 1)
+sellAllBtn.Font = Enum.Font.GothamBlack
+sellAllBtn.TextSize = 16
+sellAllBtn.Text = "Sell All (0 Coins)"
+sellAllBtn.ZIndex = 11
+sellAllBtn.Parent = sellPanel
+makeCorner(sellAllBtn, 10)
+sellAllBtn.MouseButton1Click:Connect(function()
+	SellAllRE:FireServer()
+end)
 
-local storeHeader = Instance.new("TextLabel")
-storeHeader.Position = UDim2.new(0, 16, 0, 10)
-storeHeader.Size = UDim2.new(1, -80, 0, 32)
-storeHeader.BackgroundTransparency = 1
-storeHeader.TextXAlignment = Enum.TextXAlignment.Left
-storeHeader.Font = Enum.Font.GothamBlack
-storeHeader.TextSize = 20
-storeHeader.TextColor3 = Color3.new(1, 1, 1)
-storeHeader.Text = "Rift Store (Robux)"
-storeHeader.Parent = storePanel
+local sellList = Instance.new("ScrollingFrame")
+sellList.Position = UDim2.new(0, 14, 0, 100)
+sellList.Size = UDim2.new(1, -28, 1, -114)
+sellList.BackgroundTransparency = 1
+sellList.ScrollBarThickness = 6
+sellList.ZIndex = 11
+sellList.Parent = sellPanel
+local sellLayout = Instance.new("UIListLayout")
+sellLayout.Padding = UDim.new(0, 6)
+sellLayout.Parent = sellList
 
-local storeClose = Instance.new("TextButton")
-storeClose.AnchorPoint = Vector2.new(1, 0)
-storeClose.Position = UDim2.new(1, -12, 0, 10)
-storeClose.Size = UDim2.new(0, 34, 0, 32)
-storeClose.BackgroundColor3 = Color3.fromRGB(200, 65, 75)
-storeClose.Text = "X"
-storeClose.TextColor3 = Color3.new(1, 1, 1)
-storeClose.Font = Enum.Font.GothamBold
-storeClose.TextSize = 15
-storeClose.Parent = storePanel
-makeCorner(storeClose, 8)
-storeClose.MouseButton1Click:Connect(function() storePanel.Visible = false end)
+local function refreshSellModal()
+	clearChildren(sellList)
+	local total = 0
+	for _, item in ipairs(currentHarvested) do
+		total += (item.Value or 0)
+		local row = Instance.new("Frame")
+		row.Size = UDim2.new(1, -10, 0, 48)
+		row.BackgroundColor3 = Color3.fromRGB(28, 36, 52)
+		row.ZIndex = 11
+		row.Parent = sellList
+		makeCorner(row, 8)
 
+		local mutText = (item.Mutations and #item.Mutations > 0)
+			and (" [" .. table.concat(item.Mutations, "+") .. " " .. tostring(item.Multiplier or 1) .. "x]")
+			or ""
+
+		local lbl = Instance.new("TextLabel")
+		lbl.Position = UDim2.new(0, 12, 0, 0)
+		lbl.Size = UDim2.new(0.68, 0, 1, 0)
+		lbl.BackgroundTransparency = 1
+		lbl.TextXAlignment = Enum.TextXAlignment.Left
+		lbl.Font = Enum.Font.GothamBold
+		lbl.TextSize = 13
+		lbl.TextColor3 = Color3.fromRGB(230, 240, 255)
+		lbl.Text = (item.DisplayName or item.SeedId) .. mutText
+		lbl.ZIndex = 12
+		lbl.Parent = row
+
+		local sBtn = Instance.new("TextButton")
+		sBtn.AnchorPoint = Vector2.new(1, 0.5)
+		sBtn.Position = UDim2.new(1, -8, 0.5, 0)
+		sBtn.Size = UDim2.new(0, 110, 0, 32)
+		sBtn.BackgroundColor3 = Color3.fromRGB(60, 175, 100)
+		sBtn.TextColor3 = Color3.new(1, 1, 1)
+		sBtn.Font = Enum.Font.GothamBold
+		sBtn.TextSize = 12
+		sBtn.Text = "Sell " .. FormatNumber(item.Value or 0)
+		sBtn.ZIndex = 12
+		sBtn.Parent = row
+		makeCorner(sBtn, 8)
+		sBtn.MouseButton1Click:Connect(function()
+			SellItemRE:FireServer(item.Uid)
+		end)
+	end
+
+	if #currentHarvested == 0 then
+		local empty = Instance.new("TextLabel")
+		empty.Size = UDim2.new(1, 0, 0, 40)
+		empty.BackgroundTransparency = 1
+		empty.Font = Enum.Font.GothamMedium
+		empty.TextSize = 14
+		empty.TextColor3 = Color3.fromRGB(165, 180, 205)
+		empty.Text = "No harvested crystals yet. Plant seeds on your plot and press E to harvest!"
+		empty.TextWrapped = true
+		empty.ZIndex = 12
+		empty.Parent = sellList
+	end
+
+	sellList.CanvasSize = UDim2.new(0, 0, 0, math.max(50, #currentHarvested * 54))
+	sellAllBtn.Text = string.format("Sell All (%s Coins)", FormatNumber(total))
+end
+
+-- 3. TRADE PICKER MODAL
+local tradePickerPanel = makeModal("Trade With Players", 400, 340, Color3.fromRGB(240, 155, 50))
+local playerList = Instance.new("ScrollingFrame")
+playerList.Position = UDim2.new(0, 14, 0, 52)
+playerList.Size = UDim2.new(1, -28, 1, -66)
+playerList.BackgroundTransparency = 1
+playerList.ScrollBarThickness = 6
+playerList.ZIndex = 11
+playerList.Parent = tradePickerPanel
+local playerListLayout = Instance.new("UIListLayout")
+playerListLayout.Padding = UDim.new(0, 6)
+playerListLayout.Parent = playerList
+
+local function refreshTradePicker()
+	clearChildren(playerList)
+	local count = 0
+	for _, other in ipairs(Players:GetPlayers()) do
+		if other ~= player then
+			count += 1
+			local row = Instance.new("Frame")
+			row.Size = UDim2.new(1, -10, 0, 44)
+			row.BackgroundColor3 = Color3.fromRGB(32, 36, 54)
+			row.ZIndex = 11
+			row.Parent = playerList
+			makeCorner(row, 8)
+
+			local lbl = Instance.new("TextLabel")
+			lbl.Position = UDim2.new(0, 12, 0, 0)
+			lbl.Size = UDim2.new(0.6, 0, 1, 0)
+			lbl.BackgroundTransparency = 1
+			lbl.TextXAlignment = Enum.TextXAlignment.Left
+			lbl.Font = Enum.Font.GothamBold
+			lbl.TextSize = 14
+			lbl.TextColor3 = Color3.new(1, 1, 1)
+			lbl.Text = other.DisplayName
+			lbl.ZIndex = 12
+			lbl.Parent = row
+
+			local reqBtn = Instance.new("TextButton")
+			reqBtn.AnchorPoint = Vector2.new(1, 0.5)
+			reqBtn.Position = UDim2.new(1, -8, 0.5, 0)
+			reqBtn.Size = UDim2.new(0, 110, 0, 30)
+			reqBtn.BackgroundColor3 = Color3.fromRGB(235, 145, 45)
+			reqBtn.Text = "Trade"
+			reqBtn.TextColor3 = Color3.new(1, 1, 1)
+			reqBtn.Font = Enum.Font.GothamBold
+			reqBtn.TextSize = 13
+			reqBtn.ZIndex = 12
+			reqBtn.Parent = row
+			makeCorner(reqBtn, 8)
+			reqBtn.MouseButton1Click:Connect(function()
+				TradeRequestRE:FireServer(other.UserId)
+				tradePickerPanel.Visible = false
+			end)
+		end
+	end
+
+	if count == 0 then
+		local empty = Instance.new("TextLabel")
+		empty.Size = UDim2.new(1, -10, 0, 60)
+		empty.BackgroundTransparency = 1
+		empty.TextWrapped = true
+		empty.Font = Enum.Font.GothamMedium
+		empty.TextSize = 14
+		empty.TextColor3 = Color3.fromRGB(185, 195, 220)
+		empty.Text = "No other players in this server yet.\nTo test trading in Studio, go to Test → Start Local Server (2 Players)!"
+		empty.ZIndex = 12
+		empty.Parent = playerList
+	end
+	playerList.CanvasSize = UDim2.new(0, 0, 0, math.max(70, count * 50))
+end
+
+-- 4. INCOMING TRADE REQUEST POPUP
+local incomingFrame = Instance.new("Frame")
+incomingFrame.AnchorPoint = Vector2.new(0.5, 0)
+incomingFrame.Position = UDim2.new(0.5, 0, 0, 132)
+incomingFrame.Size = UDim2.new(0, 360, 0, 96)
+incomingFrame.BackgroundColor3 = Color3.fromRGB(24, 28, 46)
+incomingFrame.Visible = false
+incomingFrame.ZIndex = 18
+incomingFrame.Parent = screenGui
+makeCorner(incomingFrame, 12)
+makeStroke(incomingFrame, Color3.fromRGB(245, 165, 55), 2)
+
+local incomingText = Instance.new("TextLabel")
+incomingText.Position = UDim2.new(0, 12, 0, 8)
+incomingText.Size = UDim2.new(1, -24, 0, 34)
+incomingText.BackgroundTransparency = 1
+incomingText.Font = Enum.Font.GothamBold
+incomingText.TextSize = 15
+incomingText.TextColor3 = Color3.new(1, 1, 1)
+incomingText.Text = "Incoming Trade Request"
+incomingText.ZIndex = 19
+incomingText.Parent = incomingFrame
+
+local pendingFromUserId: number? = nil
+
+local acceptTradeBtn = Instance.new("TextButton")
+acceptTradeBtn.Position = UDim2.new(0, 20, 0, 48)
+acceptTradeBtn.Size = UDim2.new(0, 148, 0, 36)
+acceptTradeBtn.BackgroundColor3 = Color3.fromRGB(55, 185, 100)
+acceptTradeBtn.Text = "Accept"
+acceptTradeBtn.TextColor3 = Color3.new(1, 1, 1)
+acceptTradeBtn.Font = Enum.Font.GothamBold
+acceptTradeBtn.TextSize = 14
+acceptTradeBtn.ZIndex = 19
+acceptTradeBtn.Parent = incomingFrame
+makeCorner(acceptTradeBtn, 8)
+
+local declineTradeBtn = Instance.new("TextButton")
+declineTradeBtn.AnchorPoint = Vector2.new(1, 0)
+declineTradeBtn.Position = UDim2.new(1, -20, 0, 48)
+declineTradeBtn.Size = UDim2.new(0, 148, 0, 36)
+declineTradeBtn.BackgroundColor3 = Color3.fromRGB(205, 65, 75)
+declineTradeBtn.Text = "Decline"
+declineTradeBtn.TextColor3 = Color3.new(1, 1, 1)
+declineTradeBtn.Font = Enum.Font.GothamBold
+declineTradeBtn.TextSize = 14
+declineTradeBtn.ZIndex = 19
+declineTradeBtn.Parent = incomingFrame
+makeCorner(declineTradeBtn, 8)
+
+acceptTradeBtn.MouseButton1Click:Connect(function()
+	if pendingFromUserId then
+		TradeResponseRE:FireServer(pendingFromUserId, true)
+		pendingFromUserId = nil
+	end
+	incomingFrame.Visible = false
+end)
+
+declineTradeBtn.MouseButton1Click:Connect(function()
+	if pendingFromUserId then
+		TradeResponseRE:FireServer(pendingFromUserId, false)
+		pendingFromUserId = nil
+	end
+	incomingFrame.Visible = false
+end)
+
+-- 5. ACTIVE DUAL-PANE TRADE WINDOW
+local tradeWindow, tradeHeader = makeModal("Trading", 620, 440, Color3.fromRGB(245, 165, 55))
+
+local myPane = Instance.new("ScrollingFrame")
+myPane.Position = UDim2.new(0, 14, 0, 52)
+myPane.Size = UDim2.new(0.48, -10, 1, -118)
+myPane.BackgroundColor3 = Color3.fromRGB(26, 30, 48)
+myPane.ScrollBarThickness = 5
+myPane.ZIndex = 11
+myPane.Parent = tradeWindow
+makeCorner(myPane, 10)
+local myPaneLayout = Instance.new("UIListLayout")
+myPaneLayout.Padding = UDim.new(0, 5)
+myPaneLayout.Parent = myPane
+
+local theirPane = Instance.new("ScrollingFrame")
+theirPane.AnchorPoint = Vector2.new(1, 0)
+theirPane.Position = UDim2.new(1, -14, 0, 52)
+theirPane.Size = UDim2.new(0.48, -10, 1, -118)
+theirPane.BackgroundColor3 = Color3.fromRGB(26, 30, 48)
+theirPane.ScrollBarThickness = 5
+theirPane.ZIndex = 11
+theirPane.Parent = tradeWindow
+makeCorner(theirPane, 10)
+local theirPaneLayout = Instance.new("UIListLayout")
+theirPaneLayout.Padding = UDim.new(0, 5)
+theirPaneLayout.Parent = theirPane
+
+local readyBtn = Instance.new("TextButton")
+readyBtn.AnchorPoint = Vector2.new(0, 1)
+readyBtn.Position = UDim2.new(0, 14, 1, -12)
+readyBtn.Size = UDim2.new(0, 280, 0, 42)
+readyBtn.BackgroundColor3 = Color3.fromRGB(55, 185, 100)
+readyBtn.Text = "Ready Up"
+readyBtn.TextColor3 = Color3.new(1, 1, 1)
+readyBtn.Font = Enum.Font.GothamBlack
+readyBtn.TextSize = 15
+readyBtn.ZIndex = 12
+readyBtn.Parent = tradeWindow
+makeCorner(readyBtn, 10)
+
+local cancelTradeBtn = Instance.new("TextButton")
+cancelTradeBtn.AnchorPoint = Vector2.new(1, 1)
+cancelTradeBtn.Position = UDim2.new(1, -14, 1, -12)
+cancelTradeBtn.Size = UDim2.new(0, 280, 0, 42)
+cancelTradeBtn.BackgroundColor3 = Color3.fromRGB(205, 65, 75)
+cancelTradeBtn.Text = "Cancel Trade"
+cancelTradeBtn.TextColor3 = Color3.new(1, 1, 1)
+cancelTradeBtn.Font = Enum.Font.GothamBlack
+cancelTradeBtn.TextSize = 15
+cancelTradeBtn.ZIndex = 12
+cancelTradeBtn.Parent = tradeWindow
+makeCorner(cancelTradeBtn, 10)
+
+readyBtn.MouseButton1Click:Connect(function()
+	TradeReadyRE:FireServer()
+end)
+
+cancelTradeBtn.MouseButton1Click:Connect(function()
+	TradeCancelRE:FireServer()
+end)
+
+local function addTradeRow(parent: Instance, text: string, btnText: string?, btnColor: Color3?, onClick: (() -> ())?)
+	local row = Instance.new("Frame")
+	row.Size = UDim2.new(1, -8, 0, 34)
+	row.BackgroundColor3 = Color3.fromRGB(36, 42, 64)
+	row.ZIndex = 12
+	row.Parent = parent
+	makeCorner(row, 6)
+
+	local lbl = Instance.new("TextLabel")
+	lbl.Position = UDim2.new(0, 8, 0, 0)
+	lbl.Size = UDim2.new(btnText and 0.65 or 0.94, 0, 1, 0)
+	lbl.BackgroundTransparency = 1
+	lbl.TextXAlignment = Enum.TextXAlignment.Left
+	lbl.Font = Enum.Font.GothamBold
+	lbl.TextSize = 12
+	lbl.TextColor3 = Color3.new(1, 1, 1)
+	lbl.Text = text
+	lbl.ZIndex = 13
+	lbl.Parent = row
+
+	if btnText and onClick then
+		local b = Instance.new("TextButton")
+		b.AnchorPoint = Vector2.new(1, 0.5)
+		b.Position = UDim2.new(1, -6, 0.5, 0)
+		b.Size = UDim2.new(0, 74, 0, 26)
+		b.BackgroundColor3 = btnColor or Color3.fromRGB(70, 145, 235)
+		b.Text = btnText
+		b.TextColor3 = Color3.new(1, 1, 1)
+		b.Font = Enum.Font.GothamBold
+		b.TextSize = 11
+		b.ZIndex = 13
+		b.Parent = row
+		makeCorner(b, 6)
+		b.MouseButton1Click:Connect(onClick)
+	end
+end
+
+local function renderTradeWindow()
+	if not currentTradeState or not currentTradeState.Active then
+		tradeWindow.Visible = false
+		return
+	end
+	tradeWindow.Visible = true
+	tradeHeader.Text = "Trading with " .. (currentTradeState.PartnerName or "Player")
+
+	local myOffer = currentTradeState.MyOffer
+	local theirOffer = currentTradeState.TheirOffer
+
+	-- Render Left Pane (Your Offer + Controls to add/remove)
+	clearChildren(myPane)
+	addTradeRow(myPane, "YOUR OFFER" .. (myOffer.Ready and " [READY]" or ""), nil, nil, nil)
+	addTradeRow(myPane, "Coins: " .. FormatNumber(myOffer.Coins or 0), "+100", Color3.fromRGB(220, 175, 45), function()
+		TradeUpdateOfferRE:FireServer({ Action = "SetCoins", Amount = (myOffer.Coins or 0) + 100 })
+	end)
+	if (myOffer.Coins or 0) > 0 then
+		addTradeRow(myPane, "Reset Offered Coins", "Clear", Color3.fromRGB(190, 70, 80), function()
+			TradeUpdateOfferRE:FireServer({ Action = "SetCoins", Amount = 0 })
+		end)
+	end
+
+	-- Seeds you own -> +1 / -1
+	for _, seedId in ipairs(SEED_ORDER) do
+		local owned = currentSeeds[seedId] or 0
+		local offered = (myOffer.Seeds and myOffer.Seeds[seedId]) or 0
+		if owned > 0 or offered > 0 then
+			local cfg = SeedData[seedId]
+			addTradeRow(myPane, string.format("%s (%d/%d)", cfg.DisplayName, offered, owned), offered < owned and "+1" or "Remove", offered < owned and Color3.fromRGB(60, 170, 105) or Color3.fromRGB(195, 70, 80), function()
+				if offered < owned then
+					TradeUpdateOfferRE:FireServer({ Action = "AddSeed", Id = seedId })
+				else
+					TradeUpdateOfferRE:FireServer({ Action = "RemoveSeed", Id = seedId })
+				end
+			end)
+		end
+	end
+
+	-- Harvested Crystals -> Add / Remove
+	local offeredUids: { [string]: boolean } = {}
+	for _, item in ipairs(myOffer.Crystals or {}) do
+		offeredUids[item.Uid] = true
+	end
+	for _, item in ipairs(currentHarvested) do
+		local inOffer = offeredUids[item.Uid] == true
+		addTradeRow(myPane, string.format("%s (%s)", item.DisplayName or item.SeedId, FormatNumber(item.Value or 0)), inOffer and "Remove" or "Add", inOffer and Color3.fromRGB(195, 70, 80) or Color3.fromRGB(65, 145, 235), function()
+			TradeUpdateOfferRE:FireServer({ Action = inOffer and "RemoveCrystal" or "AddCrystal", Id = item.Uid })
+		end)
+	end
+	myPane.CanvasSize = UDim2.new(0, 0, 0, #myPane:GetChildren() * 40)
+
+	-- Render Right Pane (Partner's Offer)
+	clearChildren(theirPane)
+	addTradeRow(theirPane, (currentTradeState.PartnerName or "Partner") .. "'S OFFER" .. (theirOffer.Ready and " [READY]" or ""), nil, nil, nil)
+	addTradeRow(theirPane, "Coins: " .. FormatNumber(theirOffer.Coins or 0), nil, nil, nil)
+	for seedId, qty in pairs(theirOffer.Seeds or {}) do
+		if qty > 0 then
+			local cfg = SeedData[seedId]
+			addTradeRow(theirPane, string.format("%s x%d", cfg and cfg.DisplayName or seedId, qty), nil, nil, nil)
+		end
+	end
+	for _, item in ipairs(theirOffer.Crystals or {}) do
+		local mutText = (item.Mutations and #item.Mutations > 0) and (" [" .. table.concat(item.Mutations, "+") .. "]") or ""
+		addTradeRow(theirPane, string.format("%s%s (%s)", item.DisplayName or item.SeedId, mutText, FormatNumber(item.Value or 0)), nil, nil, nil)
+	end
+	theirPane.CanvasSize = UDim2.new(0, 0, 0, #theirPane:GetChildren() * 40)
+
+	readyBtn.Text = myOffer.Ready and "Unready (Waiting...)" or "Ready Up"
+	readyBtn.BackgroundColor3 = myOffer.Ready and Color3.fromRGB(220, 165, 45) or Color3.fromRGB(55, 185, 100)
+end
+
+-- 6. STORE MODAL
+local storePanel = makeModal("Rift Store (Robux)", 420, 310, Color3.fromRGB(175, 95, 255))
 local storeNote = Instance.new("TextLabel")
 storeNote.Position = UDim2.new(0, 16, 0, 52)
-storeNote.Size = UDim2.new(1, -32, 0, 220)
+storeNote.Size = UDim2.new(1, -32, 0, 230)
 storeNote.BackgroundTransparency = 1
 storeNote.TextXAlignment = Enum.TextXAlignment.Left
 storeNote.TextYAlignment = Enum.TextYAlignment.Top
@@ -2773,6 +4719,7 @@ storeNote.TextWrapped = true
 storeNote.Font = Enum.Font.GothamMedium
 storeNote.TextSize = 14
 storeNote.TextColor3 = Color3.fromRGB(220, 210, 245)
+storeNote.ZIndex = 11
 storeNote.Text = [[Game Passes:
 • Auto-Harvest & Sell — 199 R$
 • 2x Mutation Luck — 349 R$
@@ -2786,35 +4733,70 @@ Developer Products:
 • Instant Grow All — 39 R$
 • Starter Pack — 49 R$
 
-(Add your published IDs in StoreHandler.server.luau to enable purchases.)]]
+(Add your published IDs in StoreHandler.server.luau.)]]
 storeNote.Parent = storePanel
 
--- Wire top buttons
-shopBtn.MouseButton1Click:Connect(function()
-	storePanel.Visible = false
-	shopPanel.Visible = not shopPanel.Visible
-end)
-storeBtn.MouseButton1Click:Connect(function()
+-- Modal visibility helper
+local function closeAllModals()
 	shopPanel.Visible = false
-	storePanel.Visible = not storePanel.Visible
+	sellPanel.Visible = false
+	tradePickerPanel.Visible = false
+	storePanel.Visible = false
+end
+
+shopBtn.MouseButton1Click:Connect(function()
+	local wasOpen = shopPanel.Visible
+	closeAllModals()
+	shopPanel.Visible = not wasOpen
+	if shopPanel.Visible then RequestSyncRE:FireServer() end
 end)
+
 sellBtn.MouseButton1Click:Connect(function()
-	SellAllRE:FireServer()
+	local wasOpen = sellPanel.Visible
+	closeAllModals()
+	sellPanel.Visible = not wasOpen
+	if sellPanel.Visible then
+		RequestSyncRE:FireServer()
+		refreshSellModal()
+	end
+end)
+
+tradeBtn.MouseButton1Click:Connect(function()
+	local wasOpen = tradePickerPanel.Visible
+	closeAllModals()
+	tradePickerPanel.Visible = not wasOpen
+	if tradePickerPanel.Visible then refreshTradePicker() end
+end)
+
+storeBtn.MouseButton1Click:Connect(function()
+	local wasOpen = storePanel.Visible
+	closeAllModals()
+	storePanel.Visible = not wasOpen
 end)
 
 OpenShopRE.OnClientEvent:Connect(function()
-	storePanel.Visible = false
+	closeAllModals()
 	shopPanel.Visible = true
+end)
+
+OpenSellRE.OnClientEvent:Connect(function()
+	closeAllModals()
+	refreshSellModal()
+	sellPanel.Visible = true
 end)
 
 -- Remote Listeners
 local nextWeatherAt = os.time() + MutationData.WeatherInterval
 
 StateSyncRE.OnClientEvent:Connect(function(state)
-	coinsLabel.Text = "Coins: " .. FormatNumber(state.Coins or 0)
-	bagLabel.Text = string.format("Bag: %d harvested", state.HarvestedCount or 0)
+	currentCoins = state.Coins or 0
 	currentSeeds = state.Seeds or {}
+	currentHarvested = state.Harvested or {}
+	coinsLabel.Text = "Coins: " .. FormatNumber(currentCoins)
+	bagLabel.Text = string.format("Bag: %d crystals", #currentHarvested)
 	refreshHotbar()
+	if sellPanel.Visible then refreshSellModal() end
+	if tradeWindow.Visible then renderTradeWindow() end
 end)
 
 ShopUpdatedRE.OnClientEvent:Connect(function(stock, _nextRestockAt)
@@ -2826,7 +4808,6 @@ ShopUpdatedRE.OnClientEvent:Connect(function(stock, _nextRestockAt)
 			lbl.Text = string.format("Grow: %ds | Base: %s | Stock: %d", cfg.GrowTime, FormatNumber(cfg.BaseValue), count)
 		end
 	end
-	showToast("Seed Shop restocked!", Color3.fromRGB(110, 215, 255))
 end)
 
 WeatherChangedRE.OnClientEvent:Connect(function(payload)
@@ -2848,6 +4829,28 @@ NotifyRE.OnClientEvent:Connect(function(msg: string)
 	showToast(msg, Color3.fromRGB(145, 255, 175))
 end)
 
+TradeRequestRE.OnClientEvent:Connect(function(payload)
+	if payload and payload.FromUserId then
+		pendingFromUserId = payload.FromUserId
+		incomingText.Text = (payload.FromName or "Someone") .. " wants to trade!"
+		incomingFrame.Visible = true
+	end
+end)
+
+TradeStateRE.OnClientEvent:Connect(function(state)
+	currentTradeState = state
+	if state and state.Active then
+		closeAllModals()
+		incomingFrame.Visible = false
+		renderTradeWindow()
+	else
+		tradeWindow.Visible = false
+		if state and state.Reason then
+			showToast(state.Reason, Color3.fromRGB(255, 210, 120))
+		end
+	end
+end)
+
 -- Countdown timer loop
 task.spawn(function()
 	while true do
@@ -2858,6 +4861,9 @@ task.spawn(function()
 		task.wait(1)
 	end
 end)
+
+-- Request initial state & shop stock immediately once UI is mounted
+RequestSyncRE:FireServer()
 ]]></ProtectedString>
   </Properties>
 </Item>
